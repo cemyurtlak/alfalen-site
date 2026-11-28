@@ -96,7 +96,7 @@ const FIYAT_EK = [
   ['Asistan işletim ücreti', '500 TL / ay', 'Yapay zekâ ve WhatsApp kullanım ücretleri, takip ve iyileştirme.'],
   ['Barındırma ve bakım', '4.000 TL / yıl', 'İlk yıl fiyata dahildir. Alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.'],
 ];
-const FIYAT_NOT = 'Fiyatlar başlangıç fiyatıdır ve KDV hariçtir. Kesin fiyat, ücretsiz ön görüşmeden sonra yazılı teklif olarak verilir. Her pakette tasarım, kurulum, mobil uyum ve 2 tur revizyon vardır. Teslim süreleri, metin ve görseller elimize ulaştıktan sonra başlar. Size özel yazılım projeleri ayrıca tekliflendirilir.';
+const FIYAT_NOT = 'Fiyatlar başlangıç fiyatıdır. Kesin fiyat, ücretsiz ön görüşmeden sonra yazılı teklif olarak verilir. Her pakette tasarım, kurulum, mobil uyum ve 2 tur revizyon vardır. Teslim süreleri, metin ve görseller elimize ulaştıktan sonra başlar. Size özel yazılım projeleri ayrıca tekliflendirilir.';
 
 function fiyat_bolum(bool $sayfa = false): string {
   $kart = '';
@@ -365,7 +365,7 @@ function bilgi_body(): string {
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
   $h .= '<h2>Çalışma süreci</h2><ol>' . implode('', array_map(fn($x) => '<li>' . esc($x[0]) . ': ' . esc($x[1]) . '</li>', SURECLER)) . '</ol>';
   $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', SSS));
-  $h .= '<h2>Fiyat (başlangıç fiyatları, KDV hariç)</h2><ul>';
+  $h .= '<h2>Fiyat (başlangıç fiyatları)</h2><ul>';
   foreach (FIYATLAR as [$ad, $tl, $ozet, $m]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . ' TL’den başlayan. ' . esc($ozet) . ' (' . esc(implode('; ', $m)) . ')</li>';
   foreach (FIYAT_EK as [$ad, $tl, $not]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . '. ' . esc($not) . '</li>';
   $h .= '</ul><p>' . esc(FIYAT_NOT) . ' Ön görüşme ücretsizdir. Tüm fiyatlar: alfalen.com/fiyatlar</p>';
