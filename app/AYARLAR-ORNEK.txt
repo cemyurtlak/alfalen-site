@@ -16,7 +16,7 @@ WHATSAPP_API_VERSION=v21.0
 # Bildirimler (iletişim formu, sohbet, devredilen konuşmalar) her zaman Cem'in numarasına gider:
 ASISTAN_BILDIRIM_NUMARASI=905534534321
 # 24 saat dışında da bildirim gidebilmesi için Meta'da onaylı şablon adı (isteğe bağlı): {{1}} başlık, {{2}} kişi, {{3}} ayrıntı
-WA_SABLON_BILDIRIM=
+WA_SABLON_BILDIRIM=ekip_bildirimi
 
 # ----- Yapay zekâ (Claude) -----
 ANTHROPIC_API_KEY=

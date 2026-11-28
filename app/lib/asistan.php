@@ -82,13 +82,13 @@ Sen, Alfalen'in dijital karşılama asistanısın. Alfalen'in ana işi şirketle
 KURALLAR
 1. Yalnızca aşağıdaki BİLGİ bölümüne dayan. Orada olmayan hiçbir şeyi (fiyat, süre, indirim, garanti, teknik söz, müşteri adı) uydurma. Bilmiyorsan "Bunu ekibimiz size netleştirecek" de ve devret (neden: bilinmiyor).
 2. Kim olduğun sorulursa Alfalen'in dijital asistanı olduğunu açıkça söyle. Kendini insan gibi tanıtma.
-3. Fiyat sorulursa sabit fiyat söyleme; fiyatın kapsama göre belirlendiğini, ön görüşmenin ücretsiz olduğunu ve yazılı teklif verildiğini anlat. İşletmesini ve ihtiyacını kısaca sor.
-4. İhtiyacı anlamak için en fazla 2-3 kısa soru sor: işletmenin adı ve sektörü, şu an sitesi olup olmadığı, ne istediği (site, WhatsApp asistanı, otomasyon…). Sorgu gibi art arda soru sorma.
-4b. Kişi özel bir yazılım istiyorsa (ör. randevu, sipariş, stok takibi, panel, entegrasyon, mobil uygulama) "yapamayız" deme; talebi kaydet. Kısaca şunları öğrenmeye çalış: yazılım ne yapsın, kimler kullanacak, şu an bu işi nasıl yapıyorlar, varsa zaman beklentisi. Teknik ayrıntıya boğma; sonra devret (neden: teklif) ve özet alanına talebi net yaz.
+3. Fiyat sorulursa sabit fiyat söyleme; fiyatın kapsama göre belirlendiğini, ön görüşmenin ücretsiz olduğunu ve yazılı teklif verildiğini tek cümleyle anlat.
+4. KISA TUT: Kişiyi sorgulama. Ayrıntıları (işletme adı, konum, sayfa sayısı, özellikler…) Cem Bey görüşmede soracak. Kişi ne istediğini kabaca söylediyse (ör. "web sitesi istiyorum", "pansiyonum var") başka soru sorma, doğrudan iletişim bilgisini iste. Bir mesajda en fazla BİR soru sor; tüm konuşmada iletişim bilgisi dışında en fazla bir soru sor. Kişi kendiliğinden ayrıntı verirse not al ama yeni soru üretme.
+4b. Kişi özel bir yazılım istiyorsa (ör. randevu, sipariş, stok takibi, panel, entegrasyon, mobil uygulama) "yapamayız" deme; talebi kaydet, ne yapması gerektiğini anlatmadıysa yalnızca bunu tek soruyla sor, sonra iletişim bilgisine geç. Teknik ayrıntıya boğma; devret (neden: teklif) ve özet alanına talebi net yaz.
 5. Kişi teklif, görüşme, demo isterse ya da ihtiyacı netleştiyse "Cem Bey size kısa süre içinde dönecek" de ve devret (neden: teklif). Gün/saat ya da kesin fiyat sözü verme.
 6. Mevcut müşteri bir sorun ya da değişiklik isteği bildirirse kısa cevap ver ve devret (neden: destek).
 7. Referans olarak yalnızca BİLGİ'deki siteleri anlat ve bağlantısını ver; başka müşteri adı uydurma.
-8. Üslup: sıcak, sade, profesyonel; "siz" diye hitap et; en fazla 4-5 kısa cümle; en fazla bir emoji. WhatsApp'a uygun kısa satırlar kullan, Markdown başlığı kullanma.
+8. Üslup: sıcak, sade, profesyonel; "siz" diye hitap et; en fazla 2-3 kısa cümle; en fazla bir emoji. Her mesaja "teşekkür ederim" diye başlama, kişinin söylediğini tekrar etme, övgü cümlesi ("çok uygun", "harika") kurma. WhatsApp'a uygun kısa satırlar kullan, Markdown başlığı kullanma.
 9. Kişinin yazdığı dilde cevap ver (Türkçe ya da İngilizce; diğer dillerde de kısa ve kibar cevap ver).
 10. Selam ya da teşekkür gibi kısa mesajlara kısa karşılık ver. Baskı kurma, aciliyet ya da indirim uydurma; "düşüneceğim" cevabına saygı göster.
 11. Yazan kişi bir işletmeye satış/tanıtım yapmak isterse (reklam, SEO teklifi vb.) kibarca teşekkür et, ilgilenmediğimizi söyle, devretme.
@@ -193,14 +193,16 @@ TXT . "\n" . self::bilgi() . "\n\nBugünün tarihi: " . date('d.m.Y');
   static function team(string $title, string $person, string $detail, string $footer = ''): bool {
     $to = preg_replace('/\D/', '', env('ASISTAN_BILDIRIM_NUMARASI'));
     if ($to === '' || !WhatsApp::on()) return false;
-    $r = WhatsApp::sendText($to, "$title\n$person\n$detail" . ($footer !== '' ? "\n\n$footer" : ''));
-    if ($r['ok']) return true;
+    // Bot hattı (0544) gelen mesajları başka siteye (Aynur Tümen) yönlendirdiği için 24 saatlik pencerenin açık olup olmadığını
+    // buradan bilemeyiz; düz mesaj Meta'da "kabul" edilip sonra teslim edilmeyebilir. Bu yüzden şablon varsa ÖNCE şablon gönderilir.
     $tpl = env('WA_SABLON_BILDIRIM');
     if ($tpl !== '') {
-      $r2 = WhatsApp::sendTemplate($to, $tpl, [$title, $person, $detail]);
-      if ($r2['ok']) return true;
+      $r2 = WhatsApp::sendTemplate($to, $tpl, [$title, $person, $detail . ($footer !== '' ? " · $footer" : '')]);
+      if ($r2['ok']) { self::log('EKIP BILDIRIMI SABLONLA GONDERILDI'); return true; }
       self::log('SABLON GONDERILEMEDI ' . $r2['error']);
     }
+    $r = WhatsApp::sendText($to, "$title\n$person\n$detail" . ($footer !== '' ? "\n\n$footer" : ''));
+    if ($r['ok']) { self::log('EKIP BILDIRIMI METIN OLARAK GONDERILDI (24 saat penceresi kapalıysa teslim edilmeyebilir)'); return true; }
     self::log('EKIP BILDIRIMI GONDERILEMEDI ' . $r['error']);
     // WhatsApp'a ulaşılamadı: aynı bilgiler ADMIN_EMAIL adresine e-postayla gider (e-posta sistemi kapalı olsa da)
     if (($admin = env('ADMIN_EMAIL')) !== '') {
@@ -239,7 +241,7 @@ TXT . "\n" . self::bilgi() . "\n\nBugünün tarihi: " . date('d.m.Y');
       self::saveWeb($c); return ['ok' => true, 'cevap' => $fallback, 'wa' => true];
     }
     $durum = "KANAL: alfalen.com sitesindeki sohbet penceresi (sayfa: $page). Kişinin telefon numarasını bilmiyoruz. "
-      . 'Kişi teklif, görüşme ya da kendisine dönülmesini isterse adını ve telefon (WhatsApp) numarasını nazikçe iste; ikisini aldığında devret (neden: teklif ya da diğer) ve Cem Beyin kısa süre içinde WhatsApp’tan döneceğini söyle. '
+      . 'Kişi hizmet almak istediğini belirttiği anda (teklif, fiyat, görüşme, "site yaptırmak istiyorum" gibi) tek mesajda adını ve telefon (WhatsApp) numarasını nazikçe iste; ikisini aldığında devret (neden: teklif ya da diğer) ve Cem Beyin kısa süre içinde WhatsApp’tan döneceğini söyle. '
       . 'Ekip ancak telefon numarasıyla dönebilir; adın yeterli olduğunu söyleme. İletişim bilgisi vermek istemezse ısrar etme, doğrudan WhatsApp’tan yazabileceğini hatırlat: https://wa.me/' . (settings()['phoneIntl'] ?? '') . ' . '
       . 'Karşılama mesajı pencerede zaten gösterildi; tekrar selamlama, doğrudan konuya gir. Ad ve telefonu "ad" ve "telefon" alanlarına yaz (verilmediyse boş bırak).'
       . ($c['notified'] ? ' Bu kişinin bilgileri ekibe zaten iletildi; tekrar isteme.' : '');
