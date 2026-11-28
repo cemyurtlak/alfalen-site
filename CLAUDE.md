@@ -31,7 +31,7 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - Bilinmeyen adres ve dil önekli iç adresler (`/en/bilgi`, `/en/api`…) gerçek **404** döner.
 - Her sayfada self-canonical + 7 dil `hreflang` + `x-default`; KVKK, `/bilgi`, 404 `noindex, follow` ve site haritasında yok.
 - `sitemap.xml`: `SITE_HARITASI` (pages.php) × 7 dil, `xhtml:link` karşılıkları ve `lastmod`. **Yeni sayfa eklenince `SITE_HARITASI`'na da eklenir.**
-- Konu sayfaları: `/whatsapp-asistani`, `/sosyal-medya-danismanligi`, `/proje-danismanligi` (aramalarda doğrudan bulunmak için; FAQPage verisiyle).
+- Konu sayfaları: `/whatsapp-asistani`, `/sosyal-medya-danismanligi`, `/egitici-oyun-tasarimi`, `/proje-danismanligi` (aramalarda doğrudan bulunmak için; FAQPage verisiyle).
 - Yazı tipi: Poppins (Latin) + aynı ad altında Montserrat (Kiril) ve Cairo (Arapça), hepsi yerel.
 - Google Search Console: alfalen.com alan adı mülkü, Hostinger DNS'teki `google-site-verification` TXT kaydıyla doğrulanır — **bu kayıt asla silinmez**.
 

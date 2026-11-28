@@ -16,6 +16,8 @@ const HIZMETLER = [
     ['Alan adı ve barındırma kurulumu', 'SSL (güvenli bağlantı) sertifikası', 'Değişikliklerin otomatik yayına alınması', 'Düzenli yedek ve küçük düzeltmeler']],
   ['sosyal', 'Sosyal medya danışmanlığı', 'Sosyal medya hesaplarınızı yapay zekâ ile analiz eden ve müşteri, takipçi artışınıza yol gösteren sistemi sizin için kuruyoruz.',
     ['Yapay zekâ destekli analiz sistemi kurulumu', 'Instagram, YouTube ve TikTok', 'Müşteri ve takipçi artışına yönelik öneriler', 'Takipçi satın alma ya da bot yok']],
+  ['oyun', 'Eğitici oyun tasarımı', 'İstediğiniz senaryoya göre telefonda, tablette, bilgisayarda ve tarayıcıda çalışan eğitici oyunlar tasarlayıp geliştiriyoruz.',
+    ['Senaryo, karakter ve oyun kurgusu', 'Telefon, tablet, bilgisayar ve web', 'Kamera ve hareketle oynanan oyunlar dahil', 'Okullar, kurumlar ve markalar için']],
   ['danis', 'Proje ve yarışma danışmanlığı', 'TÜBİTAK ve TEKNOFEST başta olmak üzere ulusal ve uluslararası proje ve robotik yarışmalarında, tüm branşlarda danışmanlık.',
     ['Proje fikri, araştırma planı ve yöntem', 'Proje raporu, poster ve sunum hazırlığı', 'Robotik, yazılım ve yapay zekâ uygulamaları', 'Okullar, öğretmenler ve öğrenci takımları için']],
 ];
@@ -28,11 +30,12 @@ const SITE_HARITASI = [
   '/whatsapp-asistani' => [['views/pages.php'], '0.8'],
   '/proje-danismanligi' => [['views/pages.php'], '0.8'],
   '/sosyal-medya-danismanligi' => [['views/pages.php'], '0.8'],
+  '/egitici-oyun-tasarimi' => [['views/pages.php'], '0.8'],
   '/referanslar' => [['views/pages.php'], '0.7'],
   '/hakkimizda' => [['views/pages.php'], '0.7'],
   '/iletisim' => [['views/pages.php'], '0.7'],
 ];
-const FORM_KONULAR = ['Web sitesi', 'Özel yazılım talebi', 'WhatsApp asistanı', 'Site sohbet asistanı', 'Otomasyon / panel', 'Sosyal medya danışmanlığı', 'Proje ve yarışma danışmanlığı', 'Diğer'];
+const FORM_KONULAR = ['Web sitesi', 'Özel yazılım talebi', 'WhatsApp asistanı', 'Site sohbet asistanı', 'Otomasyon / panel', 'Sosyal medya danışmanlığı', 'Eğitici oyun tasarımı', 'Proje ve yarışma danışmanlığı', 'Diğer'];
 
 const REFERANSLAR = [
   ['Aynur Tümen', 'Aile dizimi ve konstelasyon', 'https://www.aynurtumen.com.tr', 'aynurtumen.com.tr',
@@ -66,6 +69,7 @@ function hizmet_ikon(string $k): string {
     'oto' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
     'bakim' => '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
     'sosyal' => '<path d="M3 20h18"/><path d="m5 15 4-4 3 3 7-7"/><path d="M15 7h4v4"/>',
+    'oyun' => '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="14" r=".9"/>',
     'danis' => '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
   ][$k] ?? '';
   return '<svg class="hz-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' . $p . '</svg>';
@@ -237,6 +241,11 @@ function page_home(): string {
       <div><h3>Sosyal medya danışmanlığı</h3><p>Sosyal medya hesaplarınızı yapay zekâ ile analiz eden ve müşteri, takipçi artışınıza yol gösteren sistemi sizin için kuruyoruz.</p></div>
       <ul aria-hidden="true"><li>Instagram</li><li>YouTube</li><li>TikTok</li><li>Yapay zekâ analizi</li></ul>
     </a>
+    <a class="danis-bant" href="/egitici-oyun-tasarimi">
+      {$_(hizmet_ikon('oyun'))}
+      <div><h3>Eğitici oyun tasarımı</h3><p>İstediğiniz senaryoya göre telefonda, tablette, bilgisayarda ve tarayıcıda çalışan eğitici oyunlar tasarlıyoruz.</p></div>
+      <ul aria-hidden="true"><li>Telefon</li><li>Tablet</li><li>Bilgisayar</li><li>Web</li></ul>
+    </a>
     <a class="danis-bant" href="/proje-danismanligi">
       {$_(hizmet_ikon('danis'))}
       <div><h3>Proje ve yarışma danışmanlığı</h3><p>TÜBİTAK ve TEKNOFEST başta olmak üzere ulusal ve uluslararası proje ve robotik yarışmalarında, tüm branşlarda okullara, öğretmenlere ve öğrenci takımlarına danışmanlık veriyoruz.</p></div>
@@ -306,11 +315,11 @@ function page_hizmetler(): string {
   $out = '';
   foreach (HIZMETLER as [$k, $ad, $ozet, $maddeler]) {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $maddeler));
-    $git = ['wa' => '/whatsapp-asistani', 'danis' => '/proje-danismanligi', 'sosyal' => '/sosyal-medya-danismanligi'][$k] ?? '';
+    $git = ['wa' => '/whatsapp-asistani', 'danis' => '/proje-danismanligi', 'sosyal' => '/sosyal-medya-danismanligi', 'oyun' => '/egitici-oyun-tasarimi'][$k] ?? '';
     $out .= '<article class="hz-detay" id="' . $k . '">' . hizmet_ikon($k) . '<div><h2>' . esc($ad) . '</h2><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul>'
       . ($git ? '<p class="hz-git"><a href="' . $git . '">Ayrıntılı bilgi</a></p>' : '') . '</div></article>';
   }
-  return layout(['path' => '/hizmetler', 'title' => 'Web Tasarım, Özel Yazılım ve Yapay Zekâ Hizmetleri', 'description' => 'Kurumsal web sitesi tasarımı, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı (chatbot), site içi sohbet asistanı, otomasyon, alan adı ve barındırma; sosyal medya danışmanlığı; TÜBİTAK ve TEKNOFEST proje danışmanlığı.',
+  return layout(['path' => '/hizmetler', 'title' => 'Web Tasarım, Özel Yazılım ve Yapay Zekâ Hizmetleri', 'description' => 'Kurumsal web sitesi tasarımı, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı (chatbot), site içi sohbet asistanı, otomasyon, alan adı ve barındırma; sosyal medya danışmanlığı; eğitici oyun tasarımı; TÜBİTAK ve TEKNOFEST proje danışmanlığı.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Web tasarım ve yazılım hizmetleri</h1><p class="lead">İşletmenize göre seçin, birlikte kuralım. Her hizmeti ayrı ayrı ya da birlikte alabilirsiniz. Fiyat, seçtiğiniz kapsama göre netleşir.</p></div></section>'
       . '<section class="blok"><div class="wrap hz-liste">' . $out . '</div></section>' . cta_bant('Hangisinin size uygun olduğundan emin değil misiniz?')]);
 }
@@ -330,7 +339,7 @@ function page_iletisim(?bool $ok = null, string $err = '', array $b = []): strin
   if (!isset($b['message']) && ($ih = trim((string)($_GET['ihtiyac'] ?? ''))) !== '') $b['message'] = t('İhtiyacım:') . ' ' . mb_substr($ih, 0, 200) . "\n\n";
   $v = fn($k) => esc($b[$k] ?? '');
   $konu = (string)($_GET['konu'] ?? '');
-  $sec = $b['topic'] ?? (['yazilim' => 'Özel yazılım talebi', 'whatsapp' => 'WhatsApp asistanı', 'danismanlik' => 'Proje ve yarışma danışmanlığı', 'sosyal' => 'Sosyal medya danışmanlığı'][$konu] ?? '');
+  $sec = $b['topic'] ?? (['yazilim' => 'Özel yazılım talebi', 'whatsapp' => 'WhatsApp asistanı', 'danismanlik' => 'Proje ve yarışma danışmanlığı', 'sosyal' => 'Sosyal medya danışmanlığı', 'oyun' => 'Eğitici oyun tasarımı'][$konu] ?? '');
   // Görünen metin ziyaretçinin dilinde, gönderilen değer Türkçe (bildirim Cem'e Türkçe gider)
   $opt = implode('', array_map(fn($k) => '<option value="' . esc($k) . '"' . ($sec === $k ? ' selected' : '') . '>' . esc($k) . '</option>', FORM_KONULAR));
   $btn = $waOn ? 'Gönder' : 'WhatsApp’ta gönder';
@@ -396,8 +405,8 @@ function bilgi_body(): string {
   $h .= '<h2>Referanslar</h2>';
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
   $h .= '<h2>Çalışma süreci</h2><ol>' . implode('', array_map(fn($x) => '<li>' . esc($x[0]) . ': ' . esc($x[1]) . '</li>', SURECLER)) . '</ol>';
-  $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, SOSYAL_SSS, DANIS_SSS)));
-  $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Sosyal medya danışmanlığı: alfalen.com/sosyal-medya-danismanligi · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';
+  $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, SOSYAL_SSS, OYUN_SSS, DANIS_SSS)));
+  $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Sosyal medya danışmanlığı: alfalen.com/sosyal-medya-danismanligi · Eğitici oyun tasarımı: alfalen.com/egitici-oyun-tasarimi · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';
   $h .= '<h2>Fiyat (başlangıç fiyatları)</h2><ul>';
   foreach (FIYATLAR as [$ad, $tl, $ozet, $m]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . ' TL’den başlayan. ' . esc($ozet) . ' (' . esc(implode('; ', $m)) . ')</li>';
   foreach (FIYAT_EK as [$ad, $tl, $not]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . '. ' . esc($not) . '</li>';
@@ -500,6 +509,36 @@ function page_sosyal(): string {
 </div></section>
 <section class="blok blok-beyaz"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(SOSYAL_SSS))}</div></div></section>
 {$_(cta_bant('Hesabınız neden büyümüyor, birlikte bakalım'))}
+HTML]);
+}
+
+const OYUN_SSS = [
+  ['Oyun hangi cihazlarda çalışır?', 'Telefon, tablet, bilgisayar ve tarayıcıda. Oyunu kurulum gerektirmeden bir bağlantıyla açılacak şekilde de hazırlayabiliyoruz.'],
+  ['Senaryoyu bizim mi yazmamız gerekiyor?', 'Hayır. Bir fikriniz ya da öğretmek istediğiniz konu yeterli; senaryoyu birlikte geliştiriyoruz.'],
+  ['Ücret nasıl belirleniyor?', 'Oyunun kapsamına, bölüm sayısına ve platformlara göre. Kısa bir görüşmeden sonra yazılı teklif veriyoruz.'],
+];
+
+function page_oyun(): string {
+  $_ = fn($v) => $v;
+  $wa = esc(wa('Merhaba, alfalen.com sitesinden yazıyorum. Eğitici oyun tasarımı hakkında bilgi almak istiyorum.'));
+  $yapilan = ['Senaryo, karakter ve bölüm tasarımı', 'Ders konusuna ve yaş grubuna uygun içerik', 'Telefon, tablet, bilgisayar ve tarayıcıda çalışan oyunlar', 'Kamera ve hareketle oynanan etkileşimli oyunlar', 'Puan, seviye ve ilerleme takibi', 'İsteğe bağlı çok dilli oyunlar'];
+  $kimler = ['Okullar ve öğretmenler', 'Eğitim kurumları ve kurslar', 'Müzeler ve bilim merkezleri', 'Markalar ve kurumlar', 'Proje ve yarışma takımları'];
+  $adim = adim_h([['Senaryoyu konuşuyoruz', 'Öğretmek istediğiniz konuyu, hedef kitleyi ve oyunun hikâyesini birlikte belirliyoruz.'],
+    ['Tasarlıyor ve geliştiriyoruz', 'Oyunu adım adım geliştiriyor, her aşamada size deneme sürümü gönderiyoruz.'],
+    ['Yayına alıyoruz', 'Oyunu istediğiniz platformda yayına alıyor, güncellemelerde yanınızda oluyoruz.']]);
+  return layout(['path' => '/egitici-oyun-tasarimi', 'title' => 'Eğitici Oyun Tasarımı ve Geliştirme',
+    'description' => 'Eğitici oyun tasarımı: istediğiniz senaryoya göre telefon, tablet, bilgisayar ve tarayıcıda çalışan eğitsel oyunlar. Okullar, eğitim kurumları ve markalar için; Antalya’da yüz yüze, her yerde online.',
+    'ld' => [faq_ld(OYUN_SSS), ['@type' => 'Service', 'name' => t('Eğitici oyun tasarımı'), 'serviceType' => 'Educational game design and development', 'provider' => ['@id' => site_url() . '/#alfalen'], 'areaServed' => 'Worldwide']],
+    'body' => <<<HTML
+<section class="sayfa-bas"><div class="wrap"><h1>Eğitici oyun tasarımı</h1><p class="lead">Aklınızdaki senaryoyu her platformda çalışan bir oyuna dönüştürüyoruz: telefon, tablet, bilgisayar ya da doğrudan tarayıcı. Öğretirken eğlendiren oyunlar.</p>
+<div class="hero-btns"><a class="btn btn-parlak" href="$wa" target="_blank" rel="noopener">{$_(WA_ICON)}Oyun fikrimi anlatayım</a><a class="btn btn-cizgi" href="/iletisim?konu=oyun">İletişim formu</a></div></div></section>
+<section class="blok"><div class="wrap konu-iki">
+  <div><h2>Neler yapıyoruz?</h2>{$_(liste_h($yapilan))}</div>
+  <div><h2>Kimler için?</h2>{$_(liste_h($kimler, 'etiketler'))}</div>
+</div></section>
+<section class="blok blok-beyaz"><div class="wrap"><div class="blok-bas"><h2>Nasıl çalışıyoruz?</h2></div>$adim</div></section>
+<section class="blok"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(OYUN_SSS))}</div></div></section>
+{$_(cta_bant('Oyun fikrinizi birlikte hayata geçirelim'))}
 HTML]);
 }
 
