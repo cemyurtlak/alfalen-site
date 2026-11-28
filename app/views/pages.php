@@ -122,7 +122,7 @@ function fiyat_bolum(bool $sayfa = false): string {
   $kart = '';
   foreach (FIYATLAR as $i => [$ad, $tl, $ozet, $madde]) {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $madde));
-    $kart .= '<article class="paket' . ($i === 1 ? ' paket-one' : '') . '">' . ($i === 1 ? '<span class="paket-rozet">En çok tercih edilen</span>' : '')
+    $kart .= '<article class="paket' . ($i === 2 ? ' paket-one' : '') . '">' . ($i === 2 ? '<span class="paket-rozet">En çok tercih edilen</span>' : '')
       . '<h3>' . esc($ad) . '</h3><p class="paket-fiyat"><b>' . esc($tl) . ' TL</b><span>’den başlayan</span></p><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul></article>';
   }
   $ek = '';
