@@ -175,7 +175,6 @@ p{margin:0 0 1em}
 .vitrin.ters{grid-template-columns:1fr 1.45fr}.vitrin.ters .vitrin-gorsel{order:2}
 .vitrin-gorsel{display:block;text-decoration:none}
 .vitrin-gorsel .tarayici{box-shadow:0 40px 70px -35px rgba(20,18,58,.55),0 0 0 1px var(--line);transition:transform .35s var(--ease)}
-.vitrin-gorsel:hover .tarayici{transform:translateY(-4px)}
 .vitrin-metin h3{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.03em}
 .vitrin-metin p{color:var(--muted)}
 .vitrin-metin .alan{color:var(--violet);font-weight:600;font-size:.92rem;margin-bottom:.4rem}
@@ -314,6 +313,68 @@ html.menu-acik .chat-fab,html.menu-acik .wa-fab{display:none}
   html.chat-open,html.chat-open body{overflow:hidden}
 }
 
+
+/* ===================== Hareket ===================== */
+html,body{overflow-x:clip}
+/* Kaydırınca belirme (sınıfları js/hareket.js ekler; JS yoksa her şey görünür kalır) */
+.rv{opacity:0;translate:0 28px;transition:opacity .8s var(--ease) var(--rv-d,0ms),translate .8s var(--ease) var(--rv-d,0ms),transform .4s var(--ease),box-shadow .4s var(--ease),border-color .2s,background-color .2s,color .2s}
+.rv.gor{opacity:1;translate:none}
+.vitrin.rv{translate:none}
+.vitrin.rv .vitrin-gorsel{opacity:0;translate:-48px 0;rotate:-2deg;transition:opacity .9s var(--ease),translate .9s var(--ease),rotate .9s var(--ease)}
+.vitrin.ters.rv .vitrin-gorsel{translate:48px 0;rotate:2deg}
+.vitrin.rv .vitrin-metin{opacity:0;translate:0 24px;transition:opacity .8s var(--ease) .2s,translate .8s var(--ease) .2s}
+.vitrin.rv.gor .vitrin-gorsel,.vitrin.rv.gor .vitrin-metin{opacity:1;translate:none;rotate:none}
+.zaman li.rv .adim-no{scale:.4;transition:scale .6s cubic-bezier(.34,1.56,.64,1) calc(var(--rv-d,0ms) + .15s),background-color .25s,color .25s}
+.zaman li.rv.gor .adim-no{scale:1}
+.zaman.ciz::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.4s var(--ease) .2s}
+.zaman.ciz.gor::before{transform:none}
+@media (max-width:860px){.zaman.ciz::before{transform:scaleY(0);transform-origin:center top}}
+.cta-alfa.rv{translate:0 40px;rotate:-8deg;transition:opacity 1s var(--ease),translate 1s var(--ease),rotate 1s var(--ease)}
+.cta-alfa.rv.gor{rotate:none}
+
+/* Hizmet kartları: yukarı kalkar, hafifçe eğilir, fareyi izleyen ışık */
+.bt{position:relative;isolation:isolate;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .2s}
+.bt::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(91,46,229,.13),transparent 60%);opacity:0;transition:opacity .35s}
+.bt-ozel::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(160,130,255,.28),transparent 60%)}
+.bt:hover{--ty:-8px;box-shadow:0 34px 60px -32px rgba(60,30,160,.55)}
+.bt:hover::before{opacity:1}
+.bt :is(.mini-ekran,.mini-tablo,.mini-balon,.mini-pencere,.hz-ico){transition:translate .45s var(--ease),scale .45s var(--ease)}
+.bt:hover :is(.mini-tablo,.mini-balon,.mini-pencere){translate:0 -6px}
+.bt:hover .mini-ekran{scale:1.03}
+.me-tel{transition:translate .5s var(--ease)}.bt:hover .me-tel{translate:-6px -10px}
+.mini-balon p{transition:translate .4s var(--ease)}.bt:hover .mini-balon .b{translate:-6px 0}.bt:hover .mini-balon .a{translate:6px 0}
+
+/* Referans vitrinleri: tarayıcı çerçevesi fareye göre eğilir */
+.vitrin-gorsel .tarayici{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.vitrin-gorsel:hover .tarayici{--ty:-8px;box-shadow:0 50px 80px -35px rgba(20,18,58,.6),0 0 0 1px var(--line)}
+.vitrin-gorsel .tarayici img{transition:scale 1.2s var(--ease)}
+.vitrin-gorsel:hover .tarayici img{scale:1.03}
+
+/* Diğer kartlar ve düğmeler */
+.hz-detay{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s}
+.hz-detay:hover{transform:translateY(-4px);border-color:#C9BBF7;box-shadow:0 26px 50px -30px rgba(60,30,160,.45)}
+.hz-detay .hz-ico{transition:rotate .5s var(--ease),scale .5s var(--ease)}.hz-detay:hover .hz-ico{rotate:-8deg;scale:1.08}
+.kanal{transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}.kanal:hover{transform:translateX(5px);box-shadow:0 14px 30px -20px rgba(60,30,160,.5)}
+.btn{transition:background .2s,border-color .2s,color .2s,transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(91,46,229,.7)}
+.btn:active{transform:translateY(0)}
+.chip{transition:background .15s,border-color .15s,color .15s,transform .2s var(--ease)}.chip:hover{transform:translateY(-2px)}
+.zaman li:hover .adim-no{background:var(--violet);color:#fff;scale:1.1}
+.sss summary{transition:color .2s,padding-left .25s var(--ease)}.sss summary:hover{color:var(--violet);padding-left:.4rem}
+.nav a:not(.btn){position:relative}
+
+/* Ana sayfa girişi ve sahne */
+@media (prefers-reduced-motion:no-preference){
+  .hero-metin > *{opacity:0;transform:translateY(22px);animation:gir .9s var(--ease) forwards}
+  .hero-metin > :nth-child(1){animation-delay:.05s}.hero-metin > :nth-child(2){animation-delay:.2s}.hero-metin > :nth-child(3){animation-delay:.35s}.hero-metin > :nth-child(4){animation-delay:.5s}.hero-metin > :nth-child(5){animation-delay:.65s}
+  .sahne{opacity:0;transform:translateY(30px) scale(.97);animation:gir 1.1s var(--ease) .25s forwards}
+  .sahne .tarayici{translate:calc(var(--px,0) * -16px) calc(var(--py,0) * -12px);transition:translate .5s var(--ease)}
+  .sahne .telefon{translate:calc(var(--px,0) * 22px) calc(var(--py,0) * 16px);transition:translate .5s var(--ease);animation:suzul 6s ease-in-out 2s infinite}
+  .hero-isik{animation:isik 14s ease-in-out infinite alternate}
+  .cta-alfa.gor{animation:suzul 7s ease-in-out 1.2s infinite}
+}
+@keyframes suzul{50%{transform:translateY(-10px)}}
+@keyframes isik{to{transform:translate(-6%,8%) rotate(14deg) scale(1.08);opacity:.6}}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 

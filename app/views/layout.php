@@ -4,7 +4,7 @@ function asset_version(): string {
   static $v = null;
   if ($v !== null) return $v;
   $m = 0;
-  foreach (['/css/site.css', '/js/site.js', '/js/sohbet.js'] as $f) $m = max($m, (int)@filemtime(PUBLIC_DIR . $f));
+  foreach (['/css/site.css', '/js/site.js', '/js/hareket.js', '/js/sohbet.js'] as $f) $m = max($m, (int)@filemtime(PUBLIC_DIR . $f));
   return $v = base_convert((string)$m, 10, 36); // dosya değişince tarayıcı yeni sürümü alır
 }
 
@@ -106,6 +106,7 @@ $robots
 </footer>
 $chat
 <script src="/js/site.js?v=$V" defer></script>
+<script src="/js/hareket.js?v=$V" defer></script>
 $chatJs
 </body>
 </html>
