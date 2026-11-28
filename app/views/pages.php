@@ -131,8 +131,7 @@ function kurucu_bolum(bool $sayfa = false): string {
 <div class="kurucu">
   <figure class="kurucu-kart">
     <img class="kurucu-foto" src="/images/cem-yurtlak.webp" width="760" height="1071" alt="Alfalen kurucusu Cem Yurtlak" loading="lazy">
-    <img class="kurucu-rozet" src="/images/alfa.webp" width="480" height="361" alt="" aria-hidden="true">
-    <figcaption class="kurucu-ad"><b>Cem Yurtlak</b><small>Kurucu · Yazılım geliştirici</small></figcaption>
+    <figcaption class="kurucu-ad"><span><b>Cem Yurtlak</b><small>Kurucu · Yazılım geliştirici</small></span><i class="kurucu-imza" aria-hidden="true"></i></figcaption>
   </figure>
   <div class="kurucu-metin">
     <$h>Alfalen’in arkasında kim var?</$h>
