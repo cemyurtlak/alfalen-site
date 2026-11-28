@@ -96,7 +96,7 @@ const FIYAT_EK = [
   ['Site içi yapay zekâ asistanı', '+5.000 TL', 'Ziyaretçi sorularını 7/24 yanıtlar, iletişim bilgisini alıp size iletir. Mevcut sitenize de eklenebilir.'],
   ['WhatsApp yapay zekâ asistanı', '+7.500 TL', 'WhatsApp hattınızda ilk cevabı verir, önemli konuşmaları size aktarır. Meta kurulumu dahil.'],
   ['Ek dil', '+3.000 TL / dil', 'İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.'],
-  ['Asistan işletim ücreti', '500 TL / ay', 'Yapay zekâ ve WhatsApp kullanım ücretleri, takip ve iyileştirme.'],
+  ['Yapay zekâ ve WhatsApp kullanım ücretleri', 'Aracısız', 'Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Küçük bir işletmede genellikle aylık birkaç dolar seviyesindedir.'],
   ['Barındırma ve bakım (2. yıldan itibaren)', '4.000 TL / yıl', 'İlk yıl paket fiyatına dahildir, ayrıca ödeme yapılmaz. Sonraki yıllarda alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.'],
 ];
 const FIYAT_NOT = 'Fiyatlar başlangıç fiyatıdır. Kesin fiyat, ön görüşmeden sonra yazılı teklif olarak verilir. Her pakette tasarım, kurulum, mobil uyum ve 2 tur revizyon vardır. Teslim süreleri, metin ve görseller elimize ulaştıktan sonra başlar. Size özel yazılım projeleri ayrıca tekliflendirilir.';
