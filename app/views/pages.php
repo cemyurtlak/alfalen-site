@@ -284,7 +284,7 @@ function page_hizmetler(): string {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $maddeler));
     $out .= '<article class="hz-detay" id="' . $k . '">' . hizmet_ikon($k) . '<div><h2>' . esc($ad) . '</h2><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul></div></article>';
   }
-  return layout(['path' => '/hizmetler', 'title' => 'Hizmetler', 'description' => 'Kurumsal web sitesi, size özel yazılım, WhatsApp yapay zekâ asistanı, site içi sohbet asistanı, otomasyon, alan adı ve barındırma hizmetleri.',
+  return layout(['path' => '/hizmetler', 'title' => 'Hizmetler', 'description' => 'Kurumsal web sitesi, size özel yazılım, WhatsApp yapay zekâ asistanı, site içi sohbet asistanı, otomasyon, alan adı ve barındırma; TÜBİTAK, TEKNOFEST ve robotik yarışmaları için proje danışmanlığı.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>İşletmenize göre seçin, birlikte kuralım</h1><p class="lead">Her hizmeti ayrı ayrı ya da birlikte alabilirsiniz. Fiyat, seçtiğiniz kapsama göre netleşir.</p></div></section>'
       . '<section class="blok"><div class="wrap hz-liste">' . $out . '</div></section>' . cta_bant('Hangisinin size uygun olduğundan emin değil misiniz?')]);
 }
@@ -317,15 +317,15 @@ function page_iletisim(?bool $ok = null, string $err = '', array $b = []): strin
   <div class="alan"><label for="f-isletme">İşletmeniz <small>(isteğe bağlı)</small></label><input id="f-isletme" name="company" autocomplete="organization" value="{$v('company')}"></div>
   <div class="alan"><label for="f-tel">Telefon numaranız</label><input id="f-tel" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required value="{$v('phone')}"></div>
   <div class="alan"><label for="f-konu">Konu</label><select id="f-konu" name="topic">$opt</select></div>
-  <div class="alan alan-tam"><label for="f-mesaj">Mesajınız <small>(yazılım talebiyse: ne yapmasını istiyorsunuz, kimler kullanacak, şu an nasıl yapıyorsunuz)</small></label><textarea id="f-mesaj" name="message" rows="5" maxlength="3000" required>{$v('message')}</textarea></div>
+  <div class="alan alan-tam"><label for="f-mesaj">Mesajınız <small>(yazılım talebiyse: ne yapmasını istiyorsunuz, kimler kullanacak; danışmanlık talebiyse: hangi yarışma, hangi branş, kaç kişilik ekip)</small></label><textarea id="f-mesaj" name="message" rows="5" maxlength="3000" required>{$v('message')}</textarea></div>
   <div class="tuzak" aria-hidden="true"><label for="f-web">Bu alanı boş bırakın</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
   <label class="onay alan-tam"><input type="checkbox" name="kvkk" value="1" required> <span><a href="/kvkk" target="_blank">KVKK aydınlatma metnini</a> okudum; bana dönüş yapılması için bilgilerimin kullanılmasını kabul ediyorum.</span></label>
   <div class="alan-tam form-alt"><button class="btn" type="submit">$btn</button><small>$not</small></div>
 </form>
 HTML;
-  return layout(['path' => '/iletisim', 'title' => 'İletişim', 'description' => 'Alfalen ile iletişime geçin: telefon, WhatsApp ve iletişim formu.',
+  return layout(['path' => '/iletisim', 'title' => 'İletişim', 'description' => 'Alfalen ile iletişime geçin: web sitesi, özel yazılım ve proje ve yarışma danışmanlığı için telefon, WhatsApp ve iletişim formu.',
     'body' => <<<HTML
-<section class="sayfa-bas"><div class="wrap"><h1>Bize ulaşın</h1><p class="lead">Web sitesi ya da yazılım talebinizi formdan iletin veya doğrudan WhatsApp’tan yazın.</p></div></section>
+<section class="sayfa-bas"><div class="wrap"><h1>Bize ulaşın</h1><p class="lead">Web sitesi, yazılım ya da proje ve yarışma danışmanlığı talebinizi formdan iletin veya doğrudan WhatsApp’tan yazın.</p></div></section>
 <section class="blok"><div class="wrap iletisim">
   <div class="iletisim-form">$msg$form</div>
   <aside class="iletisim-yan">

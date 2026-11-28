@@ -91,7 +91,7 @@ $robots
   <div class="wrap foot-in">
     <div class="foot-brand">
       {$_(logo_h('logo-light'))}
-      <p>Şirketlere web sitesi ve ihtiyaca özel yazılım. Antalya merkezli; yüz yüze ya da online çalışıyoruz.</p>
+      <p>Şirketlere web sitesi ve ihtiyaca özel yazılım; okullara ve öğrenci takımlarına proje ve yarışma danışmanlığı. Antalya merkezli; yüz yüze ya da online çalışıyoruz.</p>
     </div>
     <div>
       <h2>Sayfalar</h2>
