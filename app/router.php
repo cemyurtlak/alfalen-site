@@ -33,6 +33,7 @@ switch (true) {
   case $route === 'GET /hizmetler': html(page_hizmetler()); break;
   case $route === 'GET /referanslar': html(page_referanslar()); break;
   case $route === 'GET /hakkimizda': html(page_hakkimizda()); break;
+  case $route === 'GET /fiyatlar': html(page_fiyatlar()); break;
   case $route === 'GET /iletisim': html(page_iletisim()); break;
   case $route === 'GET /kvkk': html(page_kvkk()); break;
   case $route === 'GET /bilgi': header('X-Robots-Tag: noindex'); html(page_bilgi()); break;
@@ -96,7 +97,7 @@ switch (true) {
     header('Content-Type: application/xml; charset=utf-8');
     $u = site_url();
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-    foreach (['/', '/hizmetler', '/referanslar', '/hakkimizda', '/iletisim', '/kvkk'] as $p) echo "<url><loc>$u$p</loc></url>";
+    foreach (['/', '/hizmetler', '/fiyatlar', '/referanslar', '/hakkimizda', '/iletisim', '/kvkk'] as $p) echo "<url><loc>$u$p</loc></url>";
     echo '</urlset>'; break;
 
   default: html(page_404(), 404);

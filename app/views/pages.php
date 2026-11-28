@@ -31,7 +31,7 @@ const SURECLER = [
 ];
 
 const SSS = [
-  ['Bir web sitesinin fiyatı ne kadar?', 'Fiyat; sayfa sayısına, dil sayısına ve asistan, panel gibi eklere göre değişir. Kısa bir görüşmeden sonra size yazılı ve net bir teklif veriyoruz.'],
+  ['Bir web sitesinin fiyatı ne kadar?', 'Tanıtım sayfası 10.000 TL, kurumsal site 20.000 TL, dinamik site 30.000 TL’den başlıyor; yapay zekâ asistanı +5.000 TL. Kesin fiyatı kısa bir görüşmeden sonra yazılı teklif olarak veriyoruz.'],
   ['Alan adı ve barındırma kimin adına olur?', 'Alan adı işletmenizin adına kaydedilir. Barındırmayı isterseniz biz yönetiriz, isterseniz kendi hesabınızda kurarız.'],
   ['Yapay zekâ asistanı yanlış bilgi verir mi?', 'Asistan yalnızca sizin verdiğiniz bilgilere dayanır. Bilmediği bir konu ya da kayıt, ödeme gibi önemli bir adım olduğunda konuşmayı size aktarır.'],
   ['Sitede değişiklik yapmak istersem ne olur?', 'Değişiklik isteğinizi WhatsApp’tan iletmeniz yeterli. Panel kurduğumuz sitelerde içerikleri kendiniz de güncelleyebilirsiniz.'],
@@ -81,6 +81,42 @@ function demo_sahne(): string {
   <div class="bildirim"><span class="bil-ikon">α</span><div><b>Yeni randevu talebi</b><small>Ayşe K. · yarın öğleden sonra · implant</small></div></div>
 </div>
 HTML;
+}
+
+// Fiyatlar (başlangıç fiyatları; kesin fiyat ön görüşmeden sonra yazılı teklifle verilir). Değiştirmek için yalnız burayı düzenleyin.
+const FIYATLAR = [
+  ['Tanıtım sayfası', '10.000', 'Tek sayfada işletmenizi, hizmetlerinizi ve iletişim bilgilerinizi anlatan, mobil uyumlu site.', ['Tek sayfa, mobil uyumlu tasarım', 'WhatsApp ve arama düğmeleri', 'Google harita ve temel arama motoru ayarları', 'Teslim: yaklaşık 1 hafta']],
+  ['Kurumsal web sitesi', '20.000', 'Hizmetler, hakkımızda, galeri ve iletişim gibi bölümleri olan çok sayfalı site.', ['5–8 sayfaya kadar', 'İletişim formu, bildirimi WhatsApp’ınıza gelir', 'Hız ve arama motoru ayarları', 'Teslim: 2–3 hafta']],
+  ['Dinamik web sitesi', '30.000', 'İçeriği panelden ya da otomatik olarak güncellenen site; ilan, ürün, etkinlik gibi sık değişen bilgiler için.', ['Yönetim paneli ya da otomatik içerik aktarımı', 'Kurumsal sitedeki her şey', 'Talep ve kayıt takibi', 'Teslim: 3–5 hafta']],
+];
+const FIYAT_EK = [
+  ['Site içi yapay zekâ asistanı', '+5.000 TL', 'Ziyaretçi sorularını 7/24 yanıtlar, iletişim bilgisini alıp size iletir. Mevcut sitenize de eklenebilir.'],
+  ['WhatsApp yapay zekâ asistanı', '+7.500 TL', 'WhatsApp hattınızda ilk cevabı verir, önemli konuşmaları size aktarır. Meta kurulumu dahil.'],
+  ['Ek dil', '+3.000 TL / dil', 'İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.'],
+  ['Asistan işletim ücreti', '500 TL / ay', 'Yapay zekâ ve WhatsApp kullanım ücretleri, takip ve iyileştirme.'],
+  ['Barındırma ve bakım', '4.000 TL / yıl', 'İlk yıl fiyata dahildir. Alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.'],
+];
+const FIYAT_NOT = 'Fiyatlar başlangıç fiyatıdır ve KDV hariçtir. Kesin fiyat, ücretsiz ön görüşmeden sonra yazılı teklif olarak verilir. Her pakette tasarım, kurulum, mobil uyum ve 2 tur revizyon vardır. Teslim süreleri, metin ve görseller elimize ulaştıktan sonra başlar. Size özel yazılım projeleri ayrıca tekliflendirilir.';
+
+function fiyat_bolum(bool $sayfa = false): string {
+  $kart = '';
+  foreach (FIYATLAR as $i => [$ad, $tl, $ozet, $madde]) {
+    $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $madde));
+    $kart .= '<article class="paket' . ($i === 1 ? ' paket-one' : '') . '">' . ($i === 1 ? '<span class="paket-rozet">En çok tercih edilen</span>' : '')
+      . '<h3>' . esc($ad) . '</h3><p class="paket-fiyat"><b>' . esc($tl) . ' TL</b><span>’den başlayan</span></p><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul></article>';
+  }
+  $ek = '';
+  foreach (FIYAT_EK as [$ad, $tl, $not]) $ek .= '<li><div><b>' . esc($ad) . '</b><span>' . esc($not) . '</span></div><strong>' . esc($tl) . '</strong></li>';
+  $bas = $sayfa ? '' : '<div class="blok-bas"><h2>Şeffaf başlangıç fiyatları</h2><p class="lead">Ne kadar harcayacağınızı baştan bilin. Kesin fiyatı ücretsiz ön görüşmeden sonra yazılı olarak iletiyoruz.</p></div>';
+  $alt = $sayfa ? '' : '<p class="fiyat-ai"><b>+ Yapay zekâ asistanı:</b> her pakete ya da mevcut sitenize +5.000 TL</p><p class="blok-alt"><a href="/fiyatlar">Tüm fiyatları ve ek hizmetleri görün</a></p>';
+  $ekler = $sayfa ? '<h2 class="ek-bas">Ek hizmetler</h2><ul class="ek-liste">' . $ek . '</ul>' : '';
+  return $bas . '<div class="paketler">' . $kart . '</div>' . $ekler . '<p class="fiyat-not">' . esc(FIYAT_NOT) . '</p>' . $alt;
+}
+
+function page_fiyatlar(): string {
+  return layout(['path' => '/fiyatlar', 'title' => 'Fiyatlar', 'description' => 'Web sitesi fiyatları: tanıtım sayfası 10.000 TL, kurumsal site 20.000 TL, dinamik site 30.000 TL’den başlayan fiyatlarla. Yapay zekâ asistanı +5.000 TL.',
+    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Fiyatlar</h1><p class="lead">Başlangıç fiyatlarımız aşağıda. Kesin fiyatı ücretsiz ön görüşmeden sonra yazılı teklif olarak iletiyoruz.</p></div></section>'
+      . '<section class="blok"><div class="wrap">' . fiyat_bolum(true) . '</div></section>' . cta_bant('Size uygun paketi birlikte seçelim')]);
 }
 
 /* ---------- Kurucu / hakkımızda ---------- */
@@ -199,6 +235,10 @@ function page_home(): string {
       <a class="btn btn-parlak" href="/iletisim?konu=yazilim" data-talep-git>Talebi yazmaya başlayın</a>
     </div>
   </div>
+</section>
+
+<section class="blok blok-beyaz" id="fiyatlar">
+  <div class="wrap">{$_(fiyat_bolum())}</div>
 </section>
 
 <section class="blok">
@@ -325,7 +365,10 @@ function bilgi_body(): string {
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
   $h .= '<h2>Çalışma süreci</h2><ol>' . implode('', array_map(fn($x) => '<li>' . esc($x[0]) . ': ' . esc($x[1]) . '</li>', SURECLER)) . '</ol>';
   $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', SSS));
-  $h .= '<h2>Fiyat</h2><p>Sabit bir fiyat listesi yoktur. Fiyat; sayfa sayısı, dil sayısı ve asistan, panel gibi eklere göre belirlenir ve ön görüşmeden sonra yazılı teklif olarak verilir. Ön görüşme ücretsizdir.</p>';
+  $h .= '<h2>Fiyat (başlangıç fiyatları, KDV hariç)</h2><ul>';
+  foreach (FIYATLAR as [$ad, $tl, $ozet, $m]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . ' TL’den başlayan. ' . esc($ozet) . ' (' . esc(implode('; ', $m)) . ')</li>';
+  foreach (FIYAT_EK as [$ad, $tl, $not]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . '. ' . esc($not) . '</li>';
+  $h .= '</ul><p>' . esc(FIYAT_NOT) . ' Ön görüşme ücretsizdir. Tüm fiyatlar: alfalen.com/fiyatlar</p>';
   return $h;
 }
 function page_bilgi(): string {

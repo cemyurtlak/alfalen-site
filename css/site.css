@@ -314,6 +314,33 @@ html.menu-acik .chat-fab,html.menu-acik .wa-fab{display:none}
 }
 
 
+/* Fiyatlar */
+.paketler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;align-items:stretch}
+.paket{position:relative;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(1.5rem,2.6vw,2rem);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s}
+.blok-beyaz .paket{background:var(--paper)}
+.paket:hover{transform:translateY(-6px);border-color:#C9BBF7;box-shadow:0 30px 55px -32px rgba(60,30,160,.5)}
+.paket h3{margin-bottom:.6rem}
+.paket-fiyat{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .12rem;margin:0 0 .8rem}
+.paket-fiyat b{font-size:clamp(1.9rem,3.2vw,2.4rem);font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1.1}
+.paket-fiyat span{color:var(--muted);font-size:.92rem}
+.paket > p{color:var(--muted);font-size:.95rem}
+.paket .tik{margin-top:auto}
+.paket-one{background:var(--ink)!important;border-color:var(--ink);color:#C9C6E8}
+.paket-one h3,.paket-one .paket-fiyat b{color:#fff}.paket-one > p,.paket-one .paket-fiyat span{color:#C9C6E8}
+.paket-one .tik li{color:#E4E1FF}
+.paket-rozet{position:absolute;top:-.8rem;left:1.5rem;background:var(--violet);color:#fff;font-size:.78rem;font-weight:600;padding:.3rem .8rem;border-radius:999px}
+.ek-bas{margin-top:clamp(2.2rem,4vw,3rem)}
+.ek-liste{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.ek-liste li{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.3rem;transition:transform .25s var(--ease),border-color .2s}
+.ek-liste li:hover{transform:translateX(4px);border-color:#C9BBF7}
+.ek-liste b{display:block;color:var(--ink)}.ek-liste span{display:block;color:var(--muted);font-size:.9rem;line-height:1.5}
+.ek-liste strong{flex:none;color:var(--violet);font-size:1.05rem;white-space:nowrap}
+.paket .tik{grid-template-columns:1fr;font-size:.92rem;gap:.45rem}
+.fiyat-ai{margin:1.3rem 0 0;display:inline-flex;flex-wrap:wrap;gap:.35rem;background:var(--lilac);color:var(--ink);border-radius:999px;padding:.55rem 1.1rem;font-size:.95rem}.fiyat-ai b{color:var(--violet-d)}
+.fiyat-not{margin:1.4rem 0 0;font-size:.88rem;color:var(--muted);max-width:60rem}
+@media (max-width:900px){.paketler{grid-template-columns:1fr}.paket-one{order:-1}}
+@media (max-width:560px){.ek-liste li{flex-direction:column;align-items:flex-start;gap:.4rem}}
+
 /* Kurucu / hakkımızda */
 .kurucu{display:grid;grid-template-columns:minmax(260px,.8fr) 1.4fr;gap:clamp(1.8rem,5vw,4rem);align-items:center}
 .kurucu-kart{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/5;border-radius:var(--r-l);background:linear-gradient(160deg,#221E63,var(--night) 70%);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:1.8rem;box-shadow:0 40px 70px -40px rgba(20,18,58,.8);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s var(--ease)}

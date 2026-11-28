@@ -15,7 +15,7 @@
       ['.blok-bas', 0], ['.sayfa-bas .wrap > *', 90], ['.cta-metin > *', 90], ['.cta-alfa', 0],
       ['.bento > .bt', 90], ['.vitrinler > .vitrin', 0], ['.zaman > li', 140], ['.sss-kap > *', 120], ['.sss details', 50],
       ['.hz-liste > .hz-detay', 70], ['.talep-sol > *', 90], ['.talep-sag > *', 90], ['.chips .chip', 35],
-      ['.iletisim-yan > *', 80], ['.iletisim-form', 0], ['.metin > *', 0], ['.kurucu-kart', 0], ['.kurucu-metin > *', 80],
+      ['.iletisim-yan > *', 80], ['.iletisim-form', 0], ['.metin > *', 0], ['.kurucu-kart', 0], ['.paketler > .paket', 110], ['.ek-liste > li', 60], ['.fiyat-not', 0], ['.kurucu-metin > *', 80],
     ];
     const isaretli = new Set();
     for (const [sec, ara] of gruplar) {
