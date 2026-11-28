@@ -129,10 +129,11 @@ function kurucu_bolum(bool $sayfa = false): string {
   $buton = $sayfa ? '' : '<p class="kurucu-link"><a href="/hakkimizda">Bizi daha yakından tanıyın</a></p>';
   return <<<HTML
 <div class="kurucu">
-  <div class="kurucu-kart" aria-hidden="true">
-    <img class="kurucu-logo" src="/images/alfa.webp" width="480" height="361" alt="" loading="lazy">
-    <div class="kurucu-ad"><b>Cem Yurtlak</b><small>Kurucu · Yazılım geliştirici</small></div>
-  </div>
+  <figure class="kurucu-kart">
+    <img class="kurucu-foto" src="/images/cem-yurtlak.webp" width="760" height="1071" alt="Alfalen kurucusu Cem Yurtlak" loading="lazy">
+    <img class="kurucu-rozet" src="/images/alfa.webp" width="480" height="361" alt="" aria-hidden="true">
+    <figcaption class="kurucu-ad"><b>Cem Yurtlak</b><small>Kurucu · Yazılım geliştirici</small></figcaption>
+  </figure>
   <div class="kurucu-metin">
     <$h>Alfalen’in arkasında kim var?</$h>
     <p class="lead">Alfalen’i, 21 yıllık yazılım tecrübesini işletmelerin gerçekten işine yarayan sitelere ve yazılımlara dönüştürmek için kurdum.</p>

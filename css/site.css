@@ -355,12 +355,15 @@ html.menu-acik .chat-fab,html.menu-acik .wa-fab{display:none}
 /* Kurucu / hakkımızda */
 .kurucu{display:grid;grid-template-columns:minmax(260px,.8fr) 1.4fr;gap:clamp(1.8rem,5vw,4rem);align-items:start}
 .kurucu-metin h2{margin-top:0}
-.kurucu-kart{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/5;border-radius:var(--r-l);background:radial-gradient(120% 80% at 50% 35%,#2A2470 0%,var(--night) 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:2rem;box-shadow:0 40px 70px -40px rgba(20,18,58,.8);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s var(--ease)}
-.kurucu-kart::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.kurucu-logo{width:58%;max-width:260px;height:auto;filter:drop-shadow(0 18px 40px rgba(120,60,255,.35))}
-.kurucu-ad{text-align:center}
-.kurucu-ad b{display:block;font-size:1.4rem;letter-spacing:-.02em}
-.kurucu-ad small{display:block;color:#C9C6E8;font-size:.92rem;margin-top:.2rem}
+.kurucu-kart{position:relative;margin:0;overflow:hidden;isolation:isolate;aspect-ratio:4/5;border-radius:var(--r-l);background:var(--night);color:#fff;box-shadow:0 40px 70px -40px rgba(20,18,58,.8);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s var(--ease)}
+.kurucu-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;z-index:-2;transition:scale 1.2s var(--ease)}
+.kurucu-kart:hover .kurucu-foto{scale:1.03}
+.kurucu-kart::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,13,44,0) 52%,rgba(15,13,44,.55) 72%,rgba(15,13,44,.92) 100%)}
+.kurucu-kart::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.kurucu-rozet{position:absolute;top:1.1rem;right:1.1rem;width:58px;height:auto;padding:9px 8px;border-radius:14px;background:rgba(15,13,44,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.kurucu-ad{position:absolute;left:1.6rem;right:1.6rem;bottom:1.4rem}
+.kurucu-ad b{display:block;font-size:1.45rem;letter-spacing:-.02em;color:#fff}
+.kurucu-ad small{display:block;color:#D9D6F2;font-size:.95rem;margin-top:.15rem}
 .kurucu-metin h2{margin-bottom:.4em}
 .kurucu-metin .lead{color:var(--ink);font-weight:500}
 .kurucu-metin p{color:var(--muted)}
@@ -373,7 +376,7 @@ html.menu-acik .chat-fab,html.menu-acik .wa-fab{display:none}
 .kurucu-etiket{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .kurucu-etiket li{font-size:.85rem;font-weight:500;color:var(--violet-d);background:var(--lilac);border-radius:999px;padding:.35rem .85rem}
 .kurucu-link{margin:1.2rem 0 0;font-weight:600}
-@media (max-width:860px){.kurucu{grid-template-columns:1fr}.kurucu-kart{aspect-ratio:auto;min-height:300px;max-width:420px;width:100%;justify-self:center}.kurucu-rakam{grid-template-columns:1fr}}
+@media (max-width:860px){.kurucu{grid-template-columns:1fr}.kurucu-kart{max-width:420px;width:100%;justify-self:center}.kurucu-rakam{grid-template-columns:1fr}}
 
 /* ===================== Hareket ===================== */
 html,body{overflow-x:clip}
