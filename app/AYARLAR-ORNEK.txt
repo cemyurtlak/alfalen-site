@@ -1,0 +1,37 @@
+# Bu dosyanın bir kopyasını "ayarlar.env" adıyla aynı klasöre (app/) kaydedip değerleri doldurun.
+# ayarlar.env GitHub'a gitmez ve güncellemeler onu hiç değiştirmez. Anahtarları sohbete/GitHub'a yazmayın.
+
+# Sitenin tam adresi
+SITE_URL=https://alfalen.com
+# Yönetim sayfası (/yonetim) şifresi: en az 10 karakter. Boş ya da kısa olursa sayfa açılmaz.
+ADMIN_PASSWORD=
+
+# ----- WhatsApp bot hattı: 0544 916 84 83 (Meta WhatsApp Cloud API) -----
+# Webhook adresi (Meta > WhatsApp > Yapılandırma): https://alfalen.com/api/whatsapp
+WHATSAPP_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_VERIFY_TOKEN=
+WHATSAPP_APP_SECRET=
+WHATSAPP_API_VERSION=v21.0
+# Bildirimler (iletişim formu, sohbet, devredilen konuşmalar) her zaman Cem'in numarasına gider:
+ASISTAN_BILDIRIM_NUMARASI=905534534321
+# 24 saat dışında da bildirim gidebilmesi için Meta'da onaylı şablon adı (isteğe bağlı): {{1}} başlık, {{2}} kişi, {{3}} ayrıntı
+WA_SABLON_BILDIRIM=
+
+# ----- Yapay zekâ (Claude) -----
+ANTHROPIC_API_KEY=
+# ASISTAN_MODEL=claude-haiku-5-5
+ASISTAN_AYLIK_TAVAN_USD=5
+# ASISTAN_TAKIP=0    ertesi gün takip mesajını kapatır
+# ASISTAN_KAPALI=1   asistanı tamamen susturur (mesajlar yine kaydedilir)
+# SOHBET_KAPALI=1    yalnız sitedeki sohbet penceresini kapatır
+
+# ----- E-posta (isteğe bağlı; WhatsApp bildirimi gönderilemezse yedek olarak) -----
+MAIL_ENABLED=0
+MAIL_FROM=info@alfalen.com
+MAIL_FROM_NAME=Alfalen
+SMTP_HOST=smtp.hostinger.com
+SMTP_PORT=465
+SMTP_USER=info@alfalen.com
+SMTP_PASS=
+ADMIN_EMAIL=

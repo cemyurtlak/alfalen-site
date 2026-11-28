@@ -1,0 +1,14 @@
+# Sunucuya ve GitHub'a gitmeyecek dosyalar
+app/ayarlar.env
+app/.env
+app/guncelle_anahtar.php
+GUNCELLEME_ANAHTARI.txt
+app/data/messages.json
+app/data/whatsapp/
+app/data/.*
+app/data/*.lock
+*.zip
+*.tmp
+*.yeni
+ILK_KURULUM.bat
+guncelle-is-akisi.yml
