@@ -82,15 +82,15 @@ function demo_sahne(): string {
   return <<<HTML
 <div class="sahne" aria-label="Örnek senaryo: bir otel için kurulan site ve rezervasyon asistanı" role="img">
   <div class="tarayici">
-    <div class="tarayici-bar"><i></i><i></i><i></i><span>zeytinkoyotel.com</span></div>
+    <div class="tarayici-bar"><i></i><i></i><i></i><span>skyhotel.com</span></div>
     <div class="ornek-site">
-      <div class="os-nav"><b>Zeytin<em>Koy</em></b><span></span><span></span><span></span><u>Rezervasyon</u></div>
+      <div class="os-nav"><b>Sky<em>Hotel</em></b><span></span><span></span><span></span><u>Rezervasyon</u></div>
       <div class="os-hero"><div><h3>Denize elli adım, huzura bir adım</h3><p></p><p class="kisa"></p><u>Oda seçin</u></div><div class="os-gorsel"><span></span></div></div>
       <div class="os-kartlar"><span></span><span></span><span></span></div>
     </div>
   </div>
   <div class="telefon">
-    <div class="tel-ust"><span class="tel-av">Z</span><div><b>Zeytin Koy Otel</b><small>çevrimiçi</small></div></div>
+    <div class="tel-ust"><span class="tel-av">S</span><div><b>Sky Hotel</b><small>çevrimiçi</small></div></div>
     <div class="tel-log">
       <p class="b m1">Merhaba, 12–15 Temmuz arası iki kişi için oda fiyatı nedir?</p>
       <p class="a m2">Merhaba! Bu tarihlerde deniz manzaralı odamız kahvaltı dahil gecelik 3.200 TL. Sizin için ayıralım mı?</p>
@@ -479,7 +479,7 @@ function page_sosyal(): string {
   $_ = fn($v) => $v;
   $wa = esc(wa('Merhaba, alfalen.com sitesinden yazıyorum. Sosyal medya danışmanlığı hakkında bilgi almak istiyorum.'));
   $yapilan = ['İşletmenize özel, yapay zekâ destekli analiz sistemi kurulumu', 'Instagram, YouTube ve TikTok hesaplarının düzenli takibi', 'Müşteri ve takipçi artışına yönelik net öneriler', 'Anlaşılır, düzenli raporlar'];
-  $kimler = ['İçerik üreticileri', 'Danışmanlar ve eğitmenler', 'Oteller, restoranlar ve kafeler', 'Yerel işletmeler', 'Markalar ve e-ticaret'];
+  $kimler = ['İçerik üreticileri', 'Danışmanlar ve eğitmenler', 'Oteller, restoranlar ve kafeler', 'Okullar ve eğitim kurumları', 'Yerel işletmeler', 'Markalar ve e-ticaret'];
   $adim = adim_h([['Tanışma', 'Hesaplarınızı ve hedeflerinizi dinliyoruz.'],
     ['Sistemi kuruyoruz', 'Yapay zekâ destekli analiz sistemini hesaplarınıza bağlayıp işletmenize göre ayarlıyoruz.'],
     ['Sonuçları takip ediyoruz', 'Sistem düzenli olarak öneri ve rapor üretir; biz de yanınızda oluruz.']]);

@@ -21,8 +21,8 @@ $sayfalar = function () {
   return $out;
 };
 // Aynı kalan özel adlar (çevrilmez)
-const AYNI = ['Alfalen', 'alfalen', 'WhatsApp', 'KVKK', 'Aynur Tümen', 'Balkar Otomotiv', 'Cem Yurtlak', 'TÜBİTAK', 'TEKNOFEST', 'Zeytin Koy Otel', 'zeytinkoyotel.com', 'aynurtumen.com.tr', 'balkarotomotiv.com', 'alfalen.com',
-  'Zeytin', 'Koy', 'Z', 'α', '#1042', '#1043', '#1044', '#1045', 'French press', 'SSL', '×', 'Antalya', 'Instagram', 'YouTube', 'TikTok'];
+const AYNI = ['Alfalen', 'alfalen', 'WhatsApp', 'KVKK', 'Aynur Tümen', 'Balkar Otomotiv', 'Cem Yurtlak', 'TÜBİTAK', 'TEKNOFEST', 'Sky Hotel', 'skyhotel.com', 'Sky', 'Hotel', 'aynurtumen.com.tr', 'balkarotomotiv.com', 'alfalen.com',
+  'S', 'α', '#1042', '#1043', '#1044', '#1045', 'French press', 'SSL', '×', 'Antalya', 'Instagram', 'YouTube', 'TikTok'];
 $mod = $argv[1] ?? '';
 if ($mod === 'topla') {
   I18n::set('en'); I18n::$missing = [];
