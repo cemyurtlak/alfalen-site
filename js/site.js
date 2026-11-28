@@ -6,6 +6,8 @@
     const set = on => { btn.setAttribute('aria-expanded', on ? 'true' : 'false'); nav.classList.toggle('acik', on); document.documentElement.classList.toggle('menu-acik', on); };
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    // Menü açıkken menü ve düğme dışında bir yere dokunulursa kapanır
+    document.addEventListener('click', e => { if (btn.getAttribute('aria-expanded') === 'true' && !nav.contains(e.target) && !btn.contains(e.target)) set(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
     window.addEventListener('resize', () => { if (window.innerWidth > 860) set(false); });
   }

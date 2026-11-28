@@ -36,10 +36,10 @@ function layout(array $o): string {
   $chat = chat_on() && empty($o['noChat']) ? '<div class="chat" data-chat>'
     . '<button class="chat-fab" type="button" data-chat-open aria-label="Soru sorun" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3h13A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6a.5.5 0 0 1-.8-.4V16h-.5A2.5 2.5 0 0 1 2 13.5v-8A2.5 2.5 0 0 1 4.5 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="9.5" r="1.1" fill="currentColor"/><circle cx="11" cy="9.5" r="1.1" fill="currentColor"/><circle cx="15" cy="9.5" r="1.1" fill="currentColor"/></svg><span>Soru sorun</span></button>'
     . '<section class="chat-panel" data-chat-panel role="dialog" aria-label="Sohbet" hidden>'
-    . '<header><div><b>Alfalen</b><small>Dijital asistan · ekibe aktarır</small></div><button type="button" class="chat-x" data-chat-close aria-label="Kapat">×</button></header>'
+    . '<header><div><b>Alfalen</b></div><button type="button" class="chat-x" data-chat-close aria-label="Kapat">×</button></header>'
     . '<div class="chat-log" data-chat-log aria-live="polite"><p class="msg bot">Merhaba, hoş geldiniz 👋 Web sitesi ya da işletmenize özel bir yazılım hakkında aklınıza takılan her şeyi sorabilirsiniz.</p></div>'
     . '<form class="chat-form" data-chat-form><label class="sr-only" for="chat-in">Mesajınız</label><textarea id="chat-in" rows="1" maxlength="1500" placeholder="Mesajınızı yazın…" required></textarea><button type="submit" aria-label="Gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-2.5-6.5L4 12Z" fill="currentColor"/></svg></button></form>'
-    . '<p class="chat-note">Bir yapay zekâ asistanıdır. <a href="/kvkk">KVKK</a></p>'
+    . '<p class="chat-note"><a href="/kvkk">KVKK</a></p>'
     . '<span hidden data-chat-err>Bağlantı kurulamadı. Lütfen biraz sonra tekrar deneyin ya da WhatsApp’tan yazın.</span>'
     . '</section></div>'
     : '<a class="wa-fab" href="' . $waHref . '" target="_blank" rel="noopener" aria-label="WhatsApp’tan yazın">' . WA_ICON . '<span>WhatsApp</span></a>';
