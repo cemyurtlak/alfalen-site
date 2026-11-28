@@ -1,0 +1,32 @@
+# Alfalen sitesi – GitHub'a push olunca sunucudaki guncelle.php'yi çağırır.
+# Anahtar yalnız GitHub Secrets'ta: Settings → Secrets and variables → Actions → GUNCELLEME_ANAHTARI
+# Alan adı henüz yönlenmemişse Hostinger'ın geçici adresi Variables → YEDEK_ADRES olarak eklenebilir (ör. https://xxx.hostingersite.com).
+name: Siteyi guncelle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: site-guncelle
+  cancel-in-progress: false
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sunucudaki guncelleme sayfasini cagir
+        env:
+          ANAHTAR: ${{ secrets.GUNCELLEME_ANAHTARI }}
+          YEDEK: ${{ vars.YEDEK_ADRES }}
+        run: |
+          if [ -z "$ANAHTAR" ]; then echo "HATA: GUNCELLEME_ANAHTARI secret'i eklenmemis."; exit 1; fi
+          sleep 15   # GitHub zip'inin yeni commit'i görmesi için
+          for ADRES in "https://alfalen.com" $YEDEK; do
+            echo "== $ADRES"
+            KOD=$(curl -sS -L -o cikti.txt -w '%{http_code}' --max-time 150 -A "alfalen-github-actions" -G \
+                  "$ADRES/guncelle.php" --data-urlencode "k=$ANAHTAR" --data "t=$(date +%s)" || echo 000)
+            cat cikti.txt 2>/dev/null || true
+            echo "HTTP $KOD"
+            if [ "$KOD" = "200" ] && grep -q "BİTTİ" cikti.txt; then exit 0; fi
+          done
+          exit 1
