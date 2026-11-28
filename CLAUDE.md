@@ -12,6 +12,7 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - Gizli dosyalar GitHub'a gitmez (`.gitignore`): `app/ayarlar.env`, `app/guncelle_anahtar.php`, `GUNCELLEME_ANAHTARI.txt`. Depo herkese açık olacak; içine anahtar yazılmaz.
 - Referans sitelerini (Aynur Tümen, Balkar Otomotiv) göstermek için müşterilerin onayı alınmalı.
 - Fiyat, rakam, müşteri adı uydurulmaz.
+- Sosyal medya danışmanlığı sitede ve asistanda yalnız GENEL anlatılır (yapay zekâ ile analiz eden sistemi biz kuruyoruz); kişinin kendi başına uygulayabileceği yöntem/araç ayrıntısı verilmez.
 
 ## Yapı
 - Kök = sunucudaki `public_html`. `index.php` her isteği `app/router.php`'ye verir.
@@ -30,7 +31,7 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - Bilinmeyen adres ve dil önekli iç adresler (`/en/bilgi`, `/en/api`…) gerçek **404** döner.
 - Her sayfada self-canonical + 7 dil `hreflang` + `x-default`; KVKK, `/bilgi`, 404 `noindex, follow` ve site haritasında yok.
 - `sitemap.xml`: `SITE_HARITASI` (pages.php) × 7 dil, `xhtml:link` karşılıkları ve `lastmod`. **Yeni sayfa eklenince `SITE_HARITASI`'na da eklenir.**
-- Konu sayfaları: `/whatsapp-asistani`, `/proje-danismanligi` (aramalarda doğrudan bulunmak için; FAQPage verisiyle).
+- Konu sayfaları: `/whatsapp-asistani`, `/sosyal-medya-danismanligi`, `/proje-danismanligi` (aramalarda doğrudan bulunmak için; FAQPage verisiyle).
 - Yazı tipi: Poppins (Latin) + aynı ad altında Montserrat (Kiril) ve Cairo (Arapça), hepsi yerel.
 - Google Search Console: alfalen.com alan adı mülkü, Hostinger DNS'teki `google-site-verification` TXT kaydıyla doğrulanır — **bu kayıt asla silinmez**.
 

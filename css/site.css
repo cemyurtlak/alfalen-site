@@ -497,3 +497,4 @@ html,body{overflow-x:clip}
 [dir=rtl] .sahne{direction:ltr}
 [dir=rtl] .sahne .tel-log p,[dir=rtl] .sahne .os-hero h3,[dir=rtl] .sahne .bildirim div,[dir=rtl] .sahne .tel-ust div{direction:rtl;text-align:right}
 @media (max-width:600px){.bt .mini-ekran{flex:none;height:150px}}
+@media (max-width:860px){[dir=rtl] .zaman{padding-left:0;padding-right:4.2rem}[dir=rtl] .zaman::before{left:auto;right:23px}[dir=rtl] .adim-no{left:auto;right:-4.2rem}}

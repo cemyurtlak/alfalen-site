@@ -72,7 +72,7 @@ function layout(array $o): string {
     'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Antalya', 'addressCountry' => 'TR'],
     'areaServed' => [['@type' => 'City', 'name' => 'Antalya'], ['@type' => 'Country', 'name' => 'Türkiye'], 'Worldwide'],
     'founder' => ['@type' => 'Person', 'name' => 'Cem Yurtlak', 'jobTitle' => t('Kurucu, yazılım geliştirici')],
-    'description' => t('Antalya merkezli web tasarım ve yazılım stüdyosu: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.'),
+    'description' => t('Antalya merkezli web tasarım ve yazılım stüdyosu: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.'),
     'knowsLanguage' => I18n::LANGS,
     'sameAs' => array_values(array_filter([$s['instagram'] ?? '', $s['linkedin'] ?? '']))];
   if (!$org['sameAs']) unset($org['sameAs']);
@@ -127,11 +127,11 @@ $ogAlt
   <div class="wrap foot-in">
     <div class="foot-brand">
       {$_(logo_h('logo-light'))}
-      <p>Şirketlere web sitesi ve ihtiyaca özel yazılım; okullara ve öğrenci takımlarına proje ve yarışma danışmanlığı. Antalya merkezli; yüz yüze ya da online çalışıyoruz.</p>
+      <p>Şirketlere web sitesi, ihtiyaca özel yazılım ve sosyal medya danışmanlığı; okullara ve öğrenci takımlarına proje ve yarışma danışmanlığı. Antalya merkezli; yüz yüze ya da online çalışıyoruz.</p>
     </div>
     <div>
       <h2>Hizmetler</h2>
-      <ul><li><a href="/hizmetler#web">Kurumsal web sitesi</a></li><li><a href="/hizmetler#ozel">Size özel yazılım</a></li><li><a href="/whatsapp-asistani">WhatsApp yapay zekâ asistanı</a></li><li><a href="/proje-danismanligi">TÜBİTAK ve TEKNOFEST danışmanlığı</a></li></ul>
+      <ul><li><a href="/hizmetler#web">Kurumsal web sitesi</a></li><li><a href="/hizmetler#ozel">Size özel yazılım</a></li><li><a href="/whatsapp-asistani">WhatsApp yapay zekâ asistanı</a></li><li><a href="/sosyal-medya-danismanligi">Sosyal medya danışmanlığı</a></li><li><a href="/proje-danismanligi">TÜBİTAK ve TEKNOFEST danışmanlığı</a></li></ul>
     </div>
     <div>
       <h2>Sayfalar</h2>

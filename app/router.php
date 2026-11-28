@@ -50,6 +50,7 @@ switch (true) {
   case $route === 'GET /kvkk': html(page_kvkk()); break;
   case $route === 'GET /whatsapp-asistani': html(page_wa()); break;
   case $route === 'GET /proje-danismanligi': html(page_danis()); break;
+  case $route === 'GET /sosyal-medya-danismanligi': html(page_sosyal()); break;
   case $route === 'GET /bilgi': header('X-Robots-Tag: noindex'); html(page_bilgi()); break;
 
   /* ---------- İletişim formu: Cem'in WhatsApp'ına bildirim (ziyaretçinin WhatsApp'ı açılmaz) ---------- */

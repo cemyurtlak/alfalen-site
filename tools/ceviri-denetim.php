@@ -11,7 +11,7 @@ $sayfalar = function () {
   foreach (['0', '1'] as $acik) {
   putenv('ANTHROPIC_API_KEY' . ($acik === '1' ? '=x' : '')); putenv('ASISTAN_BILDIRIM_NUMARASI' . ($acik === '1' ? '=905000000000' : ''));
   putenv('WHATSAPP_TOKEN' . ($acik === '1' ? '=x' : '')); putenv('WHATSAPP_PHONE_NUMBER_ID' . ($acik === '1' ? '=1' : ''));
-  foreach (['page_home', 'page_hizmetler', 'page_fiyatlar', 'page_wa', 'page_danis', 'page_referanslar', 'page_hakkimizda', 'page_kvkk', 'page_404'] as $f) $out[] = $f();
+  foreach (['page_home', 'page_hizmetler', 'page_fiyatlar', 'page_wa', 'page_sosyal', 'page_danis', 'page_referanslar', 'page_hakkimizda', 'page_kvkk', 'page_404'] as $f) $out[] = $f();
   $out[] = page_iletisim();
   $out[] = page_iletisim(true);
   $out[] = page_iletisim(null, 'Lütfen adınızı, telefon numaranızı ve mesajınızı yazıp KVKK onayını işaretleyin.', []);
@@ -22,7 +22,7 @@ $sayfalar = function () {
 };
 // Aynı kalan özel adlar (çevrilmez)
 const AYNI = ['Alfalen', 'alfalen', 'WhatsApp', 'KVKK', 'Aynur Tümen', 'Balkar Otomotiv', 'Cem Yurtlak', 'TÜBİTAK', 'TEKNOFEST', 'Zeytin Koy Otel', 'zeytinkoyotel.com', 'aynurtumen.com.tr', 'balkarotomotiv.com', 'alfalen.com',
-  'Zeytin', 'Koy', 'Z', 'α', '#1042', '#1043', '#1044', '#1045', 'French press', 'SSL', '×', 'Antalya'];
+  'Zeytin', 'Koy', 'Z', 'α', '#1042', '#1043', '#1044', '#1045', 'French press', 'SSL', '×', 'Antalya', 'Instagram', 'YouTube', 'TikTok'];
 $mod = $argv[1] ?? '';
 if ($mod === 'topla') {
   I18n::set('en'); I18n::$missing = [];
