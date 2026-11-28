@@ -8,7 +8,7 @@ function asset_version(): string {
   return $v = base_convert((string)$m, 10, 36); // dosya değişince tarayıcı yeni sürümü alır
 }
 
-const NAV = [['/', 'Ana sayfa'], ['/hizmetler', 'Hizmetler'], ['/referanslar', 'Referanslar'], ['/iletisim', 'İletişim']];
+const NAV = [['/', 'Ana sayfa'], ['/hizmetler', 'Hizmetler'], ['/referanslar', 'Referanslar'], ['/hakkimizda', 'Hakkımızda'], ['/iletisim', 'İletişim']];
 
 function logo_h(string $cls = ''): string {
   return '<a class="logo ' . $cls . '" href="/" aria-label="Alfalen ana sayfa"><img src="/images/alfa.webp" width="48" height="36" alt=""><span>alfalen</span></a>';
@@ -91,11 +91,11 @@ $robots
   <div class="wrap foot-in">
     <div class="foot-brand">
       {$_(logo_h('logo-light'))}
-      <p>Şirketlere web sitesi ve ihtiyaca özel yazılım. Aklınızdaki yazılımı anlatın, birlikte yapalım.</p>
+      <p>Şirketlere web sitesi ve ihtiyaca özel yazılım. Antalya merkezli; yüz yüze ya da online çalışıyoruz.</p>
     </div>
     <div>
       <h2>Sayfalar</h2>
-      <ul><li><a href="/hizmetler">Hizmetler</a></li><li><a href="/referanslar">Referanslar</a></li><li><a href="/iletisim">İletişim</a></li><li><a href="/kvkk">KVKK ve gizlilik</a></li></ul>
+      <ul><li><a href="/hizmetler">Hizmetler</a></li><li><a href="/referanslar">Referanslar</a></li><li><a href="/hakkimizda">Hakkımızda</a></li><li><a href="/iletisim">İletişim</a></li><li><a href="/kvkk">KVKK ve gizlilik</a></li></ul>
     </div>
     <div>
       <h2>İletişim</h2>

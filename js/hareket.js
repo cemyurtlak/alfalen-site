@@ -15,7 +15,7 @@
       ['.blok-bas', 0], ['.sayfa-bas .wrap > *', 90], ['.cta-metin > *', 90], ['.cta-alfa', 0],
       ['.bento > .bt', 90], ['.vitrinler > .vitrin', 0], ['.zaman > li', 140], ['.sss-kap > *', 120], ['.sss details', 50],
       ['.hz-liste > .hz-detay', 70], ['.talep-sol > *', 90], ['.talep-sag > *', 90], ['.chips .chip', 35],
-      ['.iletisim-yan > *', 80], ['.iletisim-form', 0], ['.metin > *', 0],
+      ['.iletisim-yan > *', 80], ['.iletisim-form', 0], ['.metin > *', 0], ['.kurucu-kart', 0], ['.kurucu-metin > *', 80],
     ];
     const isaretli = new Set();
     for (const [sec, ara] of gruplar) {
@@ -48,6 +48,7 @@
     el.addEventListener('pointerleave', () => { hedef.style.removeProperty('--rx'); hedef.style.removeProperty('--ry'); });
   };
   document.querySelectorAll('.bt').forEach(k => egil(k, k, 5, 7));
+  document.querySelectorAll('.kurucu-kart').forEach(k => egil(k, k, 6, 8));
   document.querySelectorAll('.hz-detay, .kanal').forEach(k => egil(k, k, 0, 0));
   document.querySelectorAll('.vitrin-gorsel').forEach(v => { const t = v.querySelector('.tarayici'); if (t) egil(v, t, 4, 6); });
 

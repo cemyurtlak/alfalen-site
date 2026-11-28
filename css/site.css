@@ -314,6 +314,27 @@ html.menu-acik .chat-fab,html.menu-acik .wa-fab{display:none}
 }
 
 
+/* Kurucu / hakkımızda */
+.kurucu{display:grid;grid-template-columns:minmax(260px,.8fr) 1.4fr;gap:clamp(1.8rem,5vw,4rem);align-items:center}
+.kurucu-kart{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:4/5;border-radius:var(--r-l);background:linear-gradient(160deg,#221E63,var(--night) 70%);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:1.8rem;box-shadow:0 40px 70px -40px rgba(20,18,58,.8);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s var(--ease)}
+.kurucu-alfa{position:absolute;z-index:-1;width:120%;max-width:none;left:-10%;top:-12%;opacity:.55;filter:blur(2px) saturate(1.2)}
+.kurucu-harf{font-weight:700;font-size:clamp(4rem,9vw,6.5rem);line-height:1;letter-spacing:-.06em;margin-bottom:auto;padding-top:.2rem;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+.kurucu-kart b{font-size:1.35rem;letter-spacing:-.02em}
+.kurucu-kart small{color:#C9C6E8;font-size:.92rem}
+.kurucu-metin h2{margin-bottom:.4em}
+.kurucu-metin .lead{color:var(--ink);font-weight:500}
+.kurucu-metin p{color:var(--muted)}
+.kurucu-rakam{list-style:none;margin:1.6rem 0 1.2rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.kurucu-rakam li{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;transition:transform .3s var(--ease),border-color .2s}
+.kurucu-rakam li:hover{transform:translateY(-4px);border-color:#C9BBF7}
+.kurucu-rakam b{display:block;color:var(--violet);font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+.kurucu-rakam span{display:block;font-size:.86rem;line-height:1.45;color:var(--muted);margin-top:.25rem}
+.blok:not(.blok-beyaz) .kurucu-rakam li{background:var(--white)}
+.kurucu-etiket{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.kurucu-etiket li{font-size:.85rem;font-weight:500;color:var(--violet-d);background:var(--lilac);border-radius:999px;padding:.35rem .85rem}
+.kurucu-link{margin:1.2rem 0 0;font-weight:600}
+@media (max-width:860px){.kurucu{grid-template-columns:1fr}.kurucu-kart{aspect-ratio:auto;min-height:280px;max-width:420px}.kurucu-rakam{grid-template-columns:1fr}}
+
 /* ===================== Hareket ===================== */
 html,body{overflow-x:clip}
 /* Kaydırınca belirme (sınıfları js/hareket.js ekler; JS yoksa her şey görünür kalır) */

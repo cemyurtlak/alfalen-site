@@ -83,6 +83,42 @@ function demo_sahne(): string {
 HTML;
 }
 
+/* ---------- Kurucu / hakkımızda ---------- */
+function kurucu_bolum(bool $sayfa = false): string {
+  $h = $sayfa ? 'h2' : 'h2';
+  $ek = $sayfa ? '<p>Bir işletme için yazılım yapmak, önce o işi anlamaktan geçer. Bu yüzden ilk görüşmede teknik konuşmayız; işinizin nasıl yürüdüğünü, nerede zaman kaybettiğinizi dinleriz. Sonra size neyin gerçekten işe yarayacağını, neyin gereksiz olduğunu açıkça söyleriz.</p>' : '';
+  $buton = $sayfa ? '' : '<p class="kurucu-link"><a href="/hakkimizda">Bizi daha yakından tanıyın</a></p>';
+  return <<<HTML
+<div class="kurucu">
+  <div class="kurucu-kart" aria-hidden="true">
+    <img class="kurucu-alfa" src="/images/alfa.webp" width="480" height="361" alt="" loading="lazy">
+    <span class="kurucu-harf">CY</span>
+    <b>Cem Yurtlak</b>
+    <small>Kurucu · Yazılım geliştirici</small>
+  </div>
+  <div class="kurucu-metin">
+    <$h>Alfalen’in arkasında kim var?</$h>
+    <p class="lead">Alfalen’i, 21 yıllık yazılım tecrübesini işletmelerin gerçekten işine yarayan sitelere ve yazılımlara dönüştürmek için kurdum.</p>
+    <p>Aynı zamanda STEM ve proje koordinatörüyüm; robotik ve yapay zekâ alanında öğrencilerle TÜBİTAK, TEKNOFEST ve NASA Space Apps Challenge için projeler geliştiriyorum. Yeni teknolojiyi her gün kullanıyor ve öğretiyorum. Size sunduğumuz yapay zekâ asistanları da bu deneyimden geliyor.</p>
+    $ek
+    <ul class="kurucu-rakam">
+      <li><b>21 yıl</b><span>yazılım geliştirme tecrübesi</span></li>
+      <li><b>Tek muhatap</b><span>projenizi baştan sona aynı kişiyle konuşursunuz</span></li>
+      <li><b>Antalya</b><span>yüz yüze görüşüyoruz; dilerseniz online</span></li>
+    </ul>
+    <ul class="kurucu-etiket"><li>STEM ve Proje Koordinatörü</li><li>Robotik</li><li>Yapay zekâ</li><li>Web ve mobil</li></ul>
+    $buton
+  </div>
+</div>
+HTML;
+}
+
+function page_hakkimizda(): string {
+  return layout(['path' => '/hakkimizda', 'title' => 'Hakkımızda', 'description' => 'Alfalen; 21 yıllık yazılım tecrübesiyle Antalya merkezli web sitesi ve özel yazılım hizmeti. Kurucu: Cem Yurtlak.',
+    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Hakkımızda</h1><p class="lead">Antalya merkezli bir yazılım stüdyosuyuz. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.</p></div></section>'
+      . '<section class="blok"><div class="wrap">' . kurucu_bolum(true) . '</div></section>' . cta_bant('Tanışalım, işinizi dinleyelim')]);
+}
+
 function page_home(): string {
   $_ = fn($v) => $v;
   $wa = esc(wa('Merhaba, alfalen.com sitesinden yazıyorum. Ücretsiz ön görüşme istiyorum.'));
@@ -173,6 +209,10 @@ function page_home(): string {
 </section>
 
 <section class="blok blok-beyaz">
+  <div class="wrap">{$_(kurucu_bolum())}</div>
+</section>
+
+<section class="blok">
   <div class="wrap sss-kap">
     <h2>Sık sorulanlar</h2>
     <div class="sss">$sss</div>
@@ -279,7 +319,7 @@ HTML]);
 // Asistanın bilgi kaynağı (arama motorlarına kapalı). Hizmetler ya da süreç değişince asistan da kendiliğinden güncellenir.
 function bilgi_body(): string {
   $s = settings();
-  $h = '<h2>Alfalen hakkında</h2><p>Alfalen; şirketlere web sitesi yapar. Bunun yanında şirketlerin yazılımla ilgili her türlü ihtiyacı için talep alır, iletişime geçer ve size özel yazılım geliştirir (randevu/sipariş/stok takibi, paneller, entegrasyonlar, WhatsApp yapay zekâ asistanı, otomasyon). Barındırma ve bakım da verir. Telefon ve WhatsApp: ' . esc($s['phoneDisplay'] ?? '') . '. Web: alfalen.com</p><h2>Hizmetler</h2>';
+  $h = '<h2>Alfalen hakkında</h2><p>Alfalen; şirketlere web sitesi yapar. Bunun yanında şirketlerin yazılımla ilgili her türlü ihtiyacı için talep alır, iletişime geçer ve size özel yazılım geliştirir (randevu/sipariş/stok takibi, paneller, entegrasyonlar, WhatsApp yapay zekâ asistanı, otomasyon). Barındırma ve bakım da verir. Kurucusu Cem Yurtlak: 21 yıllık yazılım tecrübesi var; aynı zamanda STEM ve proje koordinatörü, robotik ve yapay zekâ alanında öğrencilerle TÜBİTAK, TEKNOFEST ve NASA Space Apps projeleri geliştiriyor. Projeyi baştan sona aynı kişiyle konuşursunuz. Antalya merkezli; Antalya’da yüz yüze görüşülebilir, isteyen online çalışabilir. Telefon ve WhatsApp: ' . esc($s['phoneDisplay'] ?? '') . '. Web: alfalen.com</p><h2>Hizmetler</h2>';
   foreach (HIZMETLER as [$k, $ad, $ozet, $m]) $h .= '<h3>' . esc($ad) . '</h3><p>' . esc($ozet) . '</p><ul>' . implode('', array_map(fn($x) => '<li>' . esc($x) . '</li>', $m)) . '</ul>';
   $h .= '<h2>Referanslar</h2>';
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
