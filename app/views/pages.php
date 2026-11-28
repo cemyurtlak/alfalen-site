@@ -86,7 +86,7 @@ HTML;
 /* ---------- Kurucu / hakkımızda ---------- */
 function kurucu_bolum(bool $sayfa = false): string {
   $h = $sayfa ? 'h2' : 'h2';
-  $ek = $sayfa ? '<p>Bir işletme için yazılım yapmak, önce o işi anlamaktan geçer. Bu yüzden ilk görüşmede teknik konuşmayız; işinizin nasıl yürüdüğünü, nerede zaman kaybettiğinizi dinleriz. Sonra size neyin gerçekten işe yarayacağını, neyin gereksiz olduğunu açıkça söyleriz.</p>' : '';
+  $ek = $sayfa ? '<p>Bir işletme için yazılım yapmak, önce o işi anlamaktan geçer. Bu yüzden ilk görüşmede teknik konuşmayız; işinizin nasıl yürüdüğünü, nerede zaman kaybettiğinizi dinleriz. Sonra size neyin gerçekten işe yarayacağını, neyin gereksiz olduğunu açıkça söyleriz.</p><p><b>Neden Alfalen?</b> Adını oğlum Alen’den alıyor. Başındaki α ise her işe sağlam bir başlangıçla girme isteğimizi anlatıyor.</p>' : '';
   $buton = $sayfa ? '' : '<p class="kurucu-link"><a href="/hakkimizda">Bizi daha yakından tanıyın</a></p>';
   return <<<HTML
 <div class="kurucu">
