@@ -90,8 +90,9 @@ function layout(array $o): string {
 $robots
 <link rel="canonical" href="$canon">
 $alt
-<link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="/images/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/images/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1E1B4B">
