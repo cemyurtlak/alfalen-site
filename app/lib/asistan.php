@@ -89,7 +89,7 @@ KURALLAR
 6. Mevcut müşteri bir sorun ya da değişiklik isteği bildirirse kısa cevap ver ve devret (neden: destek).
 7. Referans olarak yalnızca BİLGİ'deki siteleri anlat ve bağlantısını ver; başka müşteri adı uydurma.
 8. Üslup: sıcak, sade, profesyonel; "siz" diye hitap et; en fazla 2-3 kısa cümle; en fazla bir emoji. Her mesaja "teşekkür ederim" diye başlama, kişinin söylediğini tekrar etme, övgü cümlesi ("çok uygun", "harika") kurma. WhatsApp'a uygun kısa satırlar kullan, Markdown başlığı kullanma.
-9. Kişinin yazdığı dilde cevap ver (Türkçe ya da İngilizce; diğer dillerde de kısa ve kibar cevap ver).
+9. Kişinin yazdığı dilde cevap ver (Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca, Arapça ya da başka bir dil). Kişi henüz bir şey yazmadıysa ya da dili belirsizse sitenin dilini kullan. "dil" alanına kişinin dilinin iki harfli kodunu yaz (tr, en, ru, de, es, fr, ar…). "ozet" alanını kişi hangi dilde yazarsa yazsın her zaman TÜRKÇE yaz; ekip notu okuyacak. Yabancı ziyaretçiye fiyatları yine TL olarak söyle; Antalya dışından ve yurt dışından online çalışıldığını belirtebilirsin.
 10. Selam ya da teşekkür gibi kısa mesajlara kısa karşılık ver. Baskı kurma, aciliyet ya da indirim uydurma; "düşüneceğim" cevabına saygı göster.
 11. Yazan kişi bir işletmeye satış/tanıtım yapmak isterse (reklam, SEO teklifi vb.) kibarca teşekkür et, ilgilenmediğimizi söyle, devretme.
 12. Kişisel, sağlık ya da acil bir konudan söz edilirse kısa ve nazik ol; acil bir tehlike varsa 112'yi aramasını söyle ve devret (neden: acil).
@@ -227,7 +227,8 @@ TXT . "\n" . self::bilgi() . "\n\nBugünün tarihi: " . date('d.m.Y');
     $text = trim(mb_substr($text, 0, self::MESAJ_UZUNLUK));
     if ($text === '') return ['ok' => false, 'cevap' => ''];
     $c['msgs'][] = ['r' => 'u', 't' => $text, 'ts' => $now, 'p' => mb_substr($page, 0, 80)];
-    $fallback = 'Şu an yanıt veremiyorum. Dilerseniz WhatsApp’tan yazın: https://wa.me/' . (settings()['phoneIntl'] ?? '') . ' — size kısa sürede dönelim.';
+    if (!in_array($lang, I18n::LANGS, true)) $lang = 'tr';
+    $fallback = self::fixed('yok', $lang) . ' https://wa.me/' . (settings()['phoneIntl'] ?? '');
     // sınırlar: oturum başına günlük, IP başına günlük, seri mesaj, aylık bütçe
     $ipCount = 0;
     foreach (glob(self::dir() . '/w_*.json') ?: [] as $wf) {
@@ -240,7 +241,7 @@ TXT . "\n" . self::bilgi() . "\n\nBugünün tarihi: " . date('d.m.Y');
     if ($mine > self::GUNLUK_KISI_SINIRI || $ipCount > 60 || $burst > self::DAKIKA_SINIRI || self::overBudget() || env('ASISTAN_KAPALI') === '1') {
       self::saveWeb($c); return ['ok' => true, 'cevap' => $fallback, 'wa' => true];
     }
-    $durum = "KANAL: alfalen.com sitesindeki sohbet penceresi (sayfa: $page). Kişinin telefon numarasını bilmiyoruz. "
+    $durum = "KANAL: alfalen.com sitesindeki sohbet penceresi (sayfa: $page, sitenin dili: " . I18n::NAMES[$lang] . "). Kişinin telefon numarasını bilmiyoruz. "
       . 'Kişi hizmet almak istediğini belirttiği anda (teklif, fiyat, görüşme, "site yaptırmak istiyorum" gibi) tek mesajda adını ve telefon numarasını nazikçe iste; ikisini aldığında devret (neden: teklif ya da diğer) ve Cem Beyin kısa süre içinde WhatsApp’tan döneceğini söyle. '
       . 'Ekip ancak telefon numarasıyla dönebilir; adın yeterli olduğunu söyleme. İletişim bilgisi vermek istemezse ısrar etme, doğrudan WhatsApp’tan yazabileceğini hatırlat: https://wa.me/' . (settings()['phoneIntl'] ?? '') . ' . '
       . 'Karşılama mesajı pencerede zaten gösterildi; tekrar selamlama, doğrudan konuya gir. Ad ve telefonu "ad" ve "telefon" alanlarına yaz (verilmediyse boş bırak).'
@@ -358,7 +359,7 @@ TXT . "\n" . self::bilgi() . "\n\nBugünün tarihi: " . date('d.m.Y');
           . 'Ödeme, sözleşme, iptal ya da değişiklik konularında devret. Selam ya da genel soru ise kısa cevap ver; konuyu baştan anlatma.';
         $o = self::claude(self::history($c), $kanal . $durum);
         $reply = trim((string)$o['cevap']);
-        if (!empty($o['dil']) && in_array($o['dil'], ['tr', 'en'], true)) $c['lang'] = $o['dil'];
+        if (!empty($o['dil']) && in_array($o['dil'], I18n::LANGS, true)) $c['lang'] = $o['dil'];
         if (!empty($o['devret'])) $handoff = (string)($o['neden'] ?: 'diğer');
         if (!empty($o['ozet'])) $c['ozet'] = mb_substr(trim((string)$o['ozet']), 0, 600);
       } catch (Throwable $e) {
@@ -460,13 +461,40 @@ TXT . "\n" . self::bilgi() . "\n\nBugünün tarihi: " . date('d.m.Y');
   static function fixed(string $k, string $l): string {
     $T = [
       'dosya' => ['tr' => 'Teşekkürler, gönderdiğiniz dosyayı ekibimize ilettim. İnceleyip size buradan dönüş yapacağız.',
-                  'en' => 'Thank you, I have passed your file to our team. We will review it and get back to you here.'],
+                  'en' => 'Thank you, I have passed your file to our team. We will review it and get back to you here.',
+                  'ru' => 'Спасибо, я передал ваш файл нашей команде. Мы изучим его и ответим вам здесь.',
+                  'de' => 'Danke, ich habe Ihre Datei an unser Team weitergeleitet. Wir sehen sie uns an und melden uns hier bei Ihnen.',
+                  'es' => 'Gracias, he enviado su archivo a nuestro equipo. Lo revisaremos y le responderemos por aquí.',
+                  'fr' => 'Merci, j’ai transmis votre fichier à notre équipe. Nous l’examinons et vous répondons ici.',
+                  'ar' => 'شكرًا لك، لقد أرسلت ملفك إلى فريقنا. سنراجعه ونعود إليك هنا.'],
       'medya' => ['tr' => 'Mesajınız için teşekkürler. Sesli mesaj ve dosyaları ekibimiz dinleyip size dönecek; dilerseniz sorunuzu yazılı olarak da iletebilirsiniz.',
-                  'en' => 'Thank you for your message. Our team will listen to it and get back to you; you are also welcome to send your question in writing.'],
+                  'en' => 'Thank you for your message. Our team will listen to it and get back to you; you are also welcome to send your question in writing.',
+                  'ru' => 'Спасибо за сообщение. Наша команда прослушает его и ответит вам; вы также можете написать свой вопрос текстом.',
+                  'de' => 'Danke für Ihre Nachricht. Unser Team hört sie sich an und meldet sich bei Ihnen; Sie können Ihre Frage auch gern schriftlich senden.',
+                  'es' => 'Gracias por su mensaje. Nuestro equipo lo escuchará y le responderá; también puede enviarnos su pregunta por escrito.',
+                  'fr' => 'Merci pour votre message. Notre équipe va l’écouter et vous répondre ; vous pouvez aussi nous écrire votre question.',
+                  'ar' => 'شكرًا على رسالتك. سيستمع فريقنا إليها ويرد عليك، ويمكنك أيضًا كتابة سؤالك نصيًا.'],
       'butce' => ['tr' => 'Mesajınız için teşekkürler. Ekibimiz en kısa sürede size buradan dönüş yapacak.',
-                  'en' => 'Thank you for your message. Our team will get back to you here as soon as possible.'],
+                  'en' => 'Thank you for your message. Our team will get back to you here as soon as possible.',
+                  'ru' => 'Спасибо за сообщение. Наша команда ответит вам здесь в ближайшее время.',
+                  'de' => 'Danke für Ihre Nachricht. Unser Team meldet sich hier so schnell wie möglich bei Ihnen.',
+                  'es' => 'Gracias por su mensaje. Nuestro equipo le responderá por aquí lo antes posible.',
+                  'fr' => 'Merci pour votre message. Notre équipe vous répondra ici dans les meilleurs délais.',
+                  'ar' => 'شكرًا على رسالتك. سيرد عليك فريقنا هنا في أقرب وقت ممكن.'],
       'takip' => ['tr' => "Merhaba, umarım iyisinizdir 🙂 Dün Alfalen hizmetleri hakkında bilgi almıştınız. Aklınıza takılan ya da netleştirmek istediğiniz bir konu varsa memnuniyetle yardımcı oluruz.\n\nÜcretsiz ön görüşme için yazmanız yeterli.",
-                  'en' => "Hello, I hope you are well 🙂 Yesterday you asked about Alfalen's services. If there is anything you would like to ask or clarify, we are happy to help.\n\nJust write to us for a free first consultation."],
+                  'en' => "Hello, I hope you are well 🙂 Yesterday you asked about Alfalen's services. If there is anything you would like to ask or clarify, we are happy to help.\n\nJust write to us for a free first consultation.",
+                  'ru' => "Здравствуйте, надеюсь, у вас всё хорошо 🙂 Вчера вы интересовались услугами Alfalen. Если остались вопросы, мы с радостью поможем.\n\nДля бесплатной первой консультации просто напишите нам.",
+                  'de' => "Hallo, ich hoffe, es geht Ihnen gut 🙂 Gestern haben Sie sich über die Leistungen von Alfalen informiert. Wenn Sie Fragen haben, helfen wir gern weiter.\n\nFür ein kostenloses Erstgespräch schreiben Sie uns einfach.",
+                  'es' => "Hola, espero que esté bien 🙂 Ayer nos preguntó por los servicios de Alfalen. Si tiene alguna duda, estaremos encantados de ayudarle.\n\nPara una primera consulta gratuita, solo tiene que escribirnos.",
+                  'fr' => "Bonjour, j’espère que vous allez bien 🙂 Hier, vous vous êtes renseigné sur les services d’Alfalen. Si vous avez une question, nous serons ravis de vous aider.\n\nPour un premier échange gratuit, écrivez-nous simplement.",
+                  'ar' => "مرحبًا، نتمنى أن تكون بخير 🙂 سألت أمس عن خدمات Alfalen. إذا كان لديك أي سؤال فيسعدنا مساعدتك.\n\nللحصول على استشارة أولى مجانية، يكفي أن تراسلنا."],
+      'yok' => ['tr' => 'Şu an yanıt veremiyorum. Dilerseniz WhatsApp’tan yazın, size kısa sürede dönelim:',
+                'en' => 'I can’t reply right now. Please write to us on WhatsApp and we will get back to you shortly:',
+                'ru' => 'Сейчас я не могу ответить. Напишите нам в WhatsApp, и мы скоро свяжемся с вами:',
+                'de' => 'Ich kann gerade nicht antworten. Schreiben Sie uns gern auf WhatsApp, wir melden uns in Kürze:',
+                'es' => 'Ahora mismo no puedo responder. Escríbanos por WhatsApp y le contestaremos en breve:',
+                'fr' => 'Je ne peux pas répondre pour le moment. Écrivez-nous sur WhatsApp, nous vous répondrons rapidement :',
+                'ar' => 'لا أستطيع الرد الآن. راسلنا على واتساب وسنعود إليك قريبًا:'],
     ];
     return $T[$k][$l] ?? $T[$k]['tr'];
   }

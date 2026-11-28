@@ -3,7 +3,8 @@
 Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markası). Yapı, Aynur Tümen sitesinin (`Yapay Zeka Projeleri\instagram\websitesi\aynurtumen-php`) PHP mimarisinin sadeleştirilmiş hâlidir.
 
 ## Kurallar
-- Her zaman **Türkçe** cevap ver. Site şimdilik yalnız Türkçe.
+- Her zaman **Türkçe** cevap ver.
+- **Site 7 dilli**: Türkçe (kök `/`, x-default), `/en`, `/ru`, `/de`, `/es`, `/fr`, `/ar` (Arapça sağdan sola). **Yeni bir metin ya da sayfa eklenince bütün dillere çevirisi de eklenir** ve mobil görünüm her dilde kontrol edilir (özellikle Arapça).
 - **İletişim numarası her yerde Cem'in numarası: 0553 453 43 21 (905534534321)** → `app/data/settings.json`.
 - **Bot hattı 0544 916 84 83**: yalnız WhatsApp Cloud API bot numarasıdır (`WHATSAPP_PHONE_NUMBER_ID`), sitede gösterilmez.
 - **Bütün bildirimler Cem'e gider**: `ASISTAN_BILDIRIM_NUMARASI=905534534321` (sunucudaki `app/ayarlar.env`).
@@ -19,8 +20,19 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - İletişim formu (`POST /iletisim`): bot hattı ayarlıysa mesaj `Asistan::team()` ile Cem'e WhatsApp bildirimi olarak gider; ziyaretçinin WhatsApp'ı açılmaz. Bot ayarlı değilse ya da gönderilemezse ziyaretçinin WhatsApp'ında Cem'e hazır mesaj açılır. Mesajlar `app/data/messages.json`'a da yazılır, `/yonetim`'de görünür.
 - Site sohbeti: `js/sohbet.js` → `POST /api/sohbet` → `Asistan::web()`. Ad + telefon alınınca Cem'e özetli bildirim.
 - Ekip (Cem) bot hattına yazınca: "durum" → günün özeti ve bekleyenler, "bitti 4321" → işi kapatır, "aç" → 24 saatlik ücretsiz bildirim penceresini açar, "test …" → asistanı müşteri gibi dener.
-- Yazı tipleri yerel (`fonts/`, Poppins), Google'a istek yok. Logo: `images/alfa.webp|png` (şeffaf α), favicon ve paylaşım görseli `images/`.
+- Yazı tipleri yerel (`fonts/`), Google'a istek yok. Logo: `images/alfa.webp|png` (şeffaf α), favicon ve paylaşım görseli `images/`.
 - Bilgisayarda deneme: `php -S 127.0.0.1:8080 dev-router.php` → http://127.0.0.1:8080
+
+## Çok dil ve SEO (Balkar/Aynur derslerine göre)
+- `app/lib/i18n.php`: sayfalar Türkçe üretilir; `I18n::translateHtml` metinleri `app/locales/<dil>.json` sözlüğünden çevirir, iç bağlantılara dil önekini ekler. PHP içindeki metinler (başlık, açıklama, WhatsApp hazır mesajı, JSON-LD) `t()` ile çevrilir. Çevrilmeyecek bölüm: `<!--i18n-off-->…<!--i18n-on-->`; önek eklenmeyecek bağlantı: `href="@@/…"`.
+- **Denetim**: `php tools/ceviri-denetim.php` → her dilde eksik çeviri 0 olmalı (eksik metin Türkçe görünür). `php tools/ceviri-denetim.php topla` çevrilecek tüm Türkçe metinleri listeler.
+- Tarayıcı diline göre **yönlendirme yok**; kök adres Türkçe içerik verir. `/tr/...` → 301 köke, `www` → 301, sondaki `/` → 301.
+- Bilinmeyen adres ve dil önekli iç adresler (`/en/bilgi`, `/en/api`…) gerçek **404** döner.
+- Her sayfada self-canonical + 7 dil `hreflang` + `x-default`; KVKK, `/bilgi`, 404 `noindex, follow` ve site haritasında yok.
+- `sitemap.xml`: `SITE_HARITASI` (pages.php) × 7 dil, `xhtml:link` karşılıkları ve `lastmod`. **Yeni sayfa eklenince `SITE_HARITASI`'na da eklenir.**
+- Konu sayfaları: `/whatsapp-asistani`, `/proje-danismanligi` (aramalarda doğrudan bulunmak için; FAQPage verisiyle).
+- Yazı tipi: Poppins (Latin) + aynı ad altında Montserrat (Kiril) ve Cairo (Arapça), hepsi yerel.
+- Google Search Console: alfalen.com alan adı mülkü, Hostinger DNS'teki `google-site-verification` TXT kaydıyla doğrulanır — **bu kayıt asla silinmez**.
 
 ## Güncelleme
 GitHub Desktop → Commit → Push (depo: cemyurtlak/alfalen-site, dal: main) → GitHub Actions sunucudaki `guncelle.php`'yi anahtarla çağırır → dosyalar güncellenir (hiçbir dosya silinmez; ayarlar, mesajlar, konuşmalar korunur). Ayrıntı: `KURULUM.md`.

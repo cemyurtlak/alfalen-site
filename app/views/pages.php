@@ -18,6 +18,19 @@ const HIZMETLER = [
     ['Proje fikri, araştırma planı ve yöntem', 'Proje raporu, poster ve sunum hazırlığı', 'Robotik, yazılım ve yapay zekâ uygulamaları', 'Okullar, öğretmenler ve öğrenci takımları için']],
 ];
 
+// Site haritasına girecek sayfalar: adres => [içeriğini üreten dosyalar, öncelik]. Yeni sayfa eklenince buraya da ekleyin.
+const SITE_HARITASI = [
+  '/' => [['views/pages.php', 'views/layout.php'], '1.0'],
+  '/hizmetler' => [['views/pages.php'], '0.9'],
+  '/fiyatlar' => [['views/pages.php'], '0.9'],
+  '/whatsapp-asistani' => [['views/pages.php'], '0.8'],
+  '/proje-danismanligi' => [['views/pages.php'], '0.8'],
+  '/referanslar' => [['views/pages.php'], '0.7'],
+  '/hakkimizda' => [['views/pages.php'], '0.7'],
+  '/iletisim' => [['views/pages.php'], '0.7'],
+];
+const FORM_KONULAR = ['Web sitesi', 'Özel yazılım talebi', 'WhatsApp asistanı', 'Site sohbet asistanı', 'Otomasyon / panel', 'Proje ve yarışma danışmanlığı', 'Diğer'];
+
 const REFERANSLAR = [
   ['Aynur Tümen', 'Aile dizimi ve konstelasyon', 'https://www.aynurtumen.com.tr', 'aynurtumen.com.tr',
     'Dört dilli (Türkçe, İngilizce, Rusça, Almanca) site; WhatsApp yapay zekâ asistanı, site içi sohbet, randevu akışı ve WhatsApp mesajıyla güncellenen etkinlik takvimi.'],
@@ -117,8 +130,8 @@ function fiyat_bolum(bool $sayfa = false): string {
 }
 
 function page_fiyatlar(): string {
-  return layout(['path' => '/fiyatlar', 'title' => 'Fiyatlar', 'description' => 'Web sitesi fiyatları: tanıtım sayfası 10.000 TL, kurumsal site 20.000 TL, dinamik site 30.000 TL’den başlayan fiyatlarla. Yapay zekâ asistanı +5.000 TL.',
-    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Fiyatlar</h1><p class="lead">Başlangıç fiyatlarımız aşağıda. Kesin fiyatı ön görüşmeden sonra yazılı teklif olarak iletiyoruz.</p></div></section>'
+  return layout(['path' => '/fiyatlar', 'title' => 'Web Sitesi Fiyatları ve Paketler', 'description' => 'Web sitesi fiyatları: tanıtım sayfası 10.000 TL, kurumsal web sitesi 20.000 TL, dinamik site 30.000 TL’den başlıyor. İlk yıl alan adı ve barındırma dahil; yapay zekâ asistanı +5.000 TL.',
+    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Web sitesi fiyatları</h1><p class="lead">Başlangıç fiyatlarımız aşağıda. Kesin fiyatı ön görüşmeden sonra yazılı teklif olarak iletiyoruz.</p></div></section>'
       . '<section class="blok"><div class="wrap">' . fiyat_bolum(true) . '</div></section>' . cta_bant('Size uygun paketi birlikte seçelim')]);
 }
 
@@ -151,7 +164,7 @@ HTML;
 }
 
 function page_hakkimizda(): string {
-  return layout(['path' => '/hakkimizda', 'title' => 'Hakkımızda', 'description' => 'Alfalen; 21 yıllık yazılım tecrübesiyle Antalya merkezli web sitesi ve özel yazılım hizmeti. Kurucu: Cem Yurtlak.',
+  return layout(['path' => '/hakkimizda', 'title' => 'Hakkımızda: Kurucumuz Cem Yurtlak', 'description' => 'Alfalen; 21 yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım stüdyosu. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Hakkımızda</h1><p class="lead">Antalya merkezli bir yazılım stüdyosuyuz. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.</p></div></section>'
       . '<section class="blok"><div class="wrap">' . kurucu_bolum(true) . '</div></section>' . cta_bant('Tanışalım, işinizi dinleyelim')]);
 }
@@ -164,14 +177,16 @@ function page_home(): string {
   $adim = '';
   foreach (SURECLER as $i => [$ad, $not]) $adim .= '<li><span class="adim-no">' . ($i + 1) . '</span><h3>' . esc($ad) . '</h3><p>' . esc($not) . '</p></li>';
   $talepler = ['Randevu / rezervasyon sistemi', 'Sipariş ve stok takibi', 'Müşteri ve talep yönetimi', 'Yönetim paneli ve raporlar', 'Mevcut programlarla entegrasyon', 'Mobil uygulama', 'Başka bir şey'];
-  $chips = implode('', array_map(fn($t) => '<button type="button" class="chip" data-talep="' . esc($t) . '" aria-pressed="false">' . esc($t) . '</button>', $talepler));
-  return layout(['path' => '/', 'dark' => true, 'body' => <<<HTML
+  $chips = implode('', array_map(fn($x) => '<button type="button" class="chip" data-talep="' . esc(t($x)) . '" aria-pressed="false">' . esc($x) . '</button>', $talepler));
+  $yaziBos = esc(t('Talebi yazmaya başlayın'));
+  $yaziDolu = esc(t('Bu talebi yazmaya devam edin'));
+  return layout(['path' => '/', 'dark' => true, 'ld' => [faq_ld(SSS)], 'body' => <<<HTML
 <section class="hero">
   <div class="hero-isik" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-metin">
       <h1>Şirketiniz için web sitesi. İşiniz için gereken her yazılım.</h1>
-      <p class="lead">Kurumsal sitenizi kuruyoruz. Randevu, sipariş, panel, WhatsApp asistanı… Aklınızdaki yazılımı anlatın, birlikte planlayıp yapalım.</p>
+      <p class="lead">Antalya’dan Türkiye’nin her yerine ve yurt dışına kurumsal web sitesi kuruyoruz. Randevu, sipariş, panel, WhatsApp asistanı… Aklınızdaki yazılımı anlatın, birlikte planlayıp yapalım.</p>
       <div class="hero-btns"><a class="btn btn-parlak" href="$wa" target="_blank" rel="noopener">{$_(WA_ICON)}Ön görüşme ayarlayın</a><a class="btn btn-cizgi" href="/iletisim?konu=yazilim">Yazılım talebi bırakın</a></div>
     </div>
     {$_(demo_sahne())}
@@ -196,7 +211,7 @@ function page_home(): string {
           <div class="mt-sat"><i>#1045</i><span>Kupa seti</span><em class="ok">Hazır</em></div>
         </div>
       </a>
-      <a class="bt bt-wa" href="/hizmetler#wa">
+      <a class="bt bt-wa" href="/whatsapp-asistani">
         <div class="mini-balon" aria-hidden="true"><p class="b">Bugün açık mısınız?</p><p class="a">Evet, 21.00’e kadar açığız.</p></div>
         <div><h3>WhatsApp yapay zekâ asistanı</h3><p>Gece gündüz ilk cevabı verir, önemli konuşmayı size aktarır.</p></div>
       </a>
@@ -213,7 +228,7 @@ function page_home(): string {
         <ul class="durum-liste" aria-hidden="true"><li>SSL aktif</li><li>Yedek alındı</li><li>Güncel</li></ul>
       </a>
     </div>
-    <a class="danis-bant" href="/hizmetler#danis">
+    <a class="danis-bant" href="/proje-danismanligi">
       {$_(hizmet_ikon('danis'))}
       <div><h3>Proje ve yarışma danışmanlığı</h3><p>TÜBİTAK ve TEKNOFEST başta olmak üzere ulusal ve uluslararası proje ve robotik yarışmalarında, tüm branşlarda okullara, öğretmenlere ve öğrenci takımlarına danışmanlık veriyoruz.</p></div>
       <ul aria-hidden="true"><li>TÜBİTAK</li><li>TEKNOFEST</li><li>Robotik yarışmaları</li><li>Uluslararası yarışmalar</li></ul>
@@ -237,7 +252,7 @@ function page_home(): string {
     <div class="talep-sag" data-talep-kutu>
       <p class="talep-soru" id="talep-soru">Neye ihtiyacınız var?</p>
       <div class="chips" role="group" aria-labelledby="talep-soru">$chips</div>
-      <a class="btn btn-parlak" href="/iletisim?konu=yazilim" data-talep-git>Talebi yazmaya başlayın</a>
+      <a class="btn btn-parlak" href="/iletisim?konu=yazilim" data-talep-git data-bos="$yaziBos" data-dolu="$yaziDolu">Talebi yazmaya başlayın</a>
     </div>
   </div>
 </section>
@@ -282,15 +297,17 @@ function page_hizmetler(): string {
   $out = '';
   foreach (HIZMETLER as [$k, $ad, $ozet, $maddeler]) {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $maddeler));
-    $out .= '<article class="hz-detay" id="' . $k . '">' . hizmet_ikon($k) . '<div><h2>' . esc($ad) . '</h2><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul></div></article>';
+    $git = ['wa' => '/whatsapp-asistani', 'danis' => '/proje-danismanligi'][$k] ?? '';
+    $out .= '<article class="hz-detay" id="' . $k . '">' . hizmet_ikon($k) . '<div><h2>' . esc($ad) . '</h2><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul>'
+      . ($git ? '<p class="hz-git"><a href="' . $git . '">Ayrıntılı bilgi</a></p>' : '') . '</div></article>';
   }
-  return layout(['path' => '/hizmetler', 'title' => 'Hizmetler', 'description' => 'Kurumsal web sitesi, size özel yazılım, WhatsApp yapay zekâ asistanı, site içi sohbet asistanı, otomasyon, alan adı ve barındırma; TÜBİTAK, TEKNOFEST ve robotik yarışmaları için proje danışmanlığı.',
-    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>İşletmenize göre seçin, birlikte kuralım</h1><p class="lead">Her hizmeti ayrı ayrı ya da birlikte alabilirsiniz. Fiyat, seçtiğiniz kapsama göre netleşir.</p></div></section>'
+  return layout(['path' => '/hizmetler', 'title' => 'Web Tasarım, Özel Yazılım ve Yapay Zekâ Hizmetleri', 'description' => 'Kurumsal web sitesi tasarımı, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı (chatbot), site içi sohbet asistanı, otomasyon, alan adı ve barındırma; TÜBİTAK ve TEKNOFEST proje danışmanlığı.',
+    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Web tasarım ve yazılım hizmetleri</h1><p class="lead">İşletmenize göre seçin, birlikte kuralım. Her hizmeti ayrı ayrı ya da birlikte alabilirsiniz. Fiyat, seçtiğiniz kapsama göre netleşir.</p></div></section>'
       . '<section class="blok"><div class="wrap hz-liste">' . $out . '</div></section>' . cta_bant('Hangisinin size uygun olduğundan emin değil misiniz?')]);
 }
 
 function page_referanslar(): string {
-  return layout(['path' => '/referanslar', 'title' => 'Referanslar', 'description' => 'Alfalen’in yayındaki web sitesi ve yazılım projeleri.',
+  return layout(['path' => '/referanslar', 'title' => 'Referanslar ve Örnek Web Siteleri', 'description' => 'Alfalen’in yaptığı, yayındaki web siteleri: çok dilli kurumsal siteler, WhatsApp yapay zekâ asistanı, ilan aktarımı ve yönetim paneli örnekleri.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Yayındaki işlerimiz</h1><p class="lead">Kurduğumuz siteleri bizzat ziyaret edip deneyebilirsiniz.</p></div></section>'
       . '<section class="blok"><div class="wrap">' . ref_vitrin() . '</div></section>' . cta_bant()]);
 }
@@ -301,16 +318,17 @@ function page_iletisim(?bool $ok = null, string $err = '', array $b = []): strin
   $waOn = form_wa_on();
   $msg = $ok === true ? '<p class="uyari ok" role="status">Mesajınız bize ulaştı, teşekkürler. En kısa sürede size dönüş yapacağız.</p>'
     : ($err !== '' ? '<p class="uyari hata" role="alert">' . esc($err) . '</p>' : '');
-  if (!isset($b['message']) && ($ih = trim((string)($_GET['ihtiyac'] ?? ''))) !== '') $b['message'] = 'İhtiyacım: ' . mb_substr($ih, 0, 200) . "\n\n";
+  if (!isset($b['message']) && ($ih = trim((string)($_GET['ihtiyac'] ?? ''))) !== '') $b['message'] = t('İhtiyacım:') . ' ' . mb_substr($ih, 0, 200) . "\n\n";
   $v = fn($k) => esc($b[$k] ?? '');
-  $konular = ['Web sitesi', 'Özel yazılım talebi', 'WhatsApp asistanı', 'Site sohbet asistanı', 'Otomasyon / panel', 'Proje ve yarışma danışmanlığı', 'Diğer'];
-  $sec = $b['topic'] ?? (($_GET['konu'] ?? '') === 'yazilim' ? 'Özel yazılım talebi' : '');
-  $opt = implode('', array_map(fn($k) => '<option' . ($sec === $k ? ' selected' : '') . '>' . esc($k) . '</option>', $konular));
+  $konu = (string)($_GET['konu'] ?? '');
+  $sec = $b['topic'] ?? (['yazilim' => 'Özel yazılım talebi', 'whatsapp' => 'WhatsApp asistanı', 'danismanlik' => 'Proje ve yarışma danışmanlığı'][$konu] ?? '');
+  // Görünen metin ziyaretçinin dilinde, gönderilen değer Türkçe (bildirim Cem'e Türkçe gider)
+  $opt = implode('', array_map(fn($k) => '<option value="' . esc($k) . '"' . ($sec === $k ? ' selected' : '') . '>' . esc($k) . '</option>', FORM_KONULAR));
   $btn = $waOn ? 'Gönder' : 'WhatsApp’ta gönder';
   $not = $waOn ? 'Mesajınız doğrudan bize iletilir; size WhatsApp’tan dönüş yaparız.' : 'Gönder’e bastığınızda bilgileriniz WhatsApp’ta hazır mesaj olarak açılır.';
   $wa = esc(wa());
   $tel = esc('+' . ($s['phoneIntl'] ?? ''));
-  $phone = esc($s['phoneDisplay'] ?? '');
+  $phone = '<bdi dir="ltr">' . esc($s['phoneDisplay'] ?? '') . '</bdi>'; // Arapça sayfada numara ters dönmesin
   $form = $ok === true ? '' : <<<HTML
 <form class="form" method="post" action="/iletisim" novalidate>
   <div class="alan"><label for="f-ad">Adınız soyadınız</label><input id="f-ad" name="name" autocomplete="name" required value="{$v('name')}"></div>
@@ -323,7 +341,7 @@ function page_iletisim(?bool $ok = null, string $err = '', array $b = []): strin
   <div class="alan-tam form-alt"><button class="btn" type="submit">$btn</button><small>$not</small></div>
 </form>
 HTML;
-  return layout(['path' => '/iletisim', 'title' => 'İletişim', 'description' => 'Alfalen ile iletişime geçin: web sitesi, özel yazılım ve proje ve yarışma danışmanlığı için telefon, WhatsApp ve iletişim formu.',
+  return layout(['path' => '/iletisim', 'title' => 'İletişim ve Teklif Alın', 'description' => 'Alfalen ile iletişime geçin: web sitesi, özel yazılım, WhatsApp asistanı ve proje danışmanlığı için telefon, WhatsApp ve iletişim formu. Antalya’da yüz yüze, her yerde online.',
     'body' => <<<HTML
 <section class="sayfa-bas"><div class="wrap"><h1>Bize ulaşın</h1><p class="lead">Web sitesi, yazılım ya da proje ve yarışma danışmanlığı talebinizi formdan iletin veya doğrudan WhatsApp’tan yazın.</p></div></section>
 <section class="blok"><div class="wrap iletisim">
@@ -340,8 +358,8 @@ HTML]);
 
 function page_kvkk(): string {
   $s = settings();
-  $phone = esc($s['phoneDisplay'] ?? '');
-  return layout(['path' => '/kvkk', 'title' => 'KVKK ve gizlilik', 'description' => 'Alfalen kişisel verilerin korunması aydınlatma metni.', 'body' => <<<HTML
+  $phone = '<bdi dir="ltr">' . esc($s['phoneDisplay'] ?? '') . '</bdi>'; // Arapça sayfada numara ters dönmesin
+  return layout(['path' => '/kvkk', 'title' => 'KVKK ve gizlilik', 'description' => 'Alfalen kişisel verilerin korunması aydınlatma metni.', 'noindex' => true, 'body' => <<<HTML
 <section class="sayfa-bas"><div class="wrap dar"><h1>KVKK aydınlatma metni ve gizlilik</h1></div></section>
 <section class="blok"><div class="wrap dar metin">
 <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında alfalen.com üzerinden paylaştığınız kişisel verilerin nasıl işlendiğini açıklar.</p>
@@ -354,7 +372,7 @@ function page_kvkk(): string {
 <h2>Verileri kimlerle paylaşıyoruz?</h2>
 <p>Hizmetin çalışması için gerekli altyapı sağlayıcılarıyla: barındırma (Hostinger), WhatsApp (Meta) ve yapay zekâ (Anthropic). Bu sağlayıcıların bir kısmının sunucuları yurt dışındadır.</p>
 <h2>Haklarınız</h2>
-<p>Kanunun 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini ya da silinmesini isteme haklarına sahipsiniz. Talebinizi WhatsApp ya da telefonla ($phone) iletebilirsiniz.</p>
+<p>Kanunun 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini ya da silinmesini isteme haklarına sahipsiniz. Talebinizi WhatsApp ya da telefonla iletebilirsiniz: <b>$phone</b></p>
 <h2>Çerezler</h2>
 <p>Site, reklam ya da izleme çerezi kullanmaz. Sohbet penceresi, konuşmanın sayfalar arasında sürmesi için yalnızca tarayıcı sekmeniz açıkken geçerli olan geçici bir kayıt tutar.</p>
 </div></section>
@@ -369,7 +387,8 @@ function bilgi_body(): string {
   $h .= '<h2>Referanslar</h2>';
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
   $h .= '<h2>Çalışma süreci</h2><ol>' . implode('', array_map(fn($x) => '<li>' . esc($x[0]) . ': ' . esc($x[1]) . '</li>', SURECLER)) . '</ol>';
-  $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', SSS));
+  $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, DANIS_SSS)));
+  $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';
   $h .= '<h2>Fiyat (başlangıç fiyatları)</h2><ul>';
   foreach (FIYATLAR as [$ad, $tl, $ozet, $m]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . ' TL’den başlayan. ' . esc($ozet) . ' (' . esc(implode('; ', $m)) . ')</li>';
   foreach (FIYAT_EK as [$ad, $tl, $not]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . '. ' . esc($not) . '</li>';
@@ -378,6 +397,94 @@ function bilgi_body(): string {
 }
 function page_bilgi(): string {
   return layout(['path' => '/bilgi', 'title' => 'Bilgi', 'noindex' => true, 'noChat' => true, 'body' => '<section class="blok"><div class="wrap dar metin">' . bilgi_body() . '</div></section>']);
+}
+
+/* ---------- Konu sayfaları (aramada doğrudan bulunmak için) ---------- */
+const WA_SSS = [
+  ['Mevcut WhatsApp numaramı kullanabilir miyim?', 'Çoğu durumda evet. Kurulumda numaranızın durumuna göre en uygun yolu birlikte seçiyoruz; isterseniz asistan için ayrı bir numara da kullanılabilir.'],
+  ['Her ay size ücret ödeyecek miyim?', 'Hayır, bize aylık abonelik ödemezsiniz. Yapay zekâ ve WhatsApp (Meta) kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır. Tutar mesaj sayısına göre değişir; kurulumdan önce size tahmini bir rakam veririz.'],
+  ['Asistan yanlış bilgi verir mi?', 'Asistan yalnızca sizin verdiğiniz bilgilere dayanır. Bilmediği bir konu ya da kayıt, ödeme gibi önemli bir adım olduğunda konuşmayı size aktarır.'],
+  ['Hangi dillerde cevap verir?', 'Müşteriniz hangi dilde yazarsa asistan o dilde cevap verir: Türkçe, İngilizce, Rusça, Almanca, Arapça ve daha fazlası. Turizm bölgelerindeki işletmeler için büyük kolaylık.'],
+  ['Kurulum ne kadar sürer?', 'Bilgileriniz hazırsa ve Meta onayı gecikmezse genellikle bir hafta içinde hattınız çalışır hâle gelir.'],
+];
+const DANIS_SSS = [
+  ['Projeyi siz mi yazıyorsunuz?', 'Hayır. Proje öğrencinin emeğidir. Biz fikri geliştirmeye, yöntemi kurmaya, raporu ve sunumu güçlendirmeye rehberlik ediyoruz.'],
+  ['Hangi branşlarda destek veriyorsunuz?', 'Tüm branşlarda: fen bilimleri, matematik, yazılım, robotik, yapay zekâ, sosyal bilimler ve daha fazlası.'],
+  ['Online danışmanlık veriyor musunuz?', 'Evet. Antalya’da yüz yüze, diğer şehirlerde ve yurt dışında online çalışıyoruz.'],
+  ['Ücret nasıl belirleniyor?', 'Yarışmaya, takım sayısına ve görüşme sıklığına göre. Kısa bir görüşmeden sonra yazılı teklif veriyoruz.'],
+];
+
+function faq_ld(array $sss): array {
+  return ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($x) => ['@type' => 'Question', 'name' => t($x[0]), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => t($x[1])]], $sss)];
+}
+function sss_h(array $sss): string {
+  return implode('', array_map(fn($x) => '<details><summary>' . esc($x[0]) . '</summary><p>' . esc($x[1]) . '</p></details>', $sss));
+}
+function liste_h(array $l, string $cls = 'tik'): string {
+  return '<ul class="' . $cls . '">' . implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $l)) . '</ul>';
+}
+function adim_h(array $adimlar): string {
+  $o = '';
+  foreach ($adimlar as $i => [$ad, $not]) $o .= '<li><span class="adim-no">' . ($i + 1) . '</span><h3>' . esc($ad) . '</h3><p>' . esc($not) . '</p></li>';
+  return '<ol class="zaman zaman-3">' . $o . '</ol>';
+}
+
+function page_wa(): string {
+  $_ = fn($v) => $v;
+  $wa = esc(wa('Merhaba, alfalen.com sitesinden yazıyorum. WhatsApp yapay zekâ asistanı hakkında bilgi almak istiyorum.'));
+  $yapar = ['Fiyat, adres, çalışma saati gibi sık soruları sizin bilgilerinizle cevaplar', 'Randevu, rezervasyon ve teklif taleplerini ad ve telefonla birlikte toplar', 'Müşteri hangi dilde yazarsa o dilde cevap verir',
+    'Önemli bir konuşmayı özetiyle birlikte WhatsApp’ınıza bildirir', 'Siz konuşmaya girince kenara çekilir', 'Bilmediği konuda uydurmaz, sizi devreye sokar'];
+  $kimler = ['Oteller ve pansiyonlar', 'Klinikler ve sağlık merkezleri', 'Galeriler ve emlak ofisleri', 'Restoranlar ve kafeler', 'Eğitim kurumları ve kurslar', 'Danışmanlar ve serbest çalışanlar'];
+  $adim = adim_h([['Bilgilerinizi topluyoruz', 'Hizmetleriniz, fiyatlarınız ve sık gelen sorular asistanın bilgi kaynağı olur.'],
+    ['WhatsApp Business API kurulumu', 'Numara onayı, mesaj şablonları ve güvenli bağlantı bizde; Meta tarafındaki işleri biz yürütüyoruz.'],
+    ['Test edip yayına alıyoruz', 'Birlikte deniyoruz; cevaplar sizin üslubunuza uyunca hattı açıyoruz.']]);
+  return layout(['path' => '/whatsapp-asistani', 'title' => 'WhatsApp Yapay Zekâ Asistanı ve Chatbot Kurulumu',
+    'description' => 'İşletmeniz için WhatsApp yapay zekâ asistanı (chatbot): 7/24 ilk cevap, randevu ve teklif toplama, çok dilli destek, size bildirim. WhatsApp Business API kurulumu dahil, +7.500 TL.',
+    'ld' => [faq_ld(WA_SSS), ['@type' => 'Service', 'name' => t('WhatsApp yapay zekâ asistanı'), 'serviceType' => 'WhatsApp chatbot', 'provider' => ['@id' => site_url() . '/#alfalen'], 'areaServed' => 'Worldwide']],
+    'body' => <<<HTML
+<section class="sayfa-bas"><div class="wrap"><h1>WhatsApp yapay zekâ asistanı</h1><p class="lead">İşletmenizin WhatsApp hattına yazan herkese gece gündüz, saniyeler içinde ilk cevabı veren dijital asistan. Sık soruları cevaplar, randevu ve teklif taleplerini toplar, önemli konuşmayı size aktarır.</p>
+<div class="hero-btns"><a class="btn btn-parlak" href="$wa" target="_blank" rel="noopener">{$_(WA_ICON)}Asistanı konuşalım</a><a class="btn btn-cizgi" href="/iletisim?konu=whatsapp">İletişim formu</a></div></div></section>
+<section class="blok"><div class="wrap konu-iki">
+  <div><h2>Neler yapar?</h2>{$_(liste_h($yapar))}</div>
+  <div><h2>Kimler için?</h2>{$_(liste_h($kimler, 'etiketler'))}<p class="kucuk">Gece gelen mesajı sabaha bırakmak istemeyen her işletme için.</p></div>
+</div></section>
+<section class="blok blok-beyaz"><div class="wrap"><div class="blok-bas"><h2>Üç adımda kurulum</h2></div>$adim</div></section>
+<section class="blok"><div class="wrap konu-fiyat">
+  <h2>Fiyat</h2>
+  <p><b>Kurulum +7.500 TL.</b> Meta kurulumu dahildir. Yapay zekâ ve WhatsApp kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır, üzerine ücret eklemeyiz.</p>
+  <p><a href="/fiyatlar">Tüm fiyatları görün</a></p>
+</div></section>
+<section class="blok blok-beyaz"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(WA_SSS))}</div></div></section>
+{$_(cta_bant('Müşterileriniz cevapsız kalmasın'))}
+HTML]);
+}
+
+function page_danis(): string {
+  $_ = fn($v) => $v;
+  $wa = esc(wa('Merhaba, alfalen.com sitesinden yazıyorum. Proje ve yarışma danışmanlığı hakkında bilgi almak istiyorum.'));
+  $yarisma = ['TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri', 'TÜBİTAK 2204-B Ortaokul Öğrencileri Araştırma Projeleri', 'TÜBİTAK 4006 Bilim Fuarları', 'TEKNOFEST teknoloji yarışmaları', 'Ulusal ve uluslararası robotik yarışmaları', 'NASA Space Apps Challenge ve uluslararası proje yarışmaları'];
+  $yapilan = ['Proje fikri, araştırma planı ve yöntem', 'Proje raporu, poster ve sunum hazırlığı', 'Robotik, yazılım ve yapay zekâ uygulamaları', 'Jüri sunumu provası ve geri bildirim', 'Öğretmenlere proje yazma ve yürütme eğitimleri'];
+  $kimler = ['Okul yöneticileri ve STEM koordinatörleri', 'Danışman öğretmenler', 'Öğrenci takımları ve veliler'];
+  $adim = adim_h([['Tanışma', 'Yarışmayı, takımı ve elinizdeki fikri dinliyoruz.'], ['Yol haritası', 'Takvime göre araştırma, geliştirme ve rapor adımlarını planlıyoruz.'], ['Düzenli görüşmeler', 'Yüz yüze ya da online görüşmelerle projeyi başvuruya ve finale hazırlıyoruz.']]);
+  return layout(['path' => '/proje-danismanligi', 'title' => 'TÜBİTAK ve TEKNOFEST Proje Danışmanlığı',
+    'description' => 'TÜBİTAK 2204, 4006, TEKNOFEST ve robotik yarışmaları için proje danışmanlığı: fikir, yöntem, rapor, poster ve sunum. Okullara, öğretmenlere ve öğrenci takımlarına; Antalya’da yüz yüze, her yerde online.',
+    'ld' => [faq_ld(DANIS_SSS), ['@type' => 'Service', 'name' => t('Proje ve yarışma danışmanlığı'), 'serviceType' => 'Educational consulting', 'provider' => ['@id' => site_url() . '/#alfalen'], 'areaServed' => 'TR']],
+    'body' => <<<HTML
+<section class="sayfa-bas"><div class="wrap"><h1>TÜBİTAK ve TEKNOFEST proje danışmanlığı</h1><p class="lead">Okullara, öğretmenlere ve öğrenci takımlarına; ulusal ve uluslararası proje ve robotik yarışmalarında, tüm branşlarda fikirden finale danışmanlık.</p>
+<div class="hero-btns"><a class="btn btn-parlak" href="$wa" target="_blank" rel="noopener">{$_(WA_ICON)}Danışmanlık için yazın</a><a class="btn btn-cizgi" href="/iletisim?konu=danismanlik">İletişim formu</a></div></div></section>
+<section class="blok"><div class="wrap konu-iki">
+  <div><h2>Hangi yarışmalar?</h2>{$_(liste_h($yarisma))}</div>
+  <div><h2>Neler yapıyoruz?</h2>{$_(liste_h($yapilan))}<h3 class="konu-alt">Kimler için?</h3>{$_(liste_h($kimler, 'etiketler'))}</div>
+</div></section>
+<section class="blok blok-beyaz"><div class="wrap"><div class="blok-bas"><h2>Nasıl çalışıyoruz?</h2></div>$adim</div></section>
+<section class="blok"><div class="wrap konu-fiyat">
+  <h2>Danışmanınız</h2>
+  <p>Cem Yurtlak; STEM ve proje koordinatörü, robotik uzmanı ve 21 yıllık yazılım geliştirici. Her yıl öğretmenlere öğrenci projesi yürütme ve proje yazma eğitimleri veriyor; öğrenci takımlarıyla TÜBİTAK, TEKNOFEST ve NASA Space Apps projeleri geliştiriyor.</p>
+  <p><a href="/hakkimizda">Hakkımızda</a></p>
+</div></section>
+<section class="blok blok-beyaz"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(DANIS_SSS))}</div></div></section>
+{$_(cta_bant('Bu yılın projesini birlikte güçlendirelim'))}
+HTML]);
 }
 
 function page_404(): string {

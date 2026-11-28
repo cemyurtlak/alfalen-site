@@ -7,6 +7,14 @@
 @font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/poppins-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/poppins-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/montserrat-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cairo-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/montserrat-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Poppins;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/cairo-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/montserrat-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cairo-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/montserrat-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/cairo-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 
 
 :root{
@@ -26,7 +34,7 @@ p{margin:0 0 1em}
 .wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
 .dar{width:min(780px,100% - 2.5rem)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:-999px;top:0;background:var(--white);color:var(--ink);padding:.6rem 1rem;z-index:100}.skip:focus{left:1rem}
+.skip{position:absolute;inset-inline-start:1rem;top:-200px;background:var(--white);color:var(--ink);padding:.6rem 1rem;z-index:100}.skip:focus{top:.5rem}
 :focus-visible{outline:3px solid #8C6BFF;outline-offset:3px;border-radius:6px}
 .ico{width:1.2em;height:1.2em;flex:none}
 .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--muted);max-width:40rem;line-height:1.65}
@@ -142,7 +150,7 @@ p{margin:0 0 1em}
 .bt-bakim{grid-column:span 2;flex-direction:row;align-items:center}
 .bt-bakim>div{flex:1}
 @media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.bt-web,.bt-bakim{grid-column:span 2}.bt-ozel{grid-row:auto}}
-@media (max-width:600px){.bento{grid-template-columns:1fr}.bt-web,.bt-bakim{grid-column:auto;flex-direction:column;align-items:stretch}.mini-ekran{flex:none;width:100%;height:150px}.durum-liste{flex-direction:row;flex-wrap:wrap}}
+@media (max-width:600px){.bento{grid-template-columns:1fr}.bt-web,.bt-bakim{grid-column:auto;flex-direction:column;align-items:stretch}.bt-web>div:first-child{flex:none}.mini-ekran{flex:none;width:100%;height:150px}.durum-liste{flex-direction:row;flex-wrap:wrap}}
 .mini-ekran{position:relative;flex:1 1 45%;height:150px}
 .me-masa{position:absolute;inset:0 18% 10px 0;border-radius:12px;background:var(--paper);border:1px solid var(--line);padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .me-masa i{width:22%;height:8px;border-radius:4px;background:#DAD6EE}.me-masa i:first-child{background:var(--violet);width:16%}
@@ -250,7 +258,7 @@ p{margin:0 0 1em}
 .onay input{width:20px;height:20px;margin-top:.2rem;accent-color:var(--violet);flex:none}
 .form-alt{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
 .form-alt small{color:var(--muted)}
-.tuzak{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.tuzak{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);opacity:0;pointer-events:none}
 .uyari{padding:1rem 1.2rem;border-radius:12px;margin:0 0 1.2rem;font-weight:500}
 .uyari.ok{background:#E3F5EA;color:#14532D;border:1px solid #A7DDB9}
 .uyari.hata{background:#FDECEC;color:#8A1C1C;border:1px solid #F3B9B9}
@@ -268,7 +276,8 @@ p{margin:0 0 1em}
 
 /* Alt bilgi */
 .foot{background:var(--night);color:#B7B4D6;padding:4rem 0 6.5rem}
-.foot-in{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+.foot-in{display:grid;grid-template-columns:1.5fr 1.1fr 1fr 1fr;gap:2rem}
+@media (max-width:980px) and (min-width:761px){.foot-in{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.foot-in{grid-template-columns:1fr}}
 .foot h2{color:#fff;font-size:1rem;margin-bottom:.9rem;letter-spacing:0}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
@@ -448,3 +457,43 @@ html,body{overflow-x:clip}
 .msg-kart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:0 0 .8rem}
 .msg-kart small{display:block;color:var(--muted)}
 .msg-kart p{margin:.6rem 0 0}
+
+/* Dil seçici (üst menüde, telefonda da görünür) */
+.dil{position:relative;order:3;margin-left:.3rem}
+.top-in .nav{order:2;margin-left:auto}
+.dil summary{list-style:none;display:flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .7rem;border-radius:999px;color:#fff;font-weight:600;font-size:.88rem;cursor:pointer;border:1px solid rgba(255,255,255,.18)}
+.dil summary::-webkit-details-marker{display:none}
+.dil summary:hover,.dil[open] summary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35)}
+.dil summary .ico{width:18px;height:18px}
+.dil ul{position:absolute;top:calc(100% + .5rem);inset-inline-end:0;z-index:80;list-style:none;margin:0;padding:.4rem;min-width:190px;background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(20,18,58,.28)}
+.dil a{display:flex;align-items:center;gap:.7rem;padding:.55rem .75rem;border-radius:10px;color:var(--ink);text-decoration:none;font-size:.95rem}
+.dil a b{display:inline-block;min-width:1.9rem;font-size:.75rem;color:var(--violet)}
+.dil a:hover{background:var(--lilac)}
+.dil a[aria-current]{background:var(--lilac);font-weight:600}
+@media (max-width:900px){.dil{order:0;margin-left:auto}.menu-btn{order:1}.dil summary{padding:0 .6rem}}
+
+/* Konu sayfaları (WhatsApp asistanı, proje danışmanlığı) */
+.konu-iki{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:start}
+.konu-iki h2{margin-top:0}
+.konu-iki .tik{grid-template-columns:1fr}
+.konu-alt{margin:2rem 0 .8rem}
+.etiketler{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.etiketler li{font-size:.92rem;font-weight:500;color:var(--violet-d);background:var(--lilac);border-radius:999px;padding:.4rem .95rem}
+.zaman-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.konu-fiyat>*{max-width:46rem}
+.konu-fiyat h2{margin-top:0}
+.hz-git{margin:.9rem 0 0}.hz-git a{font-weight:600;color:var(--violet)}
+@media (max-width:860px){.konu-iki{grid-template-columns:1fr}.zaman-3{grid-template-columns:1fr}}
+
+/* Arapça: sağdan sola */
+[dir=rtl] .tik li{padding-left:0;padding-right:1.9rem}
+[dir=rtl] .tik li::before{left:auto;right:0}
+[dir=rtl] .dil{margin-left:0;margin-right:.3rem}[dir=rtl] .top-in .nav{margin-left:0;margin-right:auto}
+@media (max-width:900px){[dir=rtl] .dil{margin-right:auto}}
+/* Uzun kelimeli dillerde ana başlık biraz daha geniş ve küçük */
+:is([lang=ru],[lang=de],[lang=es],[lang=fr]) .hero h1{max-width:18ch;font-size:clamp(2.1rem,4.3vw,3.4rem)}
+:is([lang=ru],[lang=de]) .sayfa-bas h1{font-size:clamp(1.9rem,4vw,3rem)}
+/* Arapça: ana sahnedeki örnek site ve telefon düzeni soldan sağa kalır, içindeki yazılar sağdan sola */
+[dir=rtl] .sahne{direction:ltr}
+[dir=rtl] .sahne .tel-log p,[dir=rtl] .sahne .os-hero h3,[dir=rtl] .sahne .bildirim div,[dir=rtl] .sahne .tel-ust div{direction:rtl;text-align:right}
+@media (max-width:600px){.bt .mini-ekran{flex:none;height:150px}}

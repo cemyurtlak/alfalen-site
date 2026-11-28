@@ -3,12 +3,22 @@
 require __DIR__ . '/bootstrap.php';
 
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
-if ($path !== '/' && str_ends_with($path, '/')) { header('Location: ' . rtrim($path, '/'), true, 301); exit; }
+$qs = (string)($_SERVER['QUERY_STRING'] ?? '');
+$qs = $qs !== '' ? "?$qs" : '';
+// www.alfalen.com → alfalen.com (tek adres; Google'da kopya sayfa olmasın)
+$host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+if (str_starts_with($host, 'www.')) { header('Location: https://' . substr($host, 4) . $_SERVER['REQUEST_URI'], true, 301); exit; }
+if ($path !== '/' && str_ends_with($path, '/')) { header('Location: ' . rtrim($path, '/') . $qs, true, 301); exit; }
+// Türkçe kök adreste; /tr ile başlayan adresler köke taşınır
+if (preg_match('#^/tr(/.*)?$#', $path, $m)) { header('Location: ' . (($m[1] ?? '') ?: '/') . $qs, true, 301); exit; }
+// Dil öneki: /en/hizmetler → dil en, sayfa /hizmetler. Tarayıcı diline göre yönlendirme yapılmaz.
+[$lang, $path] = I18n::splitPath($path);
+I18n::set($lang);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'HEAD') $method = 'GET';
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 
-function html(string $s, int $code = 200): void { http_response_code($code); header('Content-Type: text/html; charset=utf-8'); echo $s; }
+function html(string $s, int $code = 200): void { http_response_code($code); header('Content-Type: text/html; charset=utf-8'); header('Content-Language: ' . I18n::lang()); echo I18n::translateHtml($s); }
 function redirect(string $to, int $code = 302): void { http_response_code($code); header('Location: ' . $to); }
 function json_out($v, int $code = 200): void { http_response_code($code); header('Content-Type: application/json; charset=utf-8'); echo js_json($v); }
 function body(): array {
@@ -28,6 +38,8 @@ function admin_ok(): bool {
 Asistan::tick();
 
 $route = "$method $path";
+// Yalnız Türkçe olan iç adresler (asistan bilgisi, yönetim, API, arama motoru dosyaları) dil önekiyle açılmaz
+if ($lang !== 'tr' && preg_match('#^/(bilgi|yonetim|api|robots\.txt|sitemap\.xml)(/|$)#', $path)) $route = 'GET /404';
 switch (true) {
   case $route === 'GET /': html(page_home()); break;
   case $route === 'GET /hizmetler': html(page_hizmetler()); break;
@@ -36,6 +48,8 @@ switch (true) {
   case $route === 'GET /fiyatlar': html(page_fiyatlar()); break;
   case $route === 'GET /iletisim': html(page_iletisim()); break;
   case $route === 'GET /kvkk': html(page_kvkk()); break;
+  case $route === 'GET /whatsapp-asistani': html(page_wa()); break;
+  case $route === 'GET /proje-danismanligi': html(page_danis()); break;
   case $route === 'GET /bilgi': header('X-Robots-Tag: noindex'); html(page_bilgi()); break;
 
   /* ---------- İletişim formu: Cem'in WhatsApp'ına bildirim (ziyaretçinin WhatsApp'ı açılmaz) ---------- */
@@ -46,23 +60,25 @@ switch (true) {
     if (trim((string)($b['name'] ?? '')) === '' || strlen($tel) < 10 || trim((string)($b['message'] ?? '')) === '' || empty($b['kvkk'])) {
       html(page_iletisim(null, 'Lütfen adınızı, telefon numaranızı ve mesajınızı yazıp KVKK onayını işaretleyin.', $b), 400); break;
     }
-    $msg = ['id' => rand_hex(4), 'at' => gmdate('Y-m-d\TH:i:s\Z'), 'name' => mb_substr(trim((string)$b['name']), 0, 120), 'company' => mb_substr(trim((string)($b['company'] ?? '')), 0, 120),
+    if (!in_array((string)($b['topic'] ?? ''), FORM_KONULAR, true)) $b['topic'] = 'Diğer';
+    $msg = ['id' => rand_hex(4), 'at' => gmdate('Y-m-d\TH:i:s\Z'), 'lang' => I18n::lang(), 'name' => mb_substr(trim((string)$b['name']), 0, 120), 'company' => mb_substr(trim((string)($b['company'] ?? '')), 0, 120),
       'phone' => mb_substr(trim((string)$b['phone']), 0, 40), 'topic' => mb_substr((string)($b['topic'] ?? ''), 0, 60), 'message' => mb_substr(trim((string)$b['message']), 0, 3000), 'read' => false];
     Store::update('messages', [], function ($l) use ($msg) { $l[] = $msg; return array_slice($l, -500); });
     if (form_wa_on()) {
       $ok = Asistan::team('📩 Siteden yeni mesaj (alfalen.com)', $msg['name'] . ($msg['company'] !== '' ? ' · ' . $msg['company'] : '') . ' · ' . $msg['phone'],
-        'Konu: ' . $msg['topic'] . "\n" . $msg['message'] . "\n👉 wa.me/" . tel_intl($msg['phone']));
+        'Konu: ' . $msg['topic'] . ($msg['lang'] !== 'tr' ? ' · Dil: ' . I18n::NAMES[$msg['lang']] : '') . "\n" . $msg['message'] . "\n👉 wa.me/" . tel_intl($msg['phone']));
       if ($ok) { html(page_iletisim(true)); break; }
     }
     // Bot hattı ayarlı değilse ya da gönderilemezse: ziyaretçinin WhatsApp'ında Cem'e hazır mesaj açılır
-    $wa = implode("\n", array_merge(['Merhaba, alfalen.com sitesinden yazıyorum.', '', 'Ad soyad: ' . $msg['name']], $msg['company'] !== '' ? ['İşletme: ' . $msg['company']] : [], ['Telefon: ' . $msg['phone'], 'Konu: ' . $msg['topic'], '', $msg['message']]));
-    redirect(wa($wa), 303); break;
+    $wa = implode("\n", array_merge([t('Merhaba, alfalen.com sitesinden yazıyorum.'), '', t('Ad soyad:') . ' ' . $msg['name']], $msg['company'] !== '' ? [t('İşletme:') . ' ' . $msg['company']] : [], [t('Telefon:') . ' ' . $msg['phone'], t('Konu:') . ' ' . t($msg['topic']), '', $msg['message']]));
+    redirect(waLink(settings()['phoneIntl'] ?? '905534534321', $wa), 303); break;
 
   /* ---------- Site sohbet asistanı ---------- */
   case $route === 'POST /api/sohbet':
     $b = body();
     if (!chat_on()) { json_out(['ok' => false], 503); break; }
-    json_out(Asistan::web((string)($b['sid'] ?? ''), (string)($b['mesaj'] ?? ''), 'tr', (string)($_SERVER['REMOTE_ADDR'] ?? ''), (string)($b['sayfa'] ?? ''))); break;
+    $bl = (string)($b['lang'] ?? 'tr');
+    json_out(Asistan::web((string)($b['sid'] ?? ''), (string)($b['mesaj'] ?? ''), in_array($bl, I18n::LANGS, true) ? $bl : 'tr', (string)($_SERVER['REMOTE_ADDR'] ?? ''), (string)($b['sayfa'] ?? ''))); break;
 
   /* ---------- WhatsApp bot hattı (Meta Cloud API webhook) ---------- */
   case $route === 'GET /api/whatsapp':
@@ -94,10 +110,18 @@ switch (true) {
     header('Content-Type: text/plain; charset=utf-8');
     echo "User-agent: *\nDisallow: /yonetim\nDisallow: /bilgi\nDisallow: /api/\n\nSitemap: " . site_url() . "/sitemap.xml\n"; break;
   case $route === 'GET /sitemap.xml':
+    // Her sayfanın her dildeki adresi + karşılıkları (hreflang). KVKK, bilgi ve yönetim sayfaları bilerek yok (noindex).
     header('Content-Type: application/xml; charset=utf-8');
-    $u = site_url();
-    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-    foreach (['/', '/hizmetler', '/fiyatlar', '/referanslar', '/hakkimizda', '/iletisim', '/kvkk'] as $p) echo "<url><loc>$u$p</loc></url>";
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
+    foreach (SITE_HARITASI as $p => [$src, $pri]) {
+      $mod = 0;
+      foreach ((array)$src as $f) $mod = max($mod, (int)@filemtime(APP_DIR . '/' . $f));
+      foreach (I18n::LANGS as $mod_l) $mod = max($mod, (int)@filemtime(LOCALE_DIR . "/$mod_l.json"));
+      $alts = '';
+      foreach (I18n::LANGS as $l) $alts .= '<xhtml:link rel="alternate" hreflang="' . $l . '" href="' . esc(lurl($p, $l)) . '"/>';
+      $alts .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . esc(lurl($p, 'tr')) . '"/>';
+      foreach (I18n::LANGS as $l) echo '<url><loc>' . esc(lurl($p, $l)) . '</loc><lastmod>' . date('Y-m-d', $mod ?: time()) . '</lastmod><priority>' . ($l === 'tr' ? $pri : number_format(max(0.3, (float)$pri - 0.2), 1)) . '</priority>' . $alts . "</url>\n";
+    }
     echo '</urlset>'; break;
 
   default: html(page_404(), 404);

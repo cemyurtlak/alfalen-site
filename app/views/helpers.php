@@ -7,7 +7,10 @@ function site_url(): string {
 }
 function settings(): array { return Store::read('settings', []); }
 function waLink(string $phone, string $text): string { return "https://wa.me/$phone?text=" . js_uri($text); }
-function wa(string $text = 'Merhaba, alfalen.com sitesinden yazıyorum.'): string { return waLink(settings()['phoneIntl'] ?? '905534534321', $text); }
+// WhatsApp'ta hazır açılan mesaj ziyaretçinin dilinde olur
+function wa(string $text = 'Merhaba, alfalen.com sitesinden yazıyorum.'): string { return waLink(settings()['phoneIntl'] ?? '905534534321', t($text)); }
+// Bir sayfanın verilen dildeki tam adresi (canonical, hreflang, site haritası)
+function lurl(string $path, ?string $l = null): string { $p = I18n::prefix($path, $l ?? I18n::lang()); return site_url() . ($p === '/' ? '/' : $p); }
 // İletişim formu doğrudan Cem'in WhatsApp'ına bildirim olarak gidebilir mi (bot hattı ayarlı ve bildirim numarası var)
 function form_wa_on(): bool { return WhatsApp::on() && preg_replace('/\D/', '', env('ASISTAN_BILDIRIM_NUMARASI')) !== ''; }
 function chat_on(): bool { return env('ANTHROPIC_API_KEY') !== '' && env('ASISTAN_KAPALI') !== '1' && env('SOHBET_KAPALI') !== '1'; }

@@ -20,13 +20,22 @@
   const kutu = document.querySelector('[data-talep-kutu]');
   if (!kutu) return;
   const git = kutu.querySelector('[data-talep-git]');
+  const taban = git.getAttribute('href').split('?')[0]; // dil önekini korur (/en/iletisim)
   const guncelle = () => {
     const secili = [...kutu.querySelectorAll('.chip[aria-pressed=true]')].map(c => c.dataset.talep);
-    git.href = '/iletisim?konu=yazilim' + (secili.length ? '&ihtiyac=' + encodeURIComponent(secili.join(', ')) : '');
-    git.textContent = secili.length ? 'Bu talebi yazmaya devam edin' : 'Talebi yazmaya başlayın';
+    git.href = taban + '?konu=yazilim' + (secili.length ? '&ihtiyac=' + encodeURIComponent(secili.join(', ')) : '');
+    git.textContent = secili.length ? git.dataset.dolu : git.dataset.bos; // metinler sayfanın dilinde gelir
   };
   kutu.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
     c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     guncelle();
   }));
+})();
+
+// Dil seçici: dışarı dokununca ya da Esc ile kapanır
+(() => {
+  const d = document.querySelector('[data-dil]');
+  if (!d) return;
+  document.addEventListener('click', e => { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
 })();

@@ -14,23 +14,45 @@ function logo_h(string $cls = ''): string {
   return '<a class="logo ' . $cls . '" href="/" aria-label="Alfalen ana sayfa"><img src="/images/alfa.webp" width="48" height="36" alt=""><span>alfalen</span></a>';
 }
 
+function lang_switch(string $path): string {
+  $cur = I18n::lang();
+  $li = '';
+  foreach (I18n::LANGS as $l) {
+    $li .= '<li><a href="@@' . esc(I18n::prefix($path, $l)) . '" hreflang="' . $l . '" lang="' . $l . '"' . ($l === $cur ? ' aria-current="true"' : '') . '><b>' . strtoupper($l) . '</b>' . esc(I18n::NAMES[$l]) . '</a></li>';
+  }
+  return '<details class="dil" data-dil><summary aria-label="Dil seçin"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><!--i18n-off--><span>' . strtoupper($cur) . '</span><!--i18n-on--></summary>'
+    . '<!--i18n-off--><ul>' . $li . '</ul><!--i18n-on--></details>';
+}
+
 function layout(array $o): string {
   $_ = fn($v) => $v;
   $V = asset_version();
   $s = settings();
   $site = site_url();
+  $L = I18n::lang();
+  $dir = I18n::dir();
   $path = $o['path'] ?? '/';
-  $title = !empty($o['title']) ? esc($o['title']) . ' | Alfalen' : 'Alfalen | Şirketlere Web Sitesi ve Özel Yazılım';
-  $desc = esc($o['description'] ?? 'Şirketlere mobil uyumlu web sitesi ve ihtiyaca özel yazılım: paneller, otomasyon, entegrasyon, WhatsApp yapay zekâ asistanı.');
-  $canon = esc($site . $path);
+  $title = esc(!empty($o['title']) ? t($o['title']) . ' | Alfalen' : t('Antalya Web Tasarım ve Özel Yazılım | Alfalen'));
+  $desc = esc(t($o['description'] ?? 'Antalya’da web tasarım: mobil uyumlu kurumsal web sitesi, işletmenize özel yazılım ve WhatsApp yapay zekâ asistanı. 21 yıllık tecrübe, şeffaf fiyatlar.'));
+  $canon = esc(lurl($path));
   $robots = !empty($o['noindex']) ? '<meta name="robots" content="noindex, follow">' : '';
+  // Her dilin karşılığı (hreflang) ve varsayılan dil (x-default = Türkçe kök adres). noindex sayfalarda yazılmaz.
+  $alt = '';
+  $ogAlt = '';
+  if (empty($o['noindex'])) {
+    foreach (I18n::LANGS as $l) $alt .= '<link rel="alternate" hreflang="' . $l . '" href="' . esc(lurl($path, $l)) . '">' . "\n";
+    $alt .= '<link rel="alternate" hreflang="x-default" href="' . esc(lurl($path, 'tr')) . '">';
+    foreach (I18n::LANGS as $l) if ($l !== $L) $ogAlt .= '<meta property="og:locale:alternate" content="' . I18n::OG[$l] . '">' . "\n";
+  }
+  $og = I18n::OG[$L];
   $nav = '';
   foreach (NAV as [$href, $label]) {
     $cur = $href === '/' ? $path === '/' : str_starts_with($path, $href);
     $nav .= '<a href="' . $href . '"' . ($cur ? ' aria-current="page"' : '') . '>' . $label . '</a>';
   }
+  $dil = lang_switch($path);
   $waHref = esc(wa());
-  $phone = esc($s['phoneDisplay'] ?? '');
+  $phone = '<bdi dir="ltr">' . esc($s['phoneDisplay'] ?? '') . '</bdi>'; // Arapça sayfada numara ters dönmesin
   $tel = esc('+' . ($s['phoneIntl'] ?? ''));
   $year = date('Y');
   $chat = chat_on() && empty($o['noChat']) ? '<div class="chat" data-chat>'
@@ -44,18 +66,30 @@ function layout(array $o): string {
     . '</section></div>'
     : '<a class="wa-fab" href="' . $waHref . '" target="_blank" rel="noopener" aria-label="WhatsApp’tan yazın">' . WA_ICON . '<span>WhatsApp</span></a>';
   $chatJs = chat_on() && empty($o['noChat']) ? '<script src="/js/sohbet.js?v=' . $V . '" defer></script>' : '';
-  $ld = js_json(['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Alfalen', 'url' => $site, 'logo' => "$site/images/icon-512.png",
-    'telephone' => '+' . ($s['phoneIntl'] ?? ''), 'areaServed' => 'TR', 'description' => 'Yapay zekâ destekli web siteleri ve dijital çözümler']);
+  // Yapılandırılmış veri: işletme bilgisi (her sayfada) + sayfaya özel ek (ör. sık sorulanlar)
+  $org = ['@type' => 'ProfessionalService', '@id' => "$site/#alfalen", 'name' => 'Alfalen', 'url' => "$site/", 'logo' => "$site/images/icon-512.png", 'image' => "$site/images/og.png",
+    'telephone' => '+' . ($s['phoneIntl'] ?? ''), 'priceRange' => '₺₺',
+    'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Antalya', 'addressCountry' => 'TR'],
+    'areaServed' => [['@type' => 'City', 'name' => 'Antalya'], ['@type' => 'Country', 'name' => 'Türkiye'], 'Worldwide'],
+    'founder' => ['@type' => 'Person', 'name' => 'Cem Yurtlak', 'jobTitle' => t('Kurucu, yazılım geliştirici')],
+    'description' => t('Antalya merkezli web tasarım ve yazılım stüdyosu: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.'),
+    'knowsLanguage' => I18n::LANGS,
+    'sameAs' => array_values(array_filter([$s['instagram'] ?? '', $s['linkedin'] ?? '']))];
+  if (!$org['sameAs']) unset($org['sameAs']);
+  $graph = [$org, ['@type' => 'WebSite', '@id' => "$site/#site", 'url' => "$site/", 'name' => 'Alfalen', 'inLanguage' => I18n::LANGS, 'publisher' => ['@id' => "$site/#alfalen"]]];
+  foreach ($o['ld'] ?? [] as $x) $graph[] = $x;
+  $ld = js_json(['@context' => 'https://schema.org', '@graph' => $graph]);
   return <<<HTML
 <!doctype html>
-<html lang="tr">
+<html lang="$L" dir="$dir">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$title</title>
+<!--i18n-off--><title>$title</title><!--i18n-on-->
 <meta name="description" content="$desc">
 $robots
 <link rel="canonical" href="$canon">
+$alt
 <link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/images/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -63,7 +97,8 @@ $robots
 <meta name="theme-color" content="#1E1B4B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alfalen">
-<meta property="og:locale" content="tr_TR">
+<meta property="og:locale" content="$og">
+$ogAlt
 <meta property="og:title" content="$title">
 <meta property="og:description" content="$desc">
 <meta property="og:url" content="$canon">
@@ -80,6 +115,7 @@ $robots
 <header class="top" data-top>
   <div class="wrap top-in">
     {$_(logo_h())}
+    $dil
     <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="menu"><span class="sr-only">Menü</span><i></i><i></i><i></i></button>
     <nav id="menu" class="nav" aria-label="Ana menü">$nav<a class="btn btn-sm" href="$waHref" target="_blank" rel="noopener">{$_(WA_ICON)}Bize yazın</a></nav>
   </div>
@@ -94,6 +130,10 @@ $robots
       <p>Şirketlere web sitesi ve ihtiyaca özel yazılım; okullara ve öğrenci takımlarına proje ve yarışma danışmanlığı. Antalya merkezli; yüz yüze ya da online çalışıyoruz.</p>
     </div>
     <div>
+      <h2>Hizmetler</h2>
+      <ul><li><a href="/hizmetler#web">Kurumsal web sitesi</a></li><li><a href="/hizmetler#ozel">Size özel yazılım</a></li><li><a href="/whatsapp-asistani">WhatsApp yapay zekâ asistanı</a></li><li><a href="/proje-danismanligi">TÜBİTAK ve TEKNOFEST danışmanlığı</a></li></ul>
+    </div>
+    <div>
       <h2>Sayfalar</h2>
       <ul><li><a href="/hizmetler">Hizmetler</a></li><li><a href="/fiyatlar">Fiyatlar</a></li><li><a href="/referanslar">Referanslar</a></li><li><a href="/hakkimizda">Hakkımızda</a></li><li><a href="/iletisim">İletişim</a></li><li><a href="/kvkk">KVKK ve gizlilik</a></li></ul>
     </div>
@@ -102,7 +142,7 @@ $robots
       <ul><li><a href="tel:$tel">{$_(PHONE_ICON)}$phone</a></li><li><a href="$waHref" target="_blank" rel="noopener">{$_(WA_ICON)}WhatsApp’tan yazın</a></li></ul>
     </div>
   </div>
-  <div class="wrap foot-bot"><span>© $year Alfalen</span><span>alfalen.com</span></div>
+  <div class="wrap foot-bot"><!--i18n-off--><span>© $year Alfalen</span><!--i18n-on--><span>alfalen.com</span></div>
 </footer>
 $chat
 <script src="/js/site.js?v=$V" defer></script>
