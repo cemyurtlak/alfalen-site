@@ -52,7 +52,7 @@ const SURECLER = [
 ];
 
 const SSS = [
-  ['Bir web sitesinin fiyatı ne kadar?', 'Tanıtım sayfası 10.000 TL, kurumsal site 20.000 TL, dinamik site 30.000 TL’den başlıyor; yapay zekâ asistanı +5.000 TL. Kesin fiyatı kısa bir görüşmeden sonra yazılı teklif olarak veriyoruz.'],
+  ['Bir web sitesinin fiyatı ne kadar?', 'Başlangıç fiyatları: tanıtım sayfası 10.000 TL + KDV, kurumsal site 20.000 TL + KDV, dinamik site 30.000 TL + KDV; yapay zekâ asistanı +5.000 TL + KDV. Kesin fiyatı kısa bir görüşmeden sonra yazılı teklif olarak veriyoruz.'],
   ['Alan adı ve barındırma kimin adına olur?', 'Alan adı işletmenizin adına kaydedilir. Barındırmayı isterseniz biz yönetiriz, isterseniz kendi hesabınızda kurarız.'],
   ['Yapay zekâ asistanı yanlış bilgi verir mi?', 'Asistan yalnızca sizin verdiğiniz bilgilere dayanır. Bilmediği bir konu ya da kayıt, ödeme gibi önemli bir adım olduğunda konuşmayı size aktarır.'],
   ['Sitede değişiklik yapmak istersem ne olur?', 'Değişiklik isteğinizi WhatsApp’tan iletmeniz yeterli. Panel kurduğumuz sitelerde içerikleri kendiniz de güncelleyebilirsiniz.'],
@@ -114,11 +114,11 @@ const FIYATLAR = [
   ['Dinamik web sitesi', '30.000', 'İçeriği panelden ya da otomatik olarak güncellenen site; ilan, ürün, etkinlik gibi sık değişen bilgiler için.', ['Yönetim paneli ya da otomatik içerik aktarımı', 'Kurumsal sitedeki her şey', 'Talep ve kayıt takibi', 'İlk yıl alan adı ve barındırma dahil', 'Teslim: 3–5 hafta']],
 ];
 const FIYAT_EK = [
-  ['Site içi yapay zekâ asistanı', '+5.000 TL', 'Ziyaretçi sorularını 7/24 yanıtlar, iletişim bilgisini alıp size iletir. Mevcut sitenize de eklenebilir.'],
-  ['WhatsApp yapay zekâ asistanı', '+7.500 TL', 'WhatsApp hattınızda ilk cevabı verir, önemli konuşmaları size aktarır. Meta kurulumu dahil.'],
-  ['Ek dil', '+3.000 TL / dil', 'İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.'],
+  ['Site içi yapay zekâ asistanı', '+5.000 TL + KDV', 'Ziyaretçi sorularını 7/24 yanıtlar, iletişim bilgisini alıp size iletir. Mevcut sitenize de eklenebilir.'],
+  ['WhatsApp yapay zekâ asistanı', '+7.500 TL + KDV', 'WhatsApp hattınızda ilk cevabı verir, önemli konuşmaları size aktarır. Meta kurulumu dahil.'],
+  ['Ek dil', '+3.000 TL + KDV / dil', 'İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.'],
   ['Yapay zekâ ve WhatsApp kullanım ücretleri', 'Aracısız', 'Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Küçük bir işletmede genellikle aylık birkaç dolar seviyesindedir.'],
-  ['Barındırma ve bakım (2. yıldan itibaren)', '4.000 TL / yıl', 'İlk yıl paket fiyatına dahildir, ayrıca ödeme yapılmaz. Sonraki yıllarda alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.'],
+  ['Barındırma ve bakım (2. yıldan itibaren)', '4.000 TL + KDV / yıl', 'İlk yıl paket fiyatına dahildir, ayrıca ödeme yapılmaz. Sonraki yıllarda alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.'],
 ];
 const FIYAT_NOT = 'Fiyatlar başlangıç fiyatıdır. Kesin fiyat, ön görüşmeden sonra yazılı teklif olarak verilir. Her pakette tasarım, kurulum, mobil uyum ve 2 tur revizyon vardır. Teslim süreleri, metin ve görseller elimize ulaştıktan sonra başlar. Size özel yazılım projeleri ayrıca tekliflendirilir.';
 
@@ -127,18 +127,18 @@ function fiyat_bolum(bool $sayfa = false): string {
   foreach (FIYATLAR as $i => [$ad, $tl, $ozet, $madde]) {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $madde));
     $kart .= '<article class="paket' . ($i === 2 ? ' paket-one' : '') . '">' . ($i === 2 ? '<span class="paket-rozet">En çok tercih edilen</span>' : '')
-      . '<h3>' . esc($ad) . '</h3><p class="paket-fiyat"><b>' . esc($tl) . ' TL</b><span>’den başlayan</span></p><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul></article>';
+      . '<h3>' . esc($ad) . '</h3><p class="paket-fiyat"><b>' . esc($tl) . ' TL + KDV</b><span>başlangıç fiyatı</span></p><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul></article>';
   }
   $ek = '';
   foreach (FIYAT_EK as [$ad, $tl, $not]) $ek .= '<li><div><b>' . esc($ad) . '</b><span>' . esc($not) . '</span></div><strong>' . esc($tl) . '</strong></li>';
   $bas = $sayfa ? '' : '<div class="blok-bas"><h2>Şeffaf başlangıç fiyatları</h2><p class="lead">Ne kadar harcayacağınızı baştan bilin. Kesin fiyatı ön görüşmeden sonra yazılı olarak iletiyoruz.</p></div>';
-  $alt = $sayfa ? '' : '<p class="fiyat-ai"><b>+ Yapay zekâ asistanı:</b> her pakete ya da mevcut sitenize +5.000 TL</p><p class="blok-alt"><a href="/fiyatlar">Tüm fiyatları ve ek hizmetleri görün</a></p>';
+  $alt = $sayfa ? '' : '<p class="fiyat-ai"><b>+ Yapay zekâ asistanı:</b> her pakete ya da mevcut sitenize +5.000 TL + KDV</p><p class="blok-alt"><a href="/fiyatlar">Tüm fiyatları ve ek hizmetleri görün</a></p>';
   $ekler = $sayfa ? '<h2 class="ek-bas">Ek hizmetler</h2><ul class="ek-liste">' . $ek . '</ul>' : '';
   return $bas . '<div class="paketler">' . $kart . '</div>' . $ekler . '<p class="fiyat-not">' . esc(FIYAT_NOT) . '</p>' . $alt;
 }
 
 function page_fiyatlar(): string {
-  return layout(['path' => '/fiyatlar', 'title' => 'Web Sitesi Fiyatları ve Paketler', 'description' => 'Web sitesi fiyatları: tanıtım sayfası 10.000 TL, kurumsal web sitesi 20.000 TL, dinamik site 30.000 TL’den başlıyor. İlk yıl alan adı ve barındırma dahil; yapay zekâ asistanı +5.000 TL.',
+  return layout(['path' => '/fiyatlar', 'title' => 'Web Sitesi Fiyatları ve Paketler', 'description' => 'Web sitesi başlangıç fiyatları: tanıtım sayfası 10.000 TL + KDV, kurumsal web sitesi 20.000 TL + KDV, dinamik site 30.000 TL + KDV. İlk yıl alan adı ve barındırma dahil; yapay zekâ asistanı +5.000 TL + KDV.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Web sitesi fiyatları</h1><p class="lead">Başlangıç fiyatlarımız aşağıda. Kesin fiyatı ön görüşmeden sonra yazılı teklif olarak iletiyoruz.</p></div></section>'
       . '<section class="blok"><div class="wrap">' . fiyat_bolum(true) . '</div></section>' . cta_bant('Size uygun paketi birlikte seçelim')]);
 }
@@ -408,7 +408,7 @@ function bilgi_body(): string {
   $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, SOSYAL_SSS, OYUN_SSS, DANIS_SSS)));
   $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Sosyal medya danışmanlığı: alfalen.com/sosyal-medya-danismanligi · Eğitici oyun tasarımı: alfalen.com/egitici-oyun-tasarimi · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';
   $h .= '<h2>Fiyat (başlangıç fiyatları)</h2><ul>';
-  foreach (FIYATLAR as [$ad, $tl, $ozet, $m]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . ' TL’den başlayan. ' . esc($ozet) . ' (' . esc(implode('; ', $m)) . ')</li>';
+  foreach (FIYATLAR as [$ad, $tl, $ozet, $m]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . ' TL + KDV’den başlayan. ' . esc($ozet) . ' (' . esc(implode('; ', $m)) . ')</li>';
   foreach (FIYAT_EK as [$ad, $tl, $not]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . '. ' . esc($not) . '</li>';
   $h .= '</ul><p>' . esc(FIYAT_NOT) . ' Tüm fiyatlar: alfalen.com/fiyatlar</p>';
   return $h;
@@ -457,7 +457,7 @@ function page_wa(): string {
     ['WhatsApp Business API kurulumu', 'Numara onayı, mesaj şablonları ve güvenli bağlantı bizde; Meta tarafındaki işleri biz yürütüyoruz.'],
     ['Test edip yayına alıyoruz', 'Birlikte deniyoruz; cevaplar sizin üslubunuza uyunca hattı açıyoruz.']]);
   return layout(['path' => '/whatsapp-asistani', 'title' => 'WhatsApp Yapay Zekâ Asistanı ve Chatbot Kurulumu',
-    'description' => 'İşletmeniz için WhatsApp yapay zekâ asistanı (chatbot): 7/24 ilk cevap, randevu ve teklif toplama, çok dilli destek, size bildirim. WhatsApp Business API kurulumu dahil, +7.500 TL.',
+    'description' => 'İşletmeniz için WhatsApp yapay zekâ asistanı (chatbot): 7/24 ilk cevap, randevu ve teklif toplama, çok dilli destek, size bildirim. WhatsApp Business API kurulumu dahil, +7.500 TL + KDV.',
     'ld' => [faq_ld(WA_SSS), ['@type' => 'Service', 'name' => t('WhatsApp yapay zekâ asistanı'), 'serviceType' => 'WhatsApp chatbot', 'provider' => ['@id' => site_url() . '/#alfalen'], 'areaServed' => 'Worldwide']],
     'body' => <<<HTML
 <section class="sayfa-bas"><div class="wrap"><h1>WhatsApp yapay zekâ asistanı</h1><p class="lead">İşletmenizin WhatsApp hattına yazan herkese gece gündüz, saniyeler içinde ilk cevabı veren dijital asistan. Sık soruları cevaplar, randevu ve teklif taleplerini toplar, önemli konuşmayı size aktarır.</p>
@@ -469,7 +469,7 @@ function page_wa(): string {
 <section class="blok blok-beyaz"><div class="wrap"><div class="blok-bas"><h2>Üç adımda kurulum</h2></div>$adim</div></section>
 <section class="blok"><div class="wrap konu-fiyat">
   <h2>Fiyat</h2>
-  <p><b>Kurulum +7.500 TL.</b> Meta kurulumu dahildir. Yapay zekâ ve WhatsApp kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır, üzerine ücret eklemeyiz.</p>
+  <p><b>Kurulum +7.500 TL + KDV.</b> Meta kurulumu dahildir. Yapay zekâ ve WhatsApp kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır, üzerine ücret eklemeyiz.</p>
   <p><a href="/fiyatlar">Tüm fiyatları görün</a></p>
 </div></section>
 <section class="blok blok-beyaz"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(WA_SSS))}</div></div></section>
