@@ -235,12 +235,10 @@
  "Birlikte deniyoruz; cevaplar sizin üslubunuza uyunca hattı açıyoruz.": "نجرّبه معًا، وحين تتوافق الردود مع أسلوبك نفتح الخط.",
  "Fiyat": "السعر",
  "Kurulum +7.500 TL + KDV.": "الإعداد +7.500 ليرة تركية + ضريبة القيمة المضافة.",
- "Meta kurulumu dahildir. Yapay zekâ ve WhatsApp kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır, üzerine ücret eklemeyiz.": "يشمل ذلك إعداد Meta. تُحتسب رسوم استخدام الذكاء الاصطناعي وواتساب مباشرة على حسابك دون وسيط ودون أي زيادة منا.",
  "Tüm fiyatları görün": "عرض جميع الأسعار",
  "Mevcut WhatsApp numaramı kullanabilir miyim?": "هل يمكنني استخدام رقم واتساب الحالي؟",
  "Çoğu durumda evet. Kurulumda numaranızın durumuna göre en uygun yolu birlikte seçiyoruz; isterseniz asistan için ayrı bir numara da kullanılabilir.": "في معظم الحالات نعم. أثناء الإعداد نختار معًا الطريقة الأنسب حسب وضع رقمك، ويمكن أيضًا استخدام رقم منفصل للمساعد.",
  "Her ay size ücret ödeyecek miyim?": "هل سأدفع لكم كل شهر؟",
- "Hayır, bize aylık abonelik ödemezsiniz. Yapay zekâ ve WhatsApp (Meta) kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır. Tutar mesaj sayısına göre değişir; kurulumdan önce size tahmini bir rakam veririz.": "لا، لا تدفع لنا اشتراكًا شهريًا. تُحتسب رسوم استخدام الذكاء الاصطناعي وواتساب (Meta) مباشرة على حسابك دون وسيط. يختلف المبلغ حسب عدد الرسائل، ونعطيك تقديرًا قبل الإعداد.",
  "Asistan yanlış bilgi verir mi?": "هل يمكن أن يعطي المساعد معلومات خاطئة؟",
  "Hangi dillerde cevap verir?": "بأي لغات يرد؟",
  "Müşteriniz hangi dilde yazarsa asistan o dilde cevap verir: Türkçe, İngilizce, Rusça, Almanca, Arapça ve daha fazlası. Turizm bölgelerindeki işletmeler için büyük kolaylık.": "يرد المساعد بلغة عميلك أيًا كانت: التركية والإنجليزية والروسية والألمانية والعربية وغيرها. ميزة كبيرة للأعمال في المناطق السياحية.",
@@ -450,5 +448,7 @@
  "+5.000 TL + KDV": "+5.000 ليرة تركية + الضريبة",
  "+7.500 TL + KDV": "+7.500 ليرة تركية + الضريبة",
  "başlangıç fiyatı": "سعر البداية",
- "Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.": "تُحتسب مباشرةً على حساب منشأتك، ولا نضيف أي رسوم عليها. مثلًا، شحن بقيمة 10 دولارات يكفي ليرد الذكاء الاصطناعي على نحو 10.000 رسالة. وفي واتساب تكون أول 1.000 رد كل شهر مجانية، وبعدها تكلّف كل 1.000 رد نحو دولار واحد."
+ "Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.": "تُحتسب مباشرةً على حساب منشأتك، ولا نضيف أي رسوم عليها. مثلًا، شحن بقيمة 10 دولارات يكفي ليرد الذكاء الاصطناعي على نحو 10.000 رسالة. وفي واتساب تكون أول 1.000 رد كل شهر مجانية، وبعدها تكلّف كل 1.000 رد نحو دولار واحد.",
+ "Meta kurulumu dahildir. Yapay zekâ ve WhatsApp kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.": "يشمل ذلك إعداد Meta. تُحتسب رسوم استخدام الذكاء الاصطناعي وواتساب مباشرة على حسابك دون وسيط ودون أي زيادة منا. مثلًا، شحن بقيمة 10 دولارات يكفي ليرد الذكاء الاصطناعي على نحو 10.000 رسالة. وفي واتساب تكون أول 1.000 رد كل شهر مجانية، وبعدها تكلّف كل 1.000 رد نحو دولار واحد.",
+ "Hayır, bize aylık abonelik ödemezsiniz. Yapay zekâ ve WhatsApp (Meta) kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.": "لا، لا تدفع لنا اشتراكًا شهريًا. تُحتسب رسوم استخدام الذكاء الاصطناعي وواتساب (Meta) مباشرة على حسابك دون وسيط. مثلًا، شحن بقيمة 10 دولارات يكفي ليرد الذكاء الاصطناعي على نحو 10.000 رسالة. وفي واتساب تكون أول 1.000 رد كل شهر مجانية، وبعدها تكلّف كل 1.000 رد نحو دولار واحد."
 }

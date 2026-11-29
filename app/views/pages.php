@@ -420,7 +420,7 @@ function page_bilgi(): string {
 /* ---------- Konu sayfaları (aramada doğrudan bulunmak için) ---------- */
 const WA_SSS = [
   ['Mevcut WhatsApp numaramı kullanabilir miyim?', 'Çoğu durumda evet. Kurulumda numaranızın durumuna göre en uygun yolu birlikte seçiyoruz; isterseniz asistan için ayrı bir numara da kullanılabilir.'],
-  ['Her ay size ücret ödeyecek miyim?', 'Hayır, bize aylık abonelik ödemezsiniz. Yapay zekâ ve WhatsApp (Meta) kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır. Tutar mesaj sayısına göre değişir; kurulumdan önce size tahmini bir rakam veririz.'],
+  ['Her ay size ücret ödeyecek miyim?', 'Hayır, bize aylık abonelik ödemezsiniz. Yapay zekâ ve WhatsApp (Meta) kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.'],
   ['Asistan yanlış bilgi verir mi?', 'Asistan yalnızca sizin verdiğiniz bilgilere dayanır. Bilmediği bir konu ya da kayıt, ödeme gibi önemli bir adım olduğunda konuşmayı size aktarır.'],
   ['Hangi dillerde cevap verir?', 'Müşteriniz hangi dilde yazarsa asistan o dilde cevap verir: Türkçe, İngilizce, Rusça, Almanca, Arapça ve daha fazlası. Turizm bölgelerindeki işletmeler için büyük kolaylık.'],
   ['Kurulum ne kadar sürer?', 'Bilgileriniz hazırsa ve Meta onayı gecikmezse genellikle bir hafta içinde hattınız çalışır hâle gelir.'],
@@ -469,7 +469,7 @@ function page_wa(): string {
 <section class="blok blok-beyaz"><div class="wrap"><div class="blok-bas"><h2>Üç adımda kurulum</h2></div>$adim</div></section>
 <section class="blok"><div class="wrap konu-fiyat">
   <h2>Fiyat</h2>
-  <p><b>Kurulum +7.500 TL + KDV.</b> Meta kurulumu dahildir. Yapay zekâ ve WhatsApp kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır, üzerine ücret eklemeyiz.</p>
+  <p><b>Kurulum +7.500 TL + KDV.</b> Meta kurulumu dahildir. Yapay zekâ ve WhatsApp kullanım ücretleri aracısız olarak doğrudan sizin hesabınıza yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.</p>
   <p><a href="/fiyatlar">Tüm fiyatları görün</a></p>
 </div></section>
 <section class="blok blok-beyaz"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(WA_SSS))}</div></div></section>

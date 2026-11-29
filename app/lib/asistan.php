@@ -323,7 +323,7 @@ TXT . "\n" . self::bilgi() . "\n\nBugünün tarihi: " . date('d.m.Y');
       }
       if (($t['ack'] ?? '') !== date('Y-m-d')) {
         $t['ack'] = date('Y-m-d'); @file_put_contents($teamF, json_encode($t), LOCK_EX);
-        WhatsApp::sendText($m['from'], "✅ Bildirim penceresi açıldı: bugün size gelecek bildirimler 24 saat boyunca ücretsiz.\n\n• \"durum\" yazın → günün özeti ve bekleyen işler\n• \"bitti 4321\" yazın → o numarayla ilgili işi kapatır (son 4 hane yeter)\n• Sadece pencereyi açmak için \"aç\" yazın → cevap gelmez\n• \"test\" ile başlayan mesaj → asistanı müşteri gibi dener");
+        WhatsApp::sendText($m['from'], "✅ Bildirim penceresi açıldı: bugün size gelecek bildirimler 24 saat boyunca şablonsuz, düz mesajla gelir.\n\n• \"durum\" yazın → günün özeti ve bekleyen işler\n• \"bitti 4321\" yazın → o numarayla ilgili işi kapatır (son 4 hane yeter)\n• Sadece pencereyi açmak için \"aç\" yazın → cevap gelmez\n• \"test\" ile başlayan mesaj → asistanı müşteri gibi dener");
       }
     }
     // Ekip numarası müşteri asistanını yalnız "test" ile başlayan mesajlarda dener; diğer mesajlara cevap verilmez (boşuna token harcanmaz)
