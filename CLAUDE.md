@@ -33,6 +33,7 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - `sitemap.xml`: `SITE_HARITASI` (pages.php) × 7 dil, `xhtml:link` karşılıkları ve `lastmod`. **Yeni sayfa eklenince `SITE_HARITASI`'na da eklenir.**
 - Konu sayfaları: `/whatsapp-asistani`, `/sosyal-medya-danismanligi`, `/egitici-oyun-tasarimi`, `/proje-danismanligi` (aramalarda doğrudan bulunmak için; FAQPage verisiyle).
 - Yazı tipi: Poppins (Latin) + aynı ad altında Montserrat (Kiril) ve Cairo (Arapça), hepsi yerel.
+- Yapay zekâ aramaları: `/llms.txt` asistanın bilgi kaynağından (`bilgi_body()`) otomatik üretilir (hizmet/fiyat değişince kendiliğinden güncellenir). IndexNow: anahtar `app/indexnow-key.php`, doğrulama `/<anahtar>.txt` (router); guncelle.php site haritası değiştiyse adresleri Bing'e bildirir (durum `app/data/indexnow-son.txt`). Bing Webmaster Tools'a Search Console'dan aktarıldı, site haritası gönderildi; Brave'e ana sayfa bildirildi.
 - Google Search Console: alfalen.com alan adı mülkü, Hostinger DNS'teki `google-site-verification` TXT kaydıyla doğrulanır — **bu kayıt asla silinmez**.
 
 ## Güncelleme

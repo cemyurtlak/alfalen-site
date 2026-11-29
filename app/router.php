@@ -39,7 +39,7 @@ Asistan::tick();
 
 $route = "$method $path";
 // Yalnız Türkçe olan iç adresler (asistan bilgisi, yönetim, API, arama motoru dosyaları) dil önekiyle açılmaz
-if ($lang !== 'tr' && preg_match('#^/(bilgi|yonetim|api|robots\.txt|sitemap\.xml)(/|$)#', $path)) $route = 'GET /404';
+if ($lang !== 'tr' && preg_match('#^/(bilgi|yonetim|api|robots\.txt|sitemap\.xml|llms\.txt)(/|$)#', $path)) $route = 'GET /404';
 switch (true) {
   case $route === 'GET /': html(page_home()); break;
   case $route === 'GET /hizmetler': html(page_hizmetler()); break;
@@ -128,6 +128,18 @@ switch (true) {
   case $route === 'GET /robots.txt':
     header('Content-Type: text/plain; charset=utf-8');
     echo "User-agent: *\nDisallow: /yonetim\nDisallow: /bilgi\nDisallow: /api/\n\nSitemap: " . site_url() . "/sitemap.xml\n"; break;
+  case $route === 'GET /' . (include APP_DIR . '/indexnow-key.php') . '.txt':
+    // IndexNow doğrulama dosyası (Bing ve IndexNow kullanan diğer arama motorları)
+    header('Content-Type: text/plain; charset=utf-8'); echo include APP_DIR . '/indexnow-key.php'; break;
+  case $route === 'GET /llms.txt':
+    // Yapay zekâ arama araçları için site özeti (llmstxt.org). Asistanın bilgi kaynağıyla (/bilgi) aynı veriden üretilir.
+    $s = settings();
+    $md = preg_replace(['#<h2>(.*?)</h2>#s', '#<h3>(.*?)</h3>#s', '#<li>(.*?)</li>#s', '#<b>(.*?)</b>#s', '#</p>|</ul>|</ol>#', '#<p>#'], ["\n## $1\n\n", "\n### $1\n\n", "- $1\n", '**$1**', "\n", ''], bilgi_body());
+    $md = html_entity_decode(strip_tags($md), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    header('Content-Type: text/plain; charset=utf-8');
+    echo "# " . ($s['name'] ?? 'Alfalen') . "\n\n> " . ($s['tagline'] ?? '') . ". " . ($s['city'] ?? 'Antalya') . " merkezli web sitesi, yapay zekâ asistanı ve özel yazılım hizmetleri. İletişim (telefon ve WhatsApp): " . ($s['phoneDisplay'] ?? '') . " · " . site_url() . "/iletisim\n\n"
+      . "Web design, AI assistants (website chat and WhatsApp) and custom software for businesses, based in Antalya, Turkey. Site languages: Turkish, English, Russian, German, Spanish, French, Arabic.\n"
+      . preg_replace("/\n{3,}/", "\n\n", $md) . "\n"; break;
   case $route === 'GET /sitemap.xml':
     // Her sayfanın her dildeki adresi + karşılıkları (hreflang). KVKK, bilgi ve yönetim sayfaları bilerek yok (noindex).
     header('Content-Type: application/xml; charset=utf-8');
