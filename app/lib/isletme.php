@@ -100,12 +100,21 @@ final class Isletme {
   static function siteTuru(string $url): string {
     if (trim($url) === '') return 'yok';
     $host = strtolower((string)parse_url($url, PHP_URL_HOST));
-    foreach (self::SITE_DEGIL as $d) if ($host === $d || str_ends_with($host, '.' . $d) || str_contains($host, $d)) return 'sosyal';
+    $host = preg_replace('/^www\./', '', $host);
+    foreach (self::SITE_DEGIL as $d) {
+      // "airbnb." gibi noktayla bitenler: airbnb.com, airbnb.com.tr… ; diğerleri: tam alan adı ya da alt alan adı (crystalhotels.com ≠ hotels.com)
+      if (str_ends_with($d, '.') ? preg_match('/(^|\.)' . preg_quote($d, '/') . '/', $host) : ($host === $d || str_ends_with($host, '.' . $d))) return 'sosyal';
+    }
     return 'var';
   }
 
   // Sitesi görünen işletmelerin sitesi gerçekten açılıyor mu (bir seferde en çok $n tane)
   static function siteKontrol(int $n = 15): int {
+    // Eski sürümde yanlışlıkla "sosyal" sayılan gerçek siteleri yeniden kontrole al
+    Store::update('isletmeler', [], function ($l) {
+      foreach ($l as $id => $x) if (($x['site_durum'] ?? '') === 'sosyal' && empty($x['site_kod']) && self::siteTuru((string)$x['site']) === 'var') $l[$id]['site_durum'] = 'var';
+      return $l;
+    });
     $liste = Store::read('isletmeler', []);
     $sira = array_keys(array_filter($liste, fn($x) => ($x['site_durum'] ?? '') === 'var'));
     $sonuc = [];
