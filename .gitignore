@@ -12,3 +12,5 @@ app/data/*.lock
 *.yeni
 ILK_KURULUM.bat
 guncelle-is-akisi.yml
+app/data/isletmeler.json
+app/data/isletme-kullanim.json

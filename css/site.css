@@ -498,3 +498,22 @@ html,body{overflow-x:clip}
 [dir=rtl] .sahne .tel-log p,[dir=rtl] .sahne .os-hero h3,[dir=rtl] .sahne .bildirim div,[dir=rtl] .sahne .tel-ust div{direction:rtl;text-align:right}
 @media (max-width:600px){.bt .mini-ekran{flex:none;height:150px}}
 @media (max-width:860px){[dir=rtl] .zaman{padding-left:0;padding-right:4.2rem}[dir=rtl] .zaman::before{left:auto;right:23px}[dir=rtl] .adim-no{left:auto;right:-4.2rem}}
+
+/* Yönetim: işletme bulucu */
+.yonetim .wrap.dar{max-width:1200px}
+.yon-nav{display:flex;gap:1.2rem;padding:1rem 0;border-bottom:1px solid #ddd;margin-bottom:1rem}
+.yon-nav a{font-weight:600;color:var(--ink)}.yon-nav a[aria-current]{color:var(--violet)}
+.yonetim .uyari{background:#fff4d6;border-radius:10px;padding:.7rem 1rem}
+.tarama{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.tarama summary{font-weight:700;cursor:pointer}
+.tarama fieldset{border:0;padding:0;margin:1rem 0;display:flex;flex-wrap:wrap;gap:.3rem .9rem}.tarama legend{font-weight:600;margin-bottom:.4rem;width:100%}
+.kutu{display:inline-flex;align-items:center;gap:.3rem;font-size:.92rem;white-space:nowrap}
+.baglanti{background:none;border:0;color:var(--violet);font-weight:600;cursor:pointer;padding:0}
+.tara-log{background:#111;color:#cfe;border-radius:10px;padding:.8rem;max-height:260px;overflow:auto;font-size:.82rem;white-space:pre-wrap}
+.filtre{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}.filtre select{padding:.5rem;border-radius:8px;border:1px solid #ccc;font:inherit}
+.tablo-kap{overflow-x:auto;background:#fff;border-radius:14px}
+.isletme-tablo{width:100%;border-collapse:collapse;font-size:.9rem}
+.isletme-tablo th,.isletme-tablo td{padding:.55rem .7rem;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.isletme-tablo small{display:block;color:#777;font-size:.78rem}
+[class^=etiket-]{display:inline-block;font-size:.78rem;font-weight:600;border-radius:999px;padding:.15rem .6rem;background:#eee}
+.etiket-yok{background:#ffe1e1;color:#a11}.etiket-acilmiyor{background:#ffe9cc;color:#8a4b00}.etiket-sosyal{background:#fff4c2;color:#6b5500}.etiket-calisiyor{background:#ddf5e3;color:#176b2c}
+.yonetim main.wrap.dar{max-width:1200px}.isletme-tablo td:nth-child(4){white-space:nowrap}

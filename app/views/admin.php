@@ -19,5 +19,50 @@ function admin_messages(): string {
       . ' · <a href="https://wa.me/' . esc($tel) . '" target="_blank" rel="noopener">' . esc($m['phone'] ?? '') . '</a><small>' . esc(date('d.m.Y H:i', strtotime((string)($m['at'] ?? '')) ?: 0)) . ' · ' . esc($m['topic'] ?? '') . '</small></header><p>' . nl2br(esc($m['message'] ?? '')) . '</p></article>';
   }
   $durum = '<ul class="durum"><li>WhatsApp hattı: ' . ($st['whatsapp'] ? 'bağlı' : 'ayarlı değil') . '</li><li>Yapay zekâ: ' . ($st['claude'] ? 'açık' : 'anahtar yok') . '</li><li>Bu ay asistan harcaması: $' . number_format($st['kullanim']['usd'], 2) . ' / $' . number_format($st['tavan_usd'], 2) . '</li><li>WhatsApp konuşması: ' . $st['konusma'] . '</li></ul>';
-  return admin_page('<p><a href="/yonetim/cikis">Çıkış</a></p><h1>Mesajlar</h1>' . $durum . ($rows ?: '<p>Henüz mesaj yok.</p>'));
+  return admin_page(admin_nav('/yonetim') . '<h1>Mesajlar</h1>' . $durum . ($rows ?: '<p>Henüz mesaj yok.</p>'));
+}
+
+/* ---------- İşletme bulucu (/yonetim/isletmeler) ---------- */
+function admin_nav(string $aktif): string {
+  $a = fn($h, $t) => '<a href="' . $h . '"' . ($aktif === $h ? ' aria-current="page"' : '') . '>' . $t . '</a>';
+  return '<nav class="yon-nav">' . $a('/yonetim', 'Mesajlar') . $a('/yonetim/isletmeler', 'İşletme bulucu') . '<a href="/yonetim/cikis">Çıkış</a></nav>';
+}
+
+function admin_isletmeler(): string {
+  $f = ['durum' => (string)($_GET['durum'] ?? 'hedef'), 'sektor' => (string)($_GET['sektor'] ?? ''), 'bolge' => (string)($_GET['bolge'] ?? ''), 'telli' => !empty($_GET['telli'])];
+  $liste = Isletme::liste($f);
+  $hepsi = Store::read('isletmeler', []);
+  $say = array_count_values(array_map(fn($x) => $x['site_durum'], $hepsi));
+  $k = Isletme::kullanim();
+  $opt = fn(array $secenek, string $sec, string $bos) => '<option value="">' . $bos . '</option>' . implode('', array_map(fn($v, $t) => '<option value="' . esc($v) . '"' . ($sec === (string)$v ? ' selected' : '') . '>' . esc($t) . '</option>', array_keys($secenek), $secenek));
+  $sektorler = Isletme::SEKTORLER;
+  $bolgeler = array_combine(Isletme::BOLGELER, Isletme::BOLGELER);
+  $durumlar = ['hedef' => 'Hedefler (sitesi yok / açılmıyor / yalnız sosyal medya)'] + Isletme::DURUM_AD;
+  $durumOpt = implode('', array_map(fn($v, $t) => '<option value="' . $v . '"' . ($f['durum'] === $v ? ' selected' : '') . '>' . esc($t) . '</option>', array_keys($durumlar), $durumlar)) . '<option value=""' . ($f['durum'] === '' ? ' selected' : '') . '>Tümü</option>';
+  $kutular = fn(array $l, string $ad, array $secili) => implode('', array_map(fn($v, $t) => '<label class="kutu"><input type="checkbox" name="' . $ad . '" value="' . esc($v) . '"' . (in_array($v, $secili, true) ? ' checked' : '') . '> ' . esc($t) . '</label>', array_keys($l), $l));
+
+  $satir = '';
+  foreach (array_slice($liste, 0, 500) as $x) {
+    $tel = $x['tel_int'] !== '' ? preg_replace('/\D/', '', $x['tel_int']) : '';
+    $satir .= '<tr><td><b>' . esc($x['ad']) . '</b><small>' . esc($x['tur']) . '</small></td><td>' . esc($x['bolge']) . '</td><td><span class="etiket-' . esc($x['site_durum']) . '">' . esc(Isletme::DURUM_AD[$x['site_durum']] ?? $x['site_durum']) . '</span>'
+      . ($x['site'] !== '' ? '<small><a href="' . esc($x['site']) . '" target="_blank" rel="noopener noreferrer">' . esc(mb_strimwidth(preg_replace('#^https?://(www\.)?#', '', $x['site']), 0, 40, '…')) . '</a></small>' : '') . '</td>'
+      . '<td>' . ($x['tel'] !== '' ? esc($x['tel']) : '—') . '</td><td>' . ($x['puan'] === null ? '—' : esc(number_format($x['puan'], 1, ',', ''))) . '</td><td>' . (int)$x['yorum'] . '</td>'
+      . '<td><a href="' . esc($x['harita']) . '" target="_blank" rel="noopener noreferrer">Harita</a></td></tr>';
+  }
+  $qs = http_build_query(array_filter($f, fn($v) => $v !== '' && $v !== false));
+  $durumOzet = implode(' · ', array_map(fn($d) => esc(Isletme::DURUM_AD[$d]) . ': <b>' . ($say[$d] ?? 0) . '</b>', array_keys(Isletme::DURUM_AD)));
+  $anahtar = Isletme::on() ? '' : '<p class="uyari">Google anahtarı (GOOGLE_PLACES_KEY) henüz ayarlı değil; tarama çalışmaz.</p>';
+
+  return admin_page(admin_nav('/yonetim/isletmeler') . '<h1>İşletme bulucu</h1>' . $anahtar
+    . '<p class="kucuk">Toplam kayıt: <b>' . count($hepsi) . '</b> · ' . $durumOzet . '<br>Bu ay Google isteği: <b>' . $k['istek'] . '</b> / ' . Isletme::AYLIK_TAVAN . ' (ücretsiz sınırın altında tutulur; bir arama 1–3 istek harcar)</p>'
+    . '<details class="tarama"' . (count($hepsi) ? '' : ' open') . '><summary>Yeni tarama</summary><form data-tara>'
+    . '<fieldset><legend>Sektör</legend>' . $kutular($sektorler, 'sektor', ['otel', 'pansiyon']) . '</fieldset>'
+    . '<fieldset><legend>Bölge</legend>' . $kutular($bolgeler, 'bolge', []) . '<p><button type="button" class="baglanti" data-hepsi>Hepsini seç</button></p></fieldset>'
+    . '<p><button class="btn" type="submit">Taramayı başlat</button> <span data-tahmin></span></p><pre class="tara-log" data-log hidden></pre></form></details>'
+    . '<p><button class="btn btn-cizgi-koyu" type="button" data-kontrol>Siteleri kontrol et (açılıyor mu?)</button> <span data-kontrol-log></span></p>'
+    . '<form class="filtre" method="get" action="/yonetim/isletmeler"><select name="durum">' . $durumOpt . '</select><select name="sektor">' . $opt($sektorler, $f['sektor'], 'Tüm sektörler') . '</select><select name="bolge">' . $opt($bolgeler, $f['bolge'], 'Tüm bölgeler') . '</select>'
+    . '<label class="kutu"><input type="checkbox" name="telli" value="1"' . ($f['telli'] ? ' checked' : '') . '> Telefonu olanlar</label><button class="btn" type="submit">Süz</button> <a class="btn btn-cizgi-koyu" href="/yonetim/isletmeler.csv' . ($qs ? '?' . esc($qs) : '') . '">Excel (CSV) indir</a></form>'
+    . '<p class="kucuk">' . count($liste) . ' işletme' . (count($liste) > 500 ? ' (ilk 500 gösteriliyor; hepsi CSV’de)' : '') . '</p>'
+    . '<div class="tablo-kap"><table class="isletme-tablo"><thead><tr><th>İşletme</th><th>Bölge</th><th>Site</th><th>Telefon</th><th>Puan</th><th>Yorum</th><th></th></tr></thead><tbody>' . ($satir ?: '<tr><td colspan="7">Kayıt yok.</td></tr>') . '</tbody></table></div>'
+    . '<script src="/js/yonetim.js?v=' . asset_version() . '" defer></script>');
 }

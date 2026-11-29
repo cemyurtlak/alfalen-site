@@ -37,3 +37,9 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 
 ## Güncelleme
 GitHub Desktop → Commit → Push (depo: cemyurtlak/alfalen-site, dal: main) → GitHub Actions sunucudaki `guncelle.php`'yi anahtarla çağırır → dosyalar güncellenir (hiçbir dosya silinmez; ayarlar, mesajlar, konuşmalar korunur). Ayrıntı: `KURULUM.md`.
+
+## İşletme bulucu (/yonetim/isletmeler)
+- Google Places API (New) Text Search ile Antalya'da sektör × bölge taraması; web sitesi olmayan / yalnız sosyal medya ya da rezervasyon sayfası olan / sitesi açılmayan işletmeleri listeler. Mesaj GÖNDERMEZ.
+- Anahtar: ayarlar.env → `GOOGLE_PLACES_KEY` (git'e girmez). Aylık 950 istek tavanı (Google'ın aylık 1.000 ücretsiz Text Search Enterprise isteğinin altında); sayaç data/isletme-kullanim.json.
+- Kayıtlar data/isletmeler.json (git'e girmez). CSV indirme Excel uyumlu (UTF-8 BOM, `;`).
+- Ek yapay zekâ API'si kullanılmaz; yorumlama Cem ile sohbette yapılır.

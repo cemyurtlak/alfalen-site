@@ -105,6 +105,21 @@ switch (true) {
     if ($n >= 8) { html(admin_login('Çok fazla deneme. 15 dakika sonra tekrar deneyin.'), 429); break; }
     if (strlen($pw) >= 10 && hash_equals($pw, (string)($_POST['sifre'] ?? ''))) { session_regenerate_id(true); $_SESSION['admin'] = time() + 12 * 3600; @unlink($f); redirect('/yonetim', 303); break; }
     @file_put_contents($f, (string)($n + 1)); html(admin_login('Şifre yanlış.'), 401); break;
+  case $route === 'GET /yonetim/isletmeler': admin_ok() ? html(admin_isletmeler()) : redirect('/yonetim'); break;
+  case $route === 'GET /yonetim/isletmeler.csv':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    $f = ['durum' => (string)($_GET['durum'] ?? 'hedef'), 'sektor' => (string)($_GET['sektor'] ?? ''), 'bolge' => (string)($_GET['bolge'] ?? ''), 'telli' => !empty($_GET['telli'])];
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="isletmeler-' . date('Y-m-d') . '.csv"');
+    echo Isletme::csv(Isletme::liste($f)); break;
+  case $route === 'POST /yonetim/isletmeler/tara':
+  case $route === 'POST /yonetim/isletmeler/kontrol':
+    // Yalnız oturum açmış yönetici ve yalnız bu siteden gelen istek (başka sitenin tetiklemesine karşı)
+    $kaynak = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+    if (!admin_ok() || ($kaynak !== '' && parse_url($kaynak, PHP_URL_HOST) !== parse_url(site_url(), PHP_URL_HOST) && !in_array(parse_url($kaynak, PHP_URL_HOST), ['127.0.0.1', 'localhost'], true))) { json_out(['hata' => 'Yetki yok'], 403); break; }
+    $b = json_decode((string)file_get_contents('php://input'), true) ?: [];
+    json_out($route === 'POST /yonetim/isletmeler/tara' ? Isletme::tara((string)($b['sektor'] ?? ''), (string)($b['bolge'] ?? '')) : ['kontrol' => Isletme::siteKontrol(), 'kalan' => count(array_filter(Store::read('isletmeler', []), fn($x) => ($x['site_durum'] ?? '') === 'var'))]);
+    break;
   case $route === 'GET /yonetim/cikis': admin_ok(); $_SESSION = []; session_destroy(); redirect('/yonetim'); break;
 
   /* ---------- Arama motorları ---------- */
