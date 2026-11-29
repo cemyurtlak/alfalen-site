@@ -204,7 +204,6 @@
  "İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.": "الموقع كاملًا بلغات مثل الإنجليزية أو الروسية أو الألمانية.",
  "+3.000 TL + KDV / dil": "+3.000 ليرة تركية + الضريبة / للغة",
  "Yapay zekâ ve WhatsApp kullanım ücretleri": "رسوم استخدام الذكاء الاصطناعي وواتساب",
- "Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Küçük bir işletmede genellikle aylık birkaç dolar seviyesindedir.": "تُحتسب مباشرة على حساب شركتك دون أي زيادة منا. وفي الأعمال الصغيرة تكون عادةً بضعة دولارات شهريًا.",
  "Aracısız": "دون وسيط",
  "Barındırma ve bakım (2. yıldan itibaren)": "الاستضافة والصيانة (من السنة الثانية)",
  "İlk yıl paket fiyatına dahildir, ayrıca ödeme yapılmaz. Sonraki yıllarda alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.": "مشمولة في سعر الباقة في السنة الأولى دون دفع إضافي. وفي السنوات التالية: النطاق والاستضافة و SSL والنسخ الاحتياطي والتحديثات الصغيرة.",
@@ -450,5 +449,6 @@
  "30.000 TL + KDV": "30.000 ليرة تركية + الضريبة",
  "+5.000 TL + KDV": "+5.000 ليرة تركية + الضريبة",
  "+7.500 TL + KDV": "+7.500 ليرة تركية + الضريبة",
- "başlangıç fiyatı": "سعر البداية"
+ "başlangıç fiyatı": "سعر البداية",
+ "Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.": "تُحتسب مباشرةً على حساب منشأتك، ولا نضيف أي رسوم عليها. مثلًا، شحن بقيمة 10 دولارات يكفي ليرد الذكاء الاصطناعي على نحو 10.000 رسالة. وفي واتساب تكون أول 1.000 رد كل شهر مجانية، وبعدها تكلّف كل 1.000 رد نحو دولار واحد."
 }

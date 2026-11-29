@@ -204,7 +204,6 @@
  "İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.": "The whole website in languages such as English, Russian or German.",
  "+3.000 TL + KDV / dil": "+3,000 TL + VAT / language",
  "Yapay zekâ ve WhatsApp kullanım ücretleri": "AI and WhatsApp usage fees",
- "Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Küçük bir işletmede genellikle aylık birkaç dolar seviyesindedir.": "Billed directly to your own business account; we add no mark-up. For a small business this is usually a few dollars a month.",
  "Aracısız": "No middleman",
  "Barındırma ve bakım (2. yıldan itibaren)": "Hosting and maintenance (from year 2)",
  "İlk yıl paket fiyatına dahildir, ayrıca ödeme yapılmaz. Sonraki yıllarda alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.": "Included in the package price for the first year, with no separate payment. In later years: domain, hosting, SSL, backups and small updates.",
@@ -450,5 +449,6 @@
  "30.000 TL + KDV": "30,000 TL + VAT",
  "+5.000 TL + KDV": "+5,000 TL + VAT",
  "+7.500 TL + KDV": "+7,500 TL + VAT",
- "başlangıç fiyatı": "starting price"
+ "başlangıç fiyatı": "starting price",
+ "Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.": "Billed directly to your own business account; we add nothing on top. For example, a 10-dollar top-up lets the AI answer about 10,000 messages. On WhatsApp the first 1,000 replies each month are free; after that, 1,000 replies cost about 1 dollar."
 }

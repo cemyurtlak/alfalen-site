@@ -204,7 +204,6 @@
  "İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.": "Toda la web en idiomas como inglés, ruso o alemán.",
  "+3.000 TL + KDV / dil": "+3.000 TL + IVA / idioma",
  "Yapay zekâ ve WhatsApp kullanım ücretleri": "Tarifas de uso de IA y WhatsApp",
- "Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Küçük bir işletmede genellikle aylık birkaç dolar seviyesindedir.": "Se cargan directamente a la cuenta de su empresa, sin recargo por nuestra parte. En un negocio pequeño suelen ser unos pocos dólares al mes.",
  "Aracısız": "Sin intermediarios",
  "Barındırma ve bakım (2. yıldan itibaren)": "Alojamiento y mantenimiento (desde el 2.º año)",
  "İlk yıl paket fiyatına dahildir, ayrıca ödeme yapılmaz. Sonraki yıllarda alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.": "El primer año está incluido en el precio del paquete, sin pago aparte. Los años siguientes: dominio, alojamiento, SSL, copias de seguridad y pequeñas actualizaciones.",
@@ -450,5 +449,6 @@
  "30.000 TL + KDV": "30.000 TL + IVA",
  "+5.000 TL + KDV": "+5.000 TL + IVA",
  "+7.500 TL + KDV": "+7.500 TL + IVA",
- "başlangıç fiyatı": "precio de partida"
+ "başlangıç fiyatı": "precio de partida",
+ "Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.": "Se cobra directamente en la cuenta de su negocio; no añadimos nada. Por ejemplo, con una recarga de 10 dólares la IA responde unos 10.000 mensajes. En WhatsApp las primeras 1.000 respuestas de cada mes son gratis; después, 1.000 respuestas cuestan alrededor de 1 dólar."
 }
