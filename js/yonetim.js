@@ -44,4 +44,13 @@
     out.textContent = `${top} site kontrol edildi. Sayfa yenileniyor…`;
     setTimeout(() => location.reload(), 1200);
   });
+  // Satır düzenleme: durum, geç, not
+  document.querySelectorAll('[data-duzen]').forEach(f => f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const out = f.querySelector('[data-durum-log]');
+    out.textContent = 'Kaydediliyor…';
+    const r = await post('/yonetim/isletmeler/guncelle', { id: f.dataset.duzen, site_durum: f.site_durum.value, gec: f.gec.checked, not: f.not.value }).catch(() => ({ hata: 'bağlantı hatası' }));
+    out.textContent = r.tamam ? 'Kaydedildi' : (r.hata || 'Hata');
+    if (r.tamam) { const tr = f.closest('tr'); tr.classList.toggle('gecildi', f.gec.checked); const et = tr.querySelector('[class^=etiket-]'); et.className = 'etiket-' + r.site_durum; et.textContent = r.ad; }
+  }));
 })();

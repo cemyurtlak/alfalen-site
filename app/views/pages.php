@@ -224,7 +224,7 @@ function page_home(): string {
         <div><h3>WhatsApp yapay zekâ asistanı</h3><p>Gece gündüz ilk cevabı verir, önemli konuşmayı size aktarır.</p></div>
       </a>
       <a class="bt bt-sohbet" href="/hizmetler#sohbet">
-        <div class="mini-pencere" aria-hidden="true"><span></span><span class="kisa"></span><b>Soru sorun</b></div>
+        <div class="mini-pencere" aria-hidden="true"><span></span><span class="kisa"></span><b>Bizimle iletişime geçin</b></div>
         <div><h3>Site içi sohbet</h3><p>Ziyaretçinin sorusunu anında cevaplar, iletişim bilgisini alıp size iletir.</p></div>
       </a>
       <a class="bt bt-oto" href="/hizmetler#oto">

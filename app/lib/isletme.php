@@ -81,7 +81,7 @@ final class Isletme {
           'tel' => (string)($p['nationalPhoneNumber'] ?? ''),
           'tel_int' => (string)($p['internationalPhoneNumber'] ?? ''),
           'site' => $site,
-          'site_durum' => self::siteTuru($site),
+          'site_durum' => !empty($eski['elle']) ? $eski['site_durum'] : self::siteTuru($site),
           'puan' => isset($p['rating']) ? (float)$p['rating'] : null,
           'yorum' => (int)($p['userRatingCount'] ?? 0),
           'harita' => (string)($p['googleMapsUri'] ?? ''),
@@ -137,32 +137,57 @@ final class Isletme {
     return count($sonuc);
   }
 
-  const DURUM_AD = ['yok' => 'Sitesi yok', 'sosyal' => 'Yalnız sosyal medya / rezervasyon sayfası', 'acilmiyor' => 'Sitesi açılmıyor', 'var' => 'Sitesi var (kontrol bekliyor)', 'calisiyor' => 'Sitesi çalışıyor'];
+  const DURUM_AD = ['yok' => 'Sitesi yok', 'sosyal' => 'Yalnız sosyal medya / rezervasyon sayfası', 'acilmiyor' => 'Sitesi açılmıyor', 'guvenlik' => 'Site güvenlik uyarısı veriyor', 'zayif' => 'Sitesi eski / boş / yapım aşamasında', 'var' => 'Sitesi var (kontrol bekliyor)', 'calisiyor' => 'Sitesi çalışıyor'];
+  // Hedef sayılan durumlar (web sitesi teklif edilebilecekler)
+  const HEDEF = ['yok', 'sosyal', 'acilmiyor', 'guvenlik', 'zayif'];
+
+  // Elle düzeltme: durum, "geç" (listeden çıkar) ve not. Elle verilen durumu otomatik tarama/kontrol değiştirmez.
+  static function guncelle(string $id, array $b): array {
+    $sonuc = ['hata' => 'Kayıt bulunamadı'];
+    Store::update('isletmeler', [], function ($l) use ($id, $b, &$sonuc) {
+      if (!isset($l[$id])) return $l;
+      if (isset($b['site_durum'])) {
+        $d = (string)$b['site_durum'];
+        if ($d === 'oto') { unset($l[$id]['elle']); $l[$id]['site_durum'] = self::siteTuru((string)$l[$id]['site']); }
+        elseif (isset(self::DURUM_AD[$d])) { $l[$id]['site_durum'] = $d; $l[$id]['elle'] = true; }
+      }
+      if (isset($b['gec'])) $l[$id]['gec'] = (bool)$b['gec'];
+      if (isset($b['not'])) $l[$id]['not'] = mb_substr(trim((string)$b['not']), 0, 1000);
+      $l[$id]['kontrol_tarih'] = date('c');
+      $sonuc = ['tamam' => true, 'site_durum' => $l[$id]['site_durum'], 'ad' => self::DURUM_AD[$l[$id]['site_durum']] ?? ''];
+      return $l;
+    });
+    return $sonuc;
+  }
 
   // Excel'de düzgün açılan CSV (UTF-8 BOM, noktalı virgül)
   static function csv(array $liste): string {
     $o = fopen('php://temp', 'r+');
     fwrite($o, "\xEF\xBB\xBF");
-    fputcsv($o, ['Ad', 'Tür', 'Bölge', 'Sektör', 'Site durumu', 'Site', 'Telefon', 'Uluslararası telefon', 'Puan', 'Yorum sayısı', 'Adres', 'Google Haritalar', 'İşletme durumu', 'İlk bulunma', 'Not'], ';');
+    fputcsv($o, ['Ad', 'Tür', 'Bölge', 'Sektör', 'Site durumu', 'Site', 'Telefon', 'Uluslararası telefon', 'Puan', 'Yorum sayısı', 'Adres', 'Google Haritalar', 'İşletme durumu', 'İlk bulunma', 'Elle kontrol', 'Geç', 'Not'], ';');
     foreach ($liste as $x) fputcsv($o, [$x['ad'], $x['tur'], $x['bolge'], self::SEKTORLER[$x['sektor']] ?? $x['sektor'], self::DURUM_AD[$x['site_durum']] ?? $x['site_durum'], $x['site'], $x['tel'], $x['tel_int'],
-      $x['puan'] === null ? '' : str_replace('.', ',', (string)$x['puan']), $x['yorum'], $x['adres'], $x['harita'], $x['acik'], substr((string)$x['ilk'], 0, 10), $x['not'] ?? ''], ';');
+      $x['puan'] === null ? '' : str_replace('.', ',', (string)$x['puan']), $x['yorum'], $x['adres'], $x['harita'], $x['acik'], substr((string)$x['ilk'], 0, 10), substr((string)($x['kontrol_tarih'] ?? ''), 0, 10), empty($x['gec']) ? '' : 'evet', $x['not'] ?? ''], ';');
     rewind($o);
     return stream_get_contents($o);
   }
 
   // Listeyi filtrele ve sırala: önce sitesi olmayan, sonra yorum sayısı çok olan
   static function liste(array $f): array {
-    $l = array_values(Store::read('isletmeler', []));
+    $l = [];
+    foreach (Store::read('isletmeler', []) as $id => $x) $l[] = ['id' => (string)$id] + $x;
     $l = array_filter($l, function ($x) use ($f) {
       if (($x['acik'] ?? '') === 'CLOSED_PERMANENTLY') return false;
-      if (!empty($f['durum']) && $f['durum'] !== 'hedef' && $x['site_durum'] !== $f['durum']) return false;
-      if (($f['durum'] ?? 'hedef') === 'hedef' && !in_array($x['site_durum'], ['yok', 'sosyal', 'acilmiyor'], true)) return false;
+      $d = $f['durum'] ?? 'hedef';
+      if ($d === 'gec') return !empty($x['gec']);
+      if ($d === 'hedef' && (!empty($x['gec']) || !in_array($x['site_durum'], self::HEDEF, true))) return false;
+      if ($d === 'notlu' && trim((string)($x['not'] ?? '')) === '') return false;
+      if ($d !== '' && !in_array($d, ['hedef', 'notlu'], true) && $x['site_durum'] !== $d) return false;
       if (!empty($f['sektor']) && $x['sektor'] !== $f['sektor']) return false;
       if (!empty($f['bolge']) && $x['bolge'] !== $f['bolge']) return false;
       if (!empty($f['telli']) && $x['tel'] === '') return false;
       return true;
     });
-    $oncelik = ['yok' => 0, 'acilmiyor' => 1, 'sosyal' => 2, 'var' => 3, 'calisiyor' => 4];
+    $oncelik = ['yok' => 0, 'acilmiyor' => 1, 'guvenlik' => 1, 'zayif' => 2, 'sosyal' => 2, 'var' => 3, 'calisiyor' => 4];
     usort($l, fn($a, $b) => [$oncelik[$a['site_durum']] ?? 9, -$a['yorum']] <=> [$oncelik[$b['site_durum']] ?? 9, -$b['yorum']]);
     return $l;
   }

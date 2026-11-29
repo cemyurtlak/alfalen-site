@@ -516,4 +516,9 @@ html,body{overflow-x:clip}
 .isletme-tablo small{display:block;color:#777;font-size:.78rem}
 [class^=etiket-]{display:inline-block;font-size:.78rem;font-weight:600;border-radius:999px;padding:.15rem .6rem;background:#eee}
 .etiket-yok{background:#ffe1e1;color:#a11}.etiket-acilmiyor{background:#ffe9cc;color:#8a4b00}.etiket-sosyal{background:#fff4c2;color:#6b5500}.etiket-calisiyor{background:#ddf5e3;color:#176b2c}
+.etiket-guvenlik{background:#ffe9cc;color:#8a4b00}.etiket-zayif{background:#fff4c2;color:#6b5500}
+.isletme-tablo small.not{color:#333;background:#f6f6f2;border-radius:6px;padding:.3rem .45rem;margin-top:.3rem}
+.isletme-tablo tr.gecildi td{opacity:.5}
+.duzen summary{cursor:pointer;color:#1a5;font-weight:600;font-size:.85rem}
+.duzen form{display:grid;gap:.4rem;min-width:220px;margin-top:.4rem}.duzen select,.duzen textarea{width:100%;font:inherit;font-size:.85rem;padding:.35rem;border:1px solid #ccc;border-radius:8px}
 .yonetim main.wrap.dar{max-width:1200px}.isletme-tablo td:nth-child(4){white-space:nowrap}

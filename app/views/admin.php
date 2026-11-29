@@ -37,17 +37,22 @@ function admin_isletmeler(): string {
   $opt = fn(array $secenek, string $sec, string $bos) => '<option value="">' . $bos . '</option>' . implode('', array_map(fn($v, $t) => '<option value="' . esc($v) . '"' . ($sec === (string)$v ? ' selected' : '') . '>' . esc($t) . '</option>', array_keys($secenek), $secenek));
   $sektorler = Isletme::SEKTORLER;
   $bolgeler = array_combine(Isletme::BOLGELER, Isletme::BOLGELER);
-  $durumlar = ['hedef' => 'Hedefler (sitesi yok / açılmıyor / yalnız sosyal medya)'] + Isletme::DURUM_AD;
+  $durumlar = ['hedef' => 'Hedefler (geçilenler hariç)', 'notlu' => 'Notu olanlar'] + Isletme::DURUM_AD + ['gec' => 'Geçilenler'];
   $durumOpt = implode('', array_map(fn($v, $t) => '<option value="' . $v . '"' . ($f['durum'] === $v ? ' selected' : '') . '>' . esc($t) . '</option>', array_keys($durumlar), $durumlar)) . '<option value=""' . ($f['durum'] === '' ? ' selected' : '') . '>Tümü</option>';
   $kutular = fn(array $l, string $ad, array $secili) => implode('', array_map(fn($v, $t) => '<label class="kutu"><input type="checkbox" name="' . $ad . '" value="' . esc($v) . '"' . (in_array($v, $secili, true) ? ' checked' : '') . '> ' . esc($t) . '</label>', array_keys($l), $l));
 
   $satir = '';
   foreach (array_slice($liste, 0, 500) as $x) {
     $tel = $x['tel_int'] !== '' ? preg_replace('/\D/', '', $x['tel_int']) : '';
-    $satir .= '<tr><td><b>' . esc($x['ad']) . '</b><small>' . esc($x['tur']) . '</small></td><td>' . esc($x['bolge']) . '</td><td><span class="etiket-' . esc($x['site_durum']) . '">' . esc(Isletme::DURUM_AD[$x['site_durum']] ?? $x['site_durum']) . '</span>'
+    $not = trim((string)($x['not'] ?? ''));
+    $secim = '<option value="oto">Otomatik</option>' . implode('', array_map(fn($v, $t) => '<option value="' . $v . '"' . (!empty($x['elle']) && $x['site_durum'] === $v ? ' selected' : '') . '>' . esc($t) . '</option>', array_keys(Isletme::DURUM_AD), Isletme::DURUM_AD));
+    $duzen = '<details class="duzen"><summary>' . ($not !== '' || !empty($x['elle']) ? 'Düzenle' : 'İşaretle') . '</summary><form data-duzen="' . esc($x['id']) . '">'
+      . '<select name="site_durum">' . $secim . '</select><label class="kutu"><input type="checkbox" name="gec" value="1"' . (empty($x['gec']) ? '' : ' checked') . '> Geç (listeden çıkar)</label>'
+      . '<textarea name="not" rows="3" maxlength="1000" placeholder="Not">' . esc($not) . '</textarea><button class="btn" type="submit">Kaydet</button> <span data-durum-log></span></form></details>';
+    $satir .= '<tr' . (empty($x['gec']) ? '' : ' class="gecildi"') . '><td><b>' . esc($x['ad']) . '</b><small>' . esc($x['tur']) . '</small>' . ($not !== '' ? '<small class="not">' . nl2br(esc($not)) . '</small>' : '') . '</td><td>' . esc($x['bolge']) . '</td><td><span class="etiket-' . esc($x['site_durum']) . '">' . esc(Isletme::DURUM_AD[$x['site_durum']] ?? $x['site_durum']) . '</span>' . (!empty($x['elle']) ? '<small>elle işaretlendi</small>' : '')
       . ($x['site'] !== '' ? '<small><a href="' . esc($x['site']) . '" target="_blank" rel="noopener noreferrer">' . esc(mb_strimwidth(preg_replace('#^https?://(www\.)?#', '', $x['site']), 0, 40, '…')) . '</a></small>' : '') . '</td>'
       . '<td>' . ($x['tel'] !== '' ? esc($x['tel']) : '—') . '</td><td>' . ($x['puan'] === null ? '—' : esc(number_format($x['puan'], 1, ',', ''))) . '</td><td>' . (int)$x['yorum'] . '</td>'
-      . '<td><a href="' . esc($x['harita']) . '" target="_blank" rel="noopener noreferrer">Harita</a></td></tr>';
+      . '<td><a href="' . esc($x['harita']) . '" target="_blank" rel="noopener noreferrer">Harita</a></td><td>' . $duzen . '</td></tr>';
   }
   $qs = http_build_query(array_filter($f, fn($v) => $v !== '' && $v !== false));
   $durumOzet = implode(' · ', array_map(fn($d) => esc(Isletme::DURUM_AD[$d]) . ': <b>' . ($say[$d] ?? 0) . '</b>', array_keys(Isletme::DURUM_AD)));
@@ -63,6 +68,6 @@ function admin_isletmeler(): string {
     . '<form class="filtre" method="get" action="/yonetim/isletmeler"><select name="durum">' . $durumOpt . '</select><select name="sektor">' . $opt($sektorler, $f['sektor'], 'Tüm sektörler') . '</select><select name="bolge">' . $opt($bolgeler, $f['bolge'], 'Tüm bölgeler') . '</select>'
     . '<label class="kutu"><input type="checkbox" name="telli" value="1"' . ($f['telli'] ? ' checked' : '') . '> Telefonu olanlar</label><button class="btn" type="submit">Süz</button> <a class="btn btn-cizgi-koyu" href="/yonetim/isletmeler.csv' . ($qs ? '?' . esc($qs) : '') . '">Excel (CSV) indir</a></form>'
     . '<p class="kucuk">' . count($liste) . ' işletme' . (count($liste) > 500 ? ' (ilk 500 gösteriliyor; hepsi CSV’de)' : '') . '</p>'
-    . '<div class="tablo-kap"><table class="isletme-tablo"><thead><tr><th>İşletme</th><th>Bölge</th><th>Site</th><th>Telefon</th><th>Puan</th><th>Yorum</th><th></th></tr></thead><tbody>' . ($satir ?: '<tr><td colspan="7">Kayıt yok.</td></tr>') . '</tbody></table></div>'
+    . '<div class="tablo-kap"><table class="isletme-tablo"><thead><tr><th>İşletme</th><th>Bölge</th><th>Site</th><th>Telefon</th><th>Puan</th><th>Yorum</th><th></th><th>Kontrol</th></tr></thead><tbody>' . ($satir ?: '<tr><td colspan="8">Kayıt yok.</td></tr>') . '</tbody></table></div>'
     . '<script src="/js/yonetim.js?v=' . asset_version() . '" defer></script>');
 }

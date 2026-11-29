@@ -1,4 +1,4 @@
-// Sitedeki sohbet asistanı: sağ alttaki "Soru sorun" düğmesi. Konuşma sekme kapanana kadar sayfalar arasında korunur.
+// Sitedeki sohbet asistanı: sağ alttaki "Bizimle iletişime geçin" düğmesi. Konuşma sekme kapanana kadar sayfalar arasında korunur.
 (() => {
   const root = document.querySelector('[data-chat]');
   if (!root) return;
