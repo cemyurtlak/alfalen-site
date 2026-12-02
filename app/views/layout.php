@@ -32,8 +32,8 @@ function layout(array $o): string {
   $L = I18n::lang();
   $dir = I18n::dir();
   $path = $o['path'] ?? '/';
-  $title = esc(!empty($o['title']) ? t($o['title']) . ' | Alfalen' : t('Antalya Web Tasarım ve Özel Yazılım | Alfalen'));
-  $desc = esc(t($o['description'] ?? 'Antalya’da web tasarım: mobil uyumlu kurumsal web sitesi, işletmenize özel yazılım ve WhatsApp yapay zekâ asistanı. 21 yıllık tecrübe, şeffaf fiyatlar.'));
+  $title = esc(!empty($o['title']) ? t($o['title']) . ' | Alfalen' : t('Antalya Merkezli Web Tasarım, Yazılım ve Yapay Zekâ | Alfalen'));
+  $desc = esc(t($o['description'] ?? 'Antalya merkezli web tasarım ve yazılım stüdyosu. Web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya, eğitici oyun ve proje danışmanlığı.'));
   $canon = esc(lurl($path));
   $robots = !empty($o['noindex']) ? '<meta name="robots" content="noindex, follow">' : '';
   // Her dilin karşılığı (hreflang) ve varsayılan dil (x-default = Türkçe kök adres). noindex sayfalarda yazılmaz.

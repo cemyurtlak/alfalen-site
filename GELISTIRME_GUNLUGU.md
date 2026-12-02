@@ -4,6 +4,18 @@
 
 ---
 
+## Aşama 4 – Ana sayfa başlığı ve Google açıklaması bütün hizmetleri anlatsın (03.12.2026)
+**İstek:** Cem: Google'da "Antalya'da web tasarım…" yazıyor; "Antalya merkezli" olsun. Açıklamayı gören yalnız web tasarımı yaptığımızı sanıyor, oysa hizmetler daha geniş.
+
+**Yapılanlar:** `layout()` varsayılan başlık ve açıklaması (ana sayfa ve kendi açıklaması olmayan sayfalar) değişti:
+- Başlık: "Antalya Merkezli Web Tasarım, Yazılım ve Yapay Zekâ | Alfalen" (eski: "Antalya Web Tasarım ve Özel Yazılım | Alfalen")
+- Açıklama (155 karakter): "Antalya merkezli web tasarım ve yazılım stüdyosu. Web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya, eğitici oyun ve proje danışmanlığı."
+- EN, RU, DE, ES, FR, AR çevirileri eklendi. Google açıklamayı bazen sayfa metninden kendisi seçer; yeniden taramadan sonra güncellenir (Search Console'dan dizine ekleme istendi).
+
+**Değişen dosyalar:** app/views/layout.php, app/locales/{en,ru,de,es,fr,ar}.json, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Çeviri denetimi 6 dilde 0 eksik; yerelde /, /en, /ar başlık ve açıklama doğru, /hizmetler kendi açıklamasını koruyor.
+
 ## Aşama 3 – Google özetinde "Cem YurtlakKurucu" bitişik görünmesi (03.12.2026)
 **İstek:** Cem: Google'da "cem yurtlak kimdir" aramasında özet "Cem Yurtlak Cem YurtlakKurucu · Yazılım geliştirici" diye çıkıyor, kötü duruyor.
 
