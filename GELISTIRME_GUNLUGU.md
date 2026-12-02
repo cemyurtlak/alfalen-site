@@ -4,6 +4,17 @@
 
 ---
 
+## Aşama 3 – Google özetinde "Cem YurtlakKurucu" bitişik görünmesi (03.12.2026)
+**İstek:** Cem: Google'da "cem yurtlak kimdir" aramasında özet "Cem Yurtlak Cem YurtlakKurucu · Yazılım geliştirici" diye çıkıyor, kötü duruyor.
+
+**Neden:** Kurucu kartının alt yazısında ad (`<b>`) ve unvan (`<small>`) arasında hiçbir karakter yok; ekranda CSS ile alt alta durdukları için sorun görünmüyor ama Google metni düz okuyunca bitiştiriyor.
+
+**Yapılanlar:** `kurucu_bolum()` figcaption'ına ekran okuyucu/arama motoru için görünmez ayraçlar (`sr-only`) eklendi: metin artık "Cem Yurtlak, Kurucu · Yazılım geliştirici." olarak okunuyor. Görünüm değişmedi; ayraçlarda harf olmadığı için çeviri gerekmiyor.
+
+**Değişen dosyalar:** app/views/pages.php, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Yerelde /hakkimizda, /en/hakkimizda ve ana sayfada düz metin doğru; çeviri denetimi 0 eksik. Google özeti yeniden taramadan sonra değişir (Search Console'dan "Dizine eklenmesini iste" hızlandırır).
+
 ## Aşama 2 – Form spam kalkanı ve IP engeli (03.12.2026)
 **İstek:** Cem: WhatsApp'a "Siteden yeni mesaj" olarak SEO/arama motoru kaydı teklifleri geliyor (ör. siteindex.pro, "With your permission I would like to send you a SEO Report"). Bu tür gönderenler sitede engellensin; yapay zekâ spam/dolandırıcılığı anlasın.
 
