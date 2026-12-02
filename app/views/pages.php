@@ -42,6 +42,8 @@ const REFERANSLAR = [
     'Dört dilli (Türkçe, İngilizce, Rusça, Almanca) site; WhatsApp yapay zekâ asistanı, site içi sohbet, randevu akışı ve WhatsApp mesajıyla güncellenen etkinlik takvimi.'],
   ['Balkar Otomotiv', 'İkinci el araç galerisi · Antalya', 'https://balkarotomotiv.com', 'balkarotomotiv.com',
     'Dört dilli galeri sitesi; ilan sitesinden otomatik araç aktarımı, yapay zekâ ile ilan açıklaması, “aracını sat” formu, kredi hesaplayıcı ve yönetim paneli.'],
+  ['Hedef Danışmanlık', 'Sürdürülebilirlik danışmanlığı', 'https://www.hedefsurdurulebilir.com', 'hedefsurdurulebilir.com',
+    'Wix’ten kendi altyapımıza taşınan kurumsal danışmanlık sitesi; site içi yapay zekâ asistanı, başvuru formları ve yönetim paneli, ayrıntılı hizmet sayfaları ve dijital kartvizit.'],
 ];
 
 const SURECLER = [
@@ -301,7 +303,7 @@ HTML]);
 }
 
 function ref_vitrin(bool $buyuk = false): string {
-  $img = ['Aynur Tümen' => 'ref-aynur', 'Balkar Otomotiv' => 'ref-balkar'];
+  $img = ['Aynur Tümen' => 'ref-aynur', 'Balkar Otomotiv' => 'ref-balkar', 'Hedef Danışmanlık' => 'ref-hedef'];
   $out = '';
   foreach (REFERANSLAR as $i => [$ad, $alan, $url, $etiket, $not]) {
     $out .= '<article class="vitrin' . ($i % 2 ? ' ters' : '') . '"><a class="vitrin-gorsel" href="' . esc($url) . '" target="_blank" rel="noopener" aria-label="' . esc($ad) . ' sitesini açın">'

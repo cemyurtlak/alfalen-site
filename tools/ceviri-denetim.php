@@ -21,7 +21,7 @@ $sayfalar = function () {
   return $out;
 };
 // Aynı kalan özel adlar (çevrilmez)
-const AYNI = ['Alfalen', 'alfalen', 'WhatsApp', 'KVKK', 'Aynur Tümen', 'Balkar Otomotiv', 'Cem Yurtlak', 'TÜBİTAK', 'TEKNOFEST', 'Sky Hotel', 'skyhotel.com', 'Sky', 'Hotel', 'aynurtumen.com.tr', 'balkarotomotiv.com', 'alfalen.com',
+const AYNI = ['Alfalen', 'alfalen', 'WhatsApp', 'KVKK', 'Aynur Tümen', 'Balkar Otomotiv', 'Cem Yurtlak', 'TÜBİTAK', 'TEKNOFEST', 'Sky Hotel', 'skyhotel.com', 'Sky', 'Hotel', 'aynurtumen.com.tr', 'balkarotomotiv.com', 'alfalen.com', 'Hedef Danışmanlık', 'hedefsurdurulebilir.com',
   'S', 'α', '#1042', '#1043', '#1044', '#1045', 'French press', 'SSL', '×', 'Antalya', 'Instagram', 'YouTube', 'TikTok'];
 $mod = $argv[1] ?? '';
 if ($mod === 'topla') {

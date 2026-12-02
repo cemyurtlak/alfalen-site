@@ -12,6 +12,9 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - Gizli dosyalar GitHub'a gitmez (`.gitignore`): `app/ayarlar.env`, `app/guncelle_anahtar.php`, `GUNCELLEME_ANAHTARI.txt`. Depo herkese açık olacak; içine anahtar yazılmaz.
 - Referans sitelerini (Aynur Tümen, Balkar Otomotiv) göstermek için müşterilerin onayı alınmalı.
 - Fiyat, rakam, müşteri adı uydurulmaz.
+- **Kayıt:** her değişiklik `GELISTIRME_GUNLUGU.md`'ye yeni aşama olarak (en yeni en üstte) yazılır. Kök .md dosyaları sunucuya gitmez (guncelle.php atlar, .htaccess engeller).
+- **Referanslar** (`REFERANSLAR` + `ref_vitrin()` görsel eşlemesi + `images/ref-*.webp` 1200×549 + 6 dil çevirisi + `tools/ceviri-denetim.php` AYNI listesi): Aynur Tümen, Balkar Otomotiv, Hedef Danışmanlık. Yükseliş Koleji yeni sitesi canlıya geçince eklenecek.
+- Cem'in yaptığı müşteri sitelerinin alt bilgisinde "Web tasarım: Alfalen" imzası var (`?utm_source=<site>&utm_medium=footer`); bağlantı metni yalnız marka adı.
 - Sosyal medya danışmanlığı sitede ve asistanda yalnız GENEL anlatılır (yapay zekâ ile analiz eden sistemi biz kuruyoruz); kişinin kendi başına uygulayabileceği yöntem/araç ayrıntısı verilmez.
 
 ## Yapı
