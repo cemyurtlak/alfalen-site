@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 2 – Form spam kalkanı ve IP engeli (03.12.2026)
+**İstek:** Cem: WhatsApp'a "Siteden yeni mesaj" olarak SEO/arama motoru kaydı teklifleri geliyor (ör. siteindex.pro, "With your permission I would like to send you a SEO Report"). Bu tür gönderenler sitede engellensin; yapay zekâ spam/dolandırıcılığı anlasın.
+
+**Yapılanlar:**
+- Yeni `app/lib/spam.php` (Hedef, Aynur Tümen ve Yükseliş sitelerinde de aynı dosya): kural puanı + Claude Haiku sınıflandırması + IP özeti engeli (30 gün). Kurallarda işaret yoksa yapay zekâya hiç sorulmaz (masraf yok); ayrı aylık tavan 1$.
+- `POST /iletisim`: spam ise mesaj `spam` nedeni ve IP özetiyle kaydedilir, Cem'e WhatsApp bildirimi GİTMEZ, gönderene normal başarı sayfası gösterilir. Gizli alan (bot tuzağı) dolduranın adresi de engellenir.
+- `POST /api/sohbet`: engelli adreste yapay zekâ çalışmaz (kısa sabit cevap).
+- `/yonetim`: spam mesajlar sarı uyarıyla ve "Spam değil" düğmesiyle görünür (engeli kaldırır ve bildirimi o an Cem'e gönderir); altta "Engelli adresler" listesi ve "Kaldır".
+- `.gitignore`: spam-engel.json, spam-kullanim.json.
+
+**Değişen dosyalar:** app/lib/spam.php (yeni), app/bootstrap.php, app/router.php, app/views/admin.php, .gitignore, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Yerelde Cem'in gönderdiği iki örnek mesaj yapay zekâsız da spam ayrıldı (7 ve 6 puan); Türkçe müşteri mesajı, İngilizce otel sahibi mesajı ve "SEO yapıyor musunuz, sitemiz www…" mesajı geçti. Sahte API sunucusuyla yapay zekâ yolu denendi (karar, harcama kaydı, panel görünümü, engelli adreste sohbet). Gerçek Claude ile canlıda denenmedi.
+
 ## Aşama 1 – Referanslara Hedef Danışmanlık eklendi (03.12.2026)
 **İstek:** Cem: hedefsurdurulebilir.com'u da kendisi yaptı; alfalen.com/referanslar sayfasına eklensin. Yükseliş Koleji yeni sitesi canlıya geçince o da eklenecek. Ayrıca yaptığı sitelerin alt bilgisine Alfalen bağlantısı istendi (o işler müşteri sitelerinin kendi klasörlerinde).
 

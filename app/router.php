@@ -57,7 +57,7 @@ switch (true) {
   /* ---------- İletişim formu: Cem'in WhatsApp'ına bildirim (ziyaretçinin WhatsApp'ı açılmaz) ---------- */
   case $route === 'POST /iletisim':
     $b = $_POST;
-    if (!empty($b['website'])) { html(page_iletisim(true)); break; } // bot tuzağı
+    if (!empty($b['website'])) { Spam::engelle('bot tuzağı (gizli alan dolduruldu)'); html(page_iletisim(true)); break; } // bot tuzağı
     $tel = preg_replace('/\D/', '', (string)($b['phone'] ?? ''));
     if (trim((string)($b['name'] ?? '')) === '' || strlen($tel) < 10 || trim((string)($b['message'] ?? '')) === '' || empty($b['kvkk'])) {
       html(page_iletisim(null, 'Lütfen adınızı, telefon numaranızı ve mesajınızı yazıp KVKK onayını işaretleyin.', $b), 400); break;
@@ -65,7 +65,13 @@ switch (true) {
     if (!in_array((string)($b['topic'] ?? ''), FORM_KONULAR, true)) $b['topic'] = 'Diğer';
     $msg = ['id' => rand_hex(4), 'at' => gmdate('Y-m-d\TH:i:s\Z'), 'lang' => I18n::lang(), 'name' => mb_substr(trim((string)$b['name']), 0, 120), 'company' => mb_substr(trim((string)($b['company'] ?? '')), 0, 120),
       'phone' => mb_substr(trim((string)$b['phone']), 0, 40), 'topic' => mb_substr((string)($b['topic'] ?? ''), 0, 60), 'message' => mb_substr(trim((string)$b['message']), 0, 3000), 'read' => false];
+    // Spam kalkanı: reklam/SEO teklifi/dolandırıcılık ise kaydedilir ama Cem'e bildirim gitmez, gönderen IP'si engellenir.
+    // Gönderene her zamanki "mesajınız iletildi" sayfası gösterilir (fark etmesin).
+    $sp = Spam::denetle(['Ad' => $msg['name'], 'İşletme' => $msg['company'], 'Telefon' => $msg['phone'], 'Konu' => $msg['topic'], 'Mesaj' => $msg['message']], $msg['phone'],
+      'alfalen.com', 'Antalya merkezli yazılım stüdyosu; işletmelere web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun ve proje danışmanlığı hizmeti SATAR', 'alfalen.com');
+    if ($sp['spam']) { $msg += ['spam' => $sp['neden'], 'ipk' => Spam::anahtar()]; $msg['read'] = true; }
     Store::update('messages', [], function ($l) use ($msg) { $l[] = $msg; return array_slice($l, -500); });
+    if (!empty($msg['spam'])) { html(page_iletisim(true)); break; }
     if (form_wa_on()) {
       $ok = Asistan::team('📩 Siteden yeni mesaj (alfalen.com)', $msg['name'] . ($msg['company'] !== '' ? ' · ' . $msg['company'] : '') . ' · ' . $msg['phone'],
         'Konu: ' . $msg['topic'] . ($msg['lang'] !== 'tr' ? ' · Dil: ' . I18n::NAMES[$msg['lang']] : '') . "\n" . $msg['message'] . "\n👉 wa.me/" . tel_intl($msg['phone']));
@@ -79,6 +85,7 @@ switch (true) {
   case $route === 'POST /api/sohbet':
     $b = body();
     if (!chat_on()) { json_out(['ok' => false], 503); break; }
+    if (Spam::engelli()) { json_out(['ok' => true, 'cevap' => 'Mesajınızı aldık.']); break; } // spam gönderen adres: yapay zekâ çalıştırılmaz
     $bl = (string)($b['lang'] ?? 'tr');
     json_out(Asistan::web((string)($b['sid'] ?? ''), (string)($b['mesaj'] ?? ''), in_array($bl, I18n::LANGS, true) ? $bl : 'tr', (string)($_SERVER['REMOTE_ADDR'] ?? ''), (string)($b['sayfa'] ?? ''))); break;
 
@@ -122,6 +129,19 @@ switch (true) {
     if ($route === 'POST /yonetim/isletmeler/guncelle') { json_out(Isletme::guncelle((string)($b['id'] ?? ''), $b)); break; }
     json_out($route === 'POST /yonetim/isletmeler/tara' ? Isletme::tara((string)($b['sektor'] ?? ''), (string)($b['bolge'] ?? '')) : ['kontrol' => Isletme::siteKontrol(), 'kalan' => count(array_filter(Store::read('isletmeler', []), fn($x) => ($x['site_durum'] ?? '') === 'var'))]);
     break;
+  case $route === 'POST /yonetim/spam-degil':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    $id = (string)($_POST['id'] ?? ''); $bul = null;
+    Store::update('messages', [], function ($l) use ($id, &$bul) {
+      foreach ($l as &$x) if (($x['id'] ?? '') === $id && !empty($x['spam'])) { if (!empty($x['ipk'])) Spam::kaldir($x['ipk']); unset($x['spam'], $x['ipk']); $x['spam_degil'] = true; $bul = $x; }
+      return $l;
+    });
+    if ($bul && form_wa_on()) Asistan::team('📩 Siteden yeni mesaj (alfalen.com · spam değil olarak işaretlendi)', $bul['name'] . ($bul['company'] !== '' ? ' · ' . $bul['company'] : '') . ' · ' . $bul['phone'],
+      'Konu: ' . $bul['topic'] . "\n" . $bul['message'] . "\n👉 wa.me/" . tel_intl($bul['phone']));
+    redirect('/yonetim', 303); break;
+  case $route === 'POST /yonetim/engel-kaldir':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    Spam::kaldir((string)($_POST['k'] ?? '')); redirect('/yonetim#engelliler', 303); break;
   case $route === 'GET /yonetim/cikis': admin_ok(); $_SESSION = []; session_destroy(); redirect('/yonetim'); break;
 
   /* ---------- Arama motorları ---------- */

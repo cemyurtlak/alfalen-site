@@ -14,6 +14,7 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - Fiyat, rakam, müşteri adı uydurulmaz.
 - **Kayıt:** her değişiklik `GELISTIRME_GUNLUGU.md`'ye yeni aşama olarak (en yeni en üstte) yazılır. Kök .md dosyaları sunucuya gitmez (guncelle.php atlar, .htaccess engeller).
 - **Referanslar** (`REFERANSLAR` + `ref_vitrin()` görsel eşlemesi + `images/ref-*.webp` 1200×549 + 6 dil çevirisi + `tools/ceviri-denetim.php` AYNI listesi): Aynur Tümen, Balkar Otomotiv, Hedef Danışmanlık. Yükseliş Koleji yeni sitesi canlıya geçince eklenecek.
+- **Spam kalkanı** (`app/lib/spam.php`, diğer sitelerle aynı dosya; değişirse hepsine kopyalanır): iletişim formunda kural + Claude sınıflandırması; spam bildirim göndermez, IP özeti 30 gün engellenir, /yonetim'de "Spam değil".
 - Cem'in yaptığı müşteri sitelerinin alt bilgisinde "Web tasarım: Alfalen" imzası var (`?utm_source=<site>&utm_medium=footer`); bağlantı metni yalnız marka adı.
 - Sosyal medya danışmanlığı sitede ve asistanda yalnız GENEL anlatılır (yapay zekâ ile analiz eden sistemi biz kuruyoruz); kişinin kendi başına uygulayabileceği yöntem/araç ayrıntısı verilmez.
 

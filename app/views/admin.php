@@ -15,11 +15,23 @@ function admin_messages(): string {
   $rows = '';
   foreach ($list as $m) {
     $tel = tel_intl((string)($m['phone'] ?? ''));
-    $rows .= '<article class="msg-kart' . (!empty($m['done']) ? ' bitti' : '') . '"><header><b>' . esc($m['name'] ?? '') . '</b>' . (!empty($m['company']) ? ' · ' . esc($m['company']) : '')
-      . ' · <a href="https://wa.me/' . esc($tel) . '" target="_blank" rel="noopener">' . esc($m['phone'] ?? '') . '</a><small>' . esc(date('d.m.Y H:i', strtotime((string)($m['at'] ?? '')) ?: 0)) . ' · ' . esc($m['topic'] ?? '') . '</small></header><p>' . nl2br(esc($m['message'] ?? '')) . '</p></article>';
+    $spam = !empty($m['spam']) ? '<p style="margin:.4rem 0;padding:.5rem .7rem;border-radius:8px;background:#fff3cd;color:#7a5a00;font-size:.85rem">🚫 <b>Spam olarak ayrıldı</b> (bildirim gönderilmedi, gönderen adres engellendi): ' . esc($m['spam'])
+      . ' <form method="post" action="/yonetim/spam-degil" style="display:inline"><input type="hidden" name="id" value="' . esc($m['id'] ?? '') . '"><button class="btn" type="submit" style="margin-left:.4rem">Spam değil</button></form></p>' : '';
+    $rows .= '<article class="msg-kart' . (!empty($m['done']) || !empty($m['spam']) ? ' bitti' : '') . '"><header><b>' . esc($m['name'] ?? '') . '</b>' . (!empty($m['company']) ? ' · ' . esc($m['company']) : '')
+      . ' · <a href="https://wa.me/' . esc($tel) . '" target="_blank" rel="noopener">' . esc($m['phone'] ?? '') . '</a><small>' . esc(date('d.m.Y H:i', strtotime((string)($m['at'] ?? '')) ?: 0)) . ' · ' . esc($m['topic'] ?? '') . '</small></header>' . $spam . '<p>' . nl2br(esc($m['message'] ?? '')) . '</p></article>';
   }
   $durum = '<ul class="durum"><li>WhatsApp hattı: ' . ($st['whatsapp'] ? 'bağlı' : 'ayarlı değil') . '</li><li>Yapay zekâ: ' . ($st['claude'] ? 'açık' : 'anahtar yok') . '</li><li>Bu ay asistan harcaması: $' . number_format($st['kullanim']['usd'], 2) . ' / $' . number_format($st['tavan_usd'], 2) . '</li><li>WhatsApp konuşması: ' . $st['konusma'] . '</li></ul>';
-  return admin_page(admin_nav('/yonetim') . '<h1>Mesajlar</h1>' . $durum . ($rows ?: '<p>Henüz mesaj yok.</p>'));
+  return admin_page(admin_nav('/yonetim') . '<h1>Mesajlar</h1>' . $durum . ($rows ?: '<p>Henüz mesaj yok.</p>') . admin_engelliler());
+}
+
+// Spam kalkanının engellediği adresler (IP açık saklanmaz; özet gösterilir)
+function admin_engelliler(): string {
+  $l = Spam::liste();
+  if (!$l) return '';
+  $s = '';
+  foreach ($l as $k => $e) $s .= '<li><code>' . esc(substr($k, 0, 8)) . '…</code> · ' . esc($e['son'] ?? '') . ' · ' . (int)($e['sayi'] ?? 1) . ' deneme · ' . esc(mb_substr($e['neden'] ?? '', 0, 120))
+    . ' · bitiş ' . esc(date('d.m.Y', (int)($e['bitis'] ?? 0))) . ' <form method="post" action="/yonetim/engel-kaldir" style="display:inline"><input type="hidden" name="k" value="' . esc($k) . '"><button class="btn" type="submit">Kaldır</button></form></li>';
+  return '<h2 id="engelliler">Engelli adresler (' . count($l) . ')</h2><p style="font-size:.85rem;color:#666">Spam gönderen adreslerden gelen form mesajları bildirim göndermeden kaydedilir, sohbet asistanı çalışmaz. Engel ' . (int)(env('SPAM_ENGEL_GUN') ?: 30) . ' gün sonra kendiliğinden kalkar.</p><ul class="durum">' . $s . '</ul>';
 }
 
 /* ---------- İşletme bulucu (/yonetim/isletmeler) ---------- */
