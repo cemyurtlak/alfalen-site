@@ -68,7 +68,7 @@ switch (true) {
     // Spam kalkanı: reklam/SEO teklifi/dolandırıcılık ise kaydedilir ama Cem'e bildirim gitmez, gönderen IP'si engellenir.
     // Gönderene her zamanki "mesajınız iletildi" sayfası gösterilir (fark etmesin).
     $sp = Spam::denetle(['Ad' => $msg['name'], 'İşletme' => $msg['company'], 'Telefon' => $msg['phone'], 'Konu' => $msg['topic'], 'Mesaj' => $msg['message']], $msg['phone'],
-      'alfalen.com', 'Antalya merkezli yazılım stüdyosu; işletmelere web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun ve proje danışmanlığı hizmeti SATAR', 'alfalen.com');
+      'alfalen.com', 'Antalya merkezli yazılım firması; işletmelere web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun ve proje danışmanlığı hizmeti SATAR', 'alfalen.com');
     if ($sp['spam']) { $msg += ['spam' => $sp['neden'], 'ipk' => Spam::anahtar()]; $msg['read'] = true; }
     Store::update('messages', [], function ($l) use ($msg) { $l[] = $msg; return array_slice($l, -500); });
     if (!empty($msg['spam'])) { html(page_iletisim(true)); break; }
@@ -133,7 +133,7 @@ switch (true) {
     if (!admin_ok()) { redirect('/yonetim'); break; }
     $id = (string)($_POST['id'] ?? ''); $bul = null;
     Store::update('messages', [], function ($l) use ($id, &$bul) {
-      foreach ($l as &$x) if (($x['id'] ?? '') === $id && !empty($x['spam'])) { if (!empty($x['ipk'])) Spam::kaldir($x['ipk']); unset($x['spam'], $x['ipk']); $x['spam_degil'] = true; $bul = $x; }
+      foreach ($l as &$x) if (($x['id'] ?? '') === $id && !empty($x['spam'])) { if (!empty($x['ipk'])) Spam::spamDegil($x['ipk']); unset($x['spam'], $x['ipk']); $x['spam_degil'] = true; $bul = $x; }
       return $l;
     });
     if ($bul && form_wa_on()) Asistan::team('📩 Siteden yeni mesaj (alfalen.com · spam değil olarak işaretlendi)', $bul['name'] . ($bul['company'] !== '' ? ' · ' . $bul['company'] : '') . ' · ' . $bul['phone'],
@@ -141,7 +141,7 @@ switch (true) {
     redirect('/yonetim', 303); break;
   case $route === 'POST /yonetim/engel-kaldir':
     if (!admin_ok()) { redirect('/yonetim'); break; }
-    Spam::kaldir((string)($_POST['k'] ?? '')); redirect('/yonetim#engelliler', 303); break;
+    Spam::spamDegil((string)($_POST['k'] ?? '')); redirect('/yonetim#engelliler', 303); break;
   case $route === 'GET /yonetim/cikis': admin_ok(); $_SESSION = []; session_destroy(); redirect('/yonetim'); break;
 
   /* ---------- Arama motorları ---------- */

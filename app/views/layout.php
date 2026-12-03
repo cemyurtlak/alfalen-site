@@ -33,7 +33,7 @@ function layout(array $o): string {
   $dir = I18n::dir();
   $path = $o['path'] ?? '/';
   $title = esc(!empty($o['title']) ? t($o['title']) . ' | Alfalen' : t('Antalya Merkezli Web Tasarım, Yazılım ve Yapay Zekâ | Alfalen'));
-  $desc = esc(t($o['description'] ?? 'Antalya merkezli web tasarım ve yazılım stüdyosu. Web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya, eğitici oyun ve proje danışmanlığı.'));
+  $desc = esc(t($o['description'] ?? 'Antalya merkezli web tasarım ve yazılım çözümleri. Web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya, eğitici oyun ve proje danışmanlığı.'));
   $canon = esc(lurl($path));
   $robots = !empty($o['noindex']) ? '<meta name="robots" content="noindex, follow">' : '';
   // Her dilin karşılığı (hreflang) ve varsayılan dil (x-default = Türkçe kök adres). noindex sayfalarda yazılmaz.
@@ -72,7 +72,7 @@ function layout(array $o): string {
     'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Antalya', 'addressCountry' => 'TR'],
     'areaServed' => [['@type' => 'City', 'name' => 'Antalya'], ['@type' => 'Country', 'name' => 'Türkiye'], 'Worldwide'],
     'founder' => ['@type' => 'Person', 'name' => 'Cem Yurtlak', 'jobTitle' => t('Kurucu, yazılım geliştirici')],
-    'description' => t('Antalya merkezli web tasarım ve yazılım stüdyosu: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun tasarımı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.'),
+    'description' => t('Antalya merkezli web tasarım ve yazılım çözümleri: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun tasarımı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.'),
     'knowsLanguage' => I18n::LANGS,
     'sameAs' => array_values(array_filter([$s['instagram'] ?? '', $s['linkedin'] ?? '']))];
   if (!$org['sameAs']) unset($org['sameAs']);

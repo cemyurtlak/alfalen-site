@@ -174,8 +174,8 @@ HTML;
 }
 
 function page_hakkimizda(): string {
-  return layout(['path' => '/hakkimizda', 'title' => 'Hakkımızda: Kurucumuz Cem Yurtlak', 'description' => 'Alfalen; 21 yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım stüdyosu. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.',
-    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Hakkımızda</h1><p class="lead">Antalya merkezli bir yazılım stüdyosuyuz. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.</p></div></section>'
+  return layout(['path' => '/hakkimizda', 'title' => 'Hakkımızda: Kurucumuz Cem Yurtlak', 'description' => 'Alfalen: 21 yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım çözümleri. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.',
+    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Hakkımızda</h1><p class="lead">Antalya merkezli bir yazılım firmasıyız. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.</p></div></section>'
       . '<section class="blok"><div class="wrap">' . kurucu_bolum(true) . '</div></section>' . cta_bant('Tanışalım, işinizi dinleyelim')]);
 }
 

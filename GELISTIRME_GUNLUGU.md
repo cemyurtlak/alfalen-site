@@ -4,6 +4,23 @@
 
 ---
 
+## Aşama 5 – "Stüdyo" ifadesi kaldırıldı; spam engellenince e-posta + öğrenme (03.12.2026)
+**İstek:** Cem: Alfalen'in bir stüdyosu yok, "stüdyo" kelimesi kullanılmasın ("…web tasarım ve yazılım çözümleri" gibi olsun). Spam engellenince WhatsApp'a değil cemyurtlak@gmail.com'a e-posta gelsin; panelde «spam değil» derse yapay zekâ öğrensin, kişinin engeli kalksın.
+
+**Yapılanlar:**
+- "stüdyo" geçen bütün metinler değişti (6 dilde çeviriyle): varsayılan açıklama ve JSON-LD açıklaması "…web tasarım ve yazılım çözümleri", Hakkımızda açıklaması "…web tasarım ve özel yazılım çözümleri", Hakkımızda giriş cümlesi "Antalya merkezli bir yazılım firmasıyız." Çevirilerdeki studio/студия/estudio/استوديو da kalktı. Kullanılmayan eski bir çeviri anahtarı silindi. Spam yapay zekâsına verilen iş tanımında da "yazılım firması".
+- `app/lib/spam.php` (dört sitede aynı dosya):
+  - Yeni spam kararında **cemyurtlak@gmail.com**'a e-posta gider: site, neden, formdaki alanlar ve yönetim paneli bağlantısı. WhatsApp bildirimi gönderilmez, yapay zekâ yanıtı harcanmaz. Engelli adresin tekrar gönderimlerinde ve bot tuzağında e-posta gitmez. Günde en fazla 20 e-posta (`SPAM_EPOSTA_GUNLUK`). Adres `SPAM_BILDIRIM_EPOSTA` ile değişir, `SPAM_EPOSTA=0` kapatır.
+  - E-posta sitenin kendi e-posta sistemiyle (Mailer/Eposta), o çalışmazsa sunucunun `mail()` gönderimiyle gider.
+  - Öğrenme: spam sayılan mesaj metni adres özetiyle `spam-ornek.json`'da 45 gün bekler. Panelde «Spam değil» denince (`Spam::spamDegil`) engel kalkar ve o metin "gerçek mesaj örneği" olur. Son 15 örnek, yapay zekânın sistem metnine "bunlara benzeyenlere spam deme" diye eklenir.
+  - Hata düzeltmesi: `kendiAlan` boşken bağlantı kontrolündeki regex uyarı veriyordu.
+- `router.php`: «Spam değil» ve engel kaldırma artık `Spam::spamDegil` çağırıyor.
+- `AYARLAR-ORNEK.txt`: spam ayarları belgelendi. `.gitignore`: `spam-ornek.json`.
+
+**Değişen dosyalar:** app/views/layout.php, app/views/pages.php, app/router.php, app/lib/spam.php, app/locales/{en,ru,de,es,fr,ar}.json, app/AYARLAR-ORNEK.txt, .gitignore, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Çeviri denetimi 6 dilde 0 eksik; sitede "stüdyo/studio" kalmadı. Sahte Mailer ve sahte Claude API ile yerelde: SEO teklifi spam → 1 e-posta (doğru alıcı, panel bağlantısı); engelli adresin tekrarı e-posta göndermedi; «spam değil» sonrası engel kalktı, örnek kaydedildi ve sonraki istekte sistem metninde göründü; günlük tavan çalıştı. PHP sözdizimi temiz.
+
 ## Aşama 4 – Ana sayfa başlığı ve Google açıklaması bütün hizmetleri anlatsın (03.12.2026)
 **İstek:** Cem: Google'da "Antalya'da web tasarım…" yazıyor; "Antalya merkezli" olsun. Açıklamayı gören yalnız web tasarımı yaptığımızı sanıyor, oysa hizmetler daha geniş.
 

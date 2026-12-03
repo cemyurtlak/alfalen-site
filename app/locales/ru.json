@@ -279,7 +279,7 @@
  "Yarışmaya, takım sayısına ve görüşme sıklığına göre. Kısa bir görüşmeden sonra yazılı teklif veriyoruz.": "В зависимости от конкурса, количества команд и частоты встреч. После короткого разговора даём письменное предложение.",
  "Bu yılın projesini birlikte güçlendirelim": "Сделаем проект этого года сильнее вместе",
  "Kurduğumuz siteleri bizzat ziyaret edip deneyebilirsiniz.": "Посетите созданные нами сайты и попробуйте их сами.",
- "Antalya merkezli bir yazılım stüdyosuyuz. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.": "Мы — студия разработки ПО в Анталии. Мы отвечаем за свою работу и встречаемся с вами лично.",
+ "Antalya merkezli bir yazılım firmasıyız. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.": "Мы — компания по разработке ПО из Анталии. Мы отвечаем за свою работу и встречаемся с вами лично.",
  "Bir işletme için yazılım yapmak, önce o işi anlamaktan geçer. Bu yüzden ilk görüşmede teknik konuşmayız; işinizin nasıl yürüdüğünü, nerede zaman kaybettiğinizi dinleriz. Sonra size neyin gerçekten işe yarayacağını, neyin gereksiz olduğunu açıkça söyleriz.": "Разработка ПО для бизнеса начинается с понимания этого бизнеса. Поэтому на первой встрече мы не говорим о технике: слушаем, как устроена ваша работа и где вы теряете время. Затем честно говорим, что действительно поможет, а что лишнее.",
  "Neden Alfalen?": "Почему Alfalen?",
  "Adını oğlum Alen’den alıyor. Başındaki α ise her işe sağlam bir başlangıçla girme isteğimizi anlatıyor.": "Название дано в честь моего сына Алена. А буква α в начале выражает наше стремление начинать каждое дело с надёжного старта.",
@@ -351,7 +351,7 @@
  "Referanslar ve Örnek Web Siteleri": "Портфолио и примеры сайтов",
  "Alfalen’in yaptığı, yayındaki web siteleri: çok dilli kurumsal siteler, WhatsApp yapay zekâ asistanı, ilan aktarımı ve yönetim paneli örnekleri.": "Действующие сайты, созданные Alfalen: многоязычные корпоративные сайты, ИИ-ассистент в WhatsApp, импорт объявлений и панель управления.",
  "Hakkımızda: Kurucumuz Cem Yurtlak": "О нас: основатель Джем Юртлак",
- "Alfalen; 21 yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım stüdyosu. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.": "Alfalen — студия веб-дизайна и индивидуального ПО в Анталии с 21-летним опытом разработки. Основатель — Джем Юртлак, разработчик ПО, координатор STEM и проектов.",
+ "Alfalen: 21 yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım çözümleri. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.": "Alfalen — решения в области веб-дизайна и индивидуального ПО из Анталии, 21 год опыта в разработке. Основатель — Джем Юртлак, разработчик ПО, координатор STEM и проектов.",
  "Alfalen kişisel verilerin korunması aydınlatma metni.": "Уведомление Alfalen о защите персональных данных.",
  "Sayfa bulunamadı": "Страница не найдена",
  "İletişim ve Teklif Alın": "Контакты и запрос предложения",
@@ -399,7 +399,6 @@
  "Hesap sayısına ve platformlara göre. Kısa bir görüşmeden sonra yazılı teklif veriyoruz.": "В зависимости от количества аккаунтов и платформ. После короткого разговора даём письменное предложение.",
  "Sosyal Medya Danışmanlığı ve Yapay Zekâ Analizi": "Консультирование по соцсетям и анализ на базе ИИ",
  "Sosyal medya danışmanlığı: Instagram, YouTube ve TikTok hesaplarınızı yapay zekâ ile analiz eden ve müşteri, takipçi artışınıza yol gösteren sistemi işletmenize özel kuruyoruz. Takipçi satın alma yok.": "Консультирование по соцсетям: создаём под ваш бизнес систему, которая анализирует аккаунты Instagram, YouTube и TikTok с помощью ИИ и ведёт к росту клиентов и подписчиков. Без покупки подписчиков.",
- "Antalya merkezli web tasarım ve yazılım stüdyosu: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.": "Студия веб-дизайна и разработки ПО в Анталии: корпоративные сайты, индивидуальное ПО, ИИ-ассистент в WhatsApp, консультирование по соцсетям и проектам TÜBİTAK и TEKNOFEST.",
  "Kurumsal web sitesi tasarımı, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı (chatbot), site içi sohbet asistanı, otomasyon, alan adı ve barındırma; sosyal medya danışmanlığı; TÜBİTAK ve TEKNOFEST proje danışmanlığı.": "Создание корпоративных сайтов, индивидуальное ПО для бизнеса, ИИ-ассистент (чат-бот) в WhatsApp, чат-ассистент на сайте, автоматизация, домен и хостинг; консультирование по соцсетям; консультирование проектов TÜBİTAK и TEKNOFEST.",
  "Merhaba, alfalen.com sitesinden yazıyorum. Sosyal medya danışmanlığı hakkında bilgi almak istiyorum.": "Здравствуйте, пишу с сайта alfalen.com. Хочу узнать о консультировании по социальным сетям.",
  "Okullar ve eğitim kurumları": "Школы и учебные заведения",
@@ -437,7 +436,7 @@
  "Hayır. Bir fikriniz ya da öğretmek istediğiniz konu yeterli; senaryoyu birlikte geliştiriyoruz.": "Нет. Достаточно идеи или темы, которой вы хотите научить; сценарий мы разработаем вместе.",
  "Oyunun kapsamına, bölüm sayısına ve platformlara göre. Kısa bir görüşmeden sonra yazılı teklif veriyoruz.": "В зависимости от объёма игры, количества уровней и платформ. После короткого разговора даём письменное предложение.",
  "Oyun fikrinizi birlikte hayata geçirelim": "Воплотим вашу идею игры вместе",
- "Antalya merkezli web tasarım ve yazılım stüdyosu: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun tasarımı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.": "Студия веб-дизайна и разработки ПО в Анталии: корпоративные сайты, индивидуальное ПО, ИИ-ассистент в WhatsApp, консультирование по соцсетям, разработка обучающих игр и консультирование проектов TÜBİTAK и TEKNOFEST.",
+ "Antalya merkezli web tasarım ve yazılım çözümleri: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun tasarımı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.": "Веб-дизайн и программные решения из Анталии: корпоративные сайты, индивидуальное ПО, ИИ-ассистент в WhatsApp, консультирование по соцсетям, разработка обучающих игр и консультирование проектов TÜBİTAK и TEKNOFEST.",
  "Kurumsal web sitesi tasarımı, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı (chatbot), site içi sohbet asistanı, otomasyon, alan adı ve barındırma; sosyal medya danışmanlığı; eğitici oyun tasarımı; TÜBİTAK ve TEKNOFEST proje danışmanlığı.": "Создание корпоративных сайтов, индивидуальное ПО для бизнеса, ИИ-ассистент (чат-бот) в WhatsApp, чат-ассистент на сайте, автоматизация, домен и хостинг; консультирование по соцсетям; разработка обучающих игр; консультирование проектов TÜBİTAK и TEKNOFEST.",
  "Merhaba, alfalen.com sitesinden yazıyorum. Eğitici oyun tasarımı hakkında bilgi almak istiyorum.": "Здравствуйте, пишу с сайта alfalen.com. Хочу узнать о разработке обучающих игр.",
  "Eğitici Oyun Tasarımı ve Geliştirme": "Разработка обучающих игр",
@@ -456,5 +455,5 @@
  "Hedef Danışmanlık sitesini açın": "Открыть сайт Hedef Danışmanlık",
  "Hedef Danışmanlık web sitesinin ana sayfası": "Главная страница сайта Hedef Danışmanlık",
  "Antalya Merkezli Web Tasarım, Yazılım ve Yapay Zekâ | Alfalen": "Веб-дизайн, разработка ПО и ИИ из Антальи | Alfalen",
- "Antalya merkezli web tasarım ve yazılım stüdyosu. Web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya, eğitici oyun ve proje danışmanlığı.": "Студия веб-дизайна и разработки ПО из Антальи: сайты, индивидуальное ПО, ИИ-ассистенты для WhatsApp, соцсети, обучающие игры и проектный консалтинг."
+ "Antalya merkezli web tasarım ve yazılım çözümleri. Web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya, eğitici oyun ve proje danışmanlığı.": "Веб-дизайн и программные решения из Анталии: сайты, индивидуальное ПО, ИИ-ассистенты для WhatsApp, соцсети, обучающие игры и проектный консалтинг."
 }

@@ -279,7 +279,7 @@
  "Yarışmaya, takım sayısına ve görüşme sıklığına göre. Kısa bir görüşmeden sonra yazılı teklif veriyoruz.": "Según el concurso, el número de equipos y la frecuencia de las reuniones. Tras una breve llamada le damos un presupuesto por escrito.",
  "Bu yılın projesini birlikte güçlendirelim": "Hagamos juntos más fuerte el proyecto de este año",
  "Kurduğumuz siteleri bizzat ziyaret edip deneyebilirsiniz.": "Visite las webs que hemos creado y pruébelas usted mismo.",
- "Antalya merkezli bir yazılım stüdyosuyuz. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.": "Somos un estudio de software con sede en Antalya. Respondemos por nuestro trabajo y nos reunimos con usted en persona.",
+ "Antalya merkezli bir yazılım firmasıyız. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.": "Somos una empresa de software con sede en Antalya. Respondemos por nuestro trabajo y nos reunimos con usted en persona.",
  "Bir işletme için yazılım yapmak, önce o işi anlamaktan geçer. Bu yüzden ilk görüşmede teknik konuşmayız; işinizin nasıl yürüdüğünü, nerede zaman kaybettiğinizi dinleriz. Sonra size neyin gerçekten işe yarayacağını, neyin gereksiz olduğunu açıkça söyleriz.": "Hacer software para un negocio empieza por entender ese negocio. Por eso en la primera reunión no hablamos de tecnología: escuchamos cómo funciona su trabajo y dónde pierde tiempo. Después le decimos con franqueza qué le servirá de verdad y qué sobra.",
  "Neden Alfalen?": "¿Por qué Alfalen?",
  "Adını oğlum Alen’den alıyor. Başındaki α ise her işe sağlam bir başlangıçla girme isteğimizi anlatıyor.": "El nombre viene de mi hijo, Alen. La α del principio expresa nuestro deseo de empezar cada trabajo con una base sólida.",
@@ -351,7 +351,7 @@
  "Referanslar ve Örnek Web Siteleri": "Proyectos y webs de ejemplo",
  "Alfalen’in yaptığı, yayındaki web siteleri: çok dilli kurumsal siteler, WhatsApp yapay zekâ asistanı, ilan aktarımı ve yönetim paneli örnekleri.": "Webs en línea creadas por Alfalen: webs corporativas multilingües, asistente de IA para WhatsApp, importación de anuncios y panel de administración.",
  "Hakkımızda: Kurucumuz Cem Yurtlak": "Sobre nosotros: nuestro fundador Cem Yurtlak",
- "Alfalen; 21 yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım stüdyosu. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.": "Alfalen es un estudio de diseño web y software a medida en Antalya con 21 años de experiencia. Fundador: Cem Yurtlak, desarrollador de software y coordinador STEM y de proyectos.",
+ "Alfalen: 21 yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım çözümleri. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.": "Alfalen: soluciones de diseño web y software a medida en Antalya, con 21 años de experiencia. Fundador: Cem Yurtlak, desarrollador de software y coordinador STEM y de proyectos.",
  "Alfalen kişisel verilerin korunması aydınlatma metni.": "Aviso de protección de datos personales de Alfalen.",
  "Sayfa bulunamadı": "Página no encontrada",
  "İletişim ve Teklif Alın": "Contacto y presupuesto",
@@ -399,7 +399,6 @@
  "Hesap sayısına ve platformlara göre. Kısa bir görüşmeden sonra yazılı teklif veriyoruz.": "Según el número de cuentas y plataformas. Tras una breve llamada le damos un presupuesto por escrito.",
  "Sosyal Medya Danışmanlığı ve Yapay Zekâ Analizi": "Asesoría en redes sociales y análisis con IA",
  "Sosyal medya danışmanlığı: Instagram, YouTube ve TikTok hesaplarınızı yapay zekâ ile analiz eden ve müşteri, takipçi artışınıza yol gösteren sistemi işletmenize özel kuruyoruz. Takipçi satın alma yok.": "Asesoría en redes sociales: creamos un sistema a medida que analiza sus cuentas de Instagram, YouTube y TikTok con IA y le guía hacia más clientes y seguidores. Sin comprar seguidores.",
- "Antalya merkezli web tasarım ve yazılım stüdyosu: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.": "Estudio de diseño web y software en Antalya, Turquía: webs corporativas, software a medida, asistentes de IA para WhatsApp, asesoría en redes sociales y asesoría de proyectos TÜBİTAK y TEKNOFEST.",
  "Kurumsal web sitesi tasarımı, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı (chatbot), site içi sohbet asistanı, otomasyon, alan adı ve barındırma; sosyal medya danışmanlığı; TÜBİTAK ve TEKNOFEST proje danışmanlığı.": "Diseño de webs corporativas, software a medida, asistente de IA (chatbot) para WhatsApp, asistente de chat para la web, automatización, dominio y alojamiento; asesoría en redes sociales; asesoría de proyectos TÜBİTAK y TEKNOFEST.",
  "Merhaba, alfalen.com sitesinden yazıyorum. Sosyal medya danışmanlığı hakkında bilgi almak istiyorum.": "Hola, les escribo desde la web alfalen.com. Me gustaría información sobre la asesoría en redes sociales.",
  "Okullar ve eğitim kurumları": "Colegios y centros educativos",
@@ -437,7 +436,7 @@
  "Hayır. Bir fikriniz ya da öğretmek istediğiniz konu yeterli; senaryoyu birlikte geliştiriyoruz.": "No. Basta con una idea o el tema que quiere enseñar; desarrollamos el guion juntos.",
  "Oyunun kapsamına, bölüm sayısına ve platformlara göre. Kısa bir görüşmeden sonra yazılı teklif veriyoruz.": "Según el alcance del juego, el número de niveles y las plataformas. Tras una breve llamada le damos un presupuesto por escrito.",
  "Oyun fikrinizi birlikte hayata geçirelim": "Hagamos realidad juntos su idea de juego",
- "Antalya merkezli web tasarım ve yazılım stüdyosu: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun tasarımı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.": "Estudio de diseño web y software en Antalya, Turquía: webs corporativas, software a medida, asistentes de IA para WhatsApp, asesoría en redes sociales, diseño de juegos educativos y asesoría de proyectos TÜBİTAK y TEKNOFEST.",
+ "Antalya merkezli web tasarım ve yazılım çözümleri: kurumsal web sitesi, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya danışmanlığı, eğitici oyun tasarımı ve TÜBİTAK, TEKNOFEST proje danışmanlığı.": "Soluciones de diseño web y software en Antalya, Turquía: webs corporativas, software a medida, asistentes de IA para WhatsApp, asesoría en redes sociales, diseño de juegos educativos y asesoría de proyectos TÜBİTAK y TEKNOFEST.",
  "Kurumsal web sitesi tasarımı, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı (chatbot), site içi sohbet asistanı, otomasyon, alan adı ve barındırma; sosyal medya danışmanlığı; eğitici oyun tasarımı; TÜBİTAK ve TEKNOFEST proje danışmanlığı.": "Diseño de webs corporativas, software a medida, asistente de IA (chatbot) para WhatsApp, asistente de chat para la web, automatización, dominio y alojamiento; asesoría en redes sociales; diseño de juegos educativos; asesoría de proyectos TÜBİTAK y TEKNOFEST.",
  "Merhaba, alfalen.com sitesinden yazıyorum. Eğitici oyun tasarımı hakkında bilgi almak istiyorum.": "Hola, les escribo desde la web alfalen.com. Me gustaría información sobre el diseño de juegos educativos.",
  "Eğitici Oyun Tasarımı ve Geliştirme": "Diseño y desarrollo de juegos educativos",
@@ -456,5 +455,5 @@
  "Hedef Danışmanlık sitesini açın": "Abrir la web de Hedef Danışmanlık",
  "Hedef Danışmanlık web sitesinin ana sayfası": "Página de inicio de la web de Hedef Danışmanlık",
  "Antalya Merkezli Web Tasarım, Yazılım ve Yapay Zekâ | Alfalen": "Diseño web, software e IA desde Antalya | Alfalen",
- "Antalya merkezli web tasarım ve yazılım stüdyosu. Web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya, eğitici oyun ve proje danışmanlığı.": "Estudio de diseño web y software con sede en Antalya: sitios web, software a medida, asistentes de IA para WhatsApp, redes sociales, juegos educativos y consultoría de proyectos."
+ "Antalya merkezli web tasarım ve yazılım çözümleri. Web sitesi, özel yazılım, WhatsApp yapay zekâ asistanı, sosyal medya, eğitici oyun ve proje danışmanlığı.": "Soluciones de diseño web y software con sede en Antalya: sitios web, software a medida, asistentes de IA para WhatsApp, redes sociales, juegos educativos y consultoría de proyectos."
 }
