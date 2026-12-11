@@ -47,6 +47,8 @@ final class Asistan {
   }
 
   /* ---------- harcama takibi ---------- */
+  // Bu ayki toplam harcama (USD); örnek site asistanı kendi payını bununla ölçer
+  static function harcanan(): float { return (float)(self::usage()['usd'] ?? 0); }
   private static function usage(): array {
     $f = self::dir() . '/_kullanim.json';
     $u = is_file($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];

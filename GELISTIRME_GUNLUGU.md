@@ -4,6 +4,22 @@
 
 ---
 
+## Aşama 7 – Restoran demosu: masadan sipariş + rezervasyon, daha hareketli tasarım, demo harcama tavanı (11.12.2026)
+**İstek:** Cem: hazır cevap düğmelerinin bir kısmı görünmüyor; balık restoranları genelde kurye hizmeti vermez, sipariş restoran içi gibi olsun; site daha hareketli olsun, gereksiz boşluklar kalksın; çok mesajla Claude bütçesi bitebilir mi; şeritteki "Bu, Alfalen’in hazırladığı uydurma bir restoranın sitesidir." yazısı kalksın; örnek siteler yeni sekmede açılsın.
+
+**Yapılanlar:**
+- Kavram: paket servis kaldırıldı. Asistan iki iş yapar: **masadan sipariş** (masadaki QR `?masa=N` ile açılır, asistan masa numarasını bilir ve kendiliğinden açılır; ad/telefon istenmez; "mutfağa iletildi" kartı) ve **rezervasyon** (tarih, saat, kişi, ad, telefon, not; özet + onay). "Bilgilerimi hatırla" artık yalnız rezervasyonda ad + telefon için. Paket servis sorulursa olmadığını söyleyip masa ayırtmayı önerir. Sunucu "tamam"ı yalnız gerekli bilgiler varsa kabul eder.
+- Hazır cevap düğmeleri alt satıra kayıyor (hepsi görünür).
+- Hareket: kahramanda tek açılış sahnesi (başlık satırları yükselir, görsel kemer biçiminde açılır), sarı kayan şerit (yemek adları), öne çıkan yemek kartlarında kalkma + yakınlaşma ve "+" düğmesi, kampanya kartlarında kalkma, menü sekmesi değişince satırlar sırayla gelir, "+ Ekle"de "Eklendi ✓" ve asistan düğmesinde zıplayan sipariş sayısı, haritada nabız atan işaret, bölümler kaydırınca belirir. "Hareketi azalt" ayarında hepsi kapalı.
+- Bölüm boşlukları küçültüldü.
+- Şerit cümlesi kaldırıldı; şeritte yalnız "Örnek site · Dinamik web sitesi + site içi yapay zekâ asistanı". Sayfadaki "uydurma" ifadeleri kaldırıldı ("Fiyatlar örnektir.").
+- `/ornek-siteler`: demo bağlantıları yeni sekmede açılır; metinler masadan sipariş/rezervasyona göre güncellendi (7 dil). Kart görselleri yenilendi.
+- Harcama güvenliği: demonun kendi aylık tavanı (`ORNEK_AYLIK_TAVAN_USD`, varsayılan 1,5 $) asıl asistanın tavanından ayrı ölçülür (`Asistan::harcanan()` farkı); dolunca demo "çok yoğun" der, sitenin asıl asistanı etkilenmez. Günlük sınırlar: adres başına 40, dakikada 8, toplam 600. Cevap üst sınırı 700 token.
+
+**Değişen dosyalar:** app/views/ornekler.php, app/lib/ornek.php, app/lib/asistan.php, js/ornek-restoran.js, css/ornek-restoran.css, images/ornek/ornek-restoran-kart.webp, images/ornek/ornek-restoran-en-kart.webp, app/views/pages.php, app/locales/{en,ru,de,es,fr,ar}.json, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Çeviri denetimi 6 dilde 0 eksik. Sahte Claude API ile mobilde uçtan uca: rezervasyon (özet → hatırla → onay kartı), QR masa (`?masa=3`) ile asistanın kendiliğinden açılması, "+ Ekle" → masa siparişi → mutfak kartı; düğmeler alt satıra kayıyor; demo harcama sayacı yazılıyor. Konsolda hata yok.
+
 ## Aşama 6 – Örnek siteler: restoran demosu ve yapay zekâyla sipariş (11.12.2026)
 **İstek:** Cem: Ana sayfadaki Sky Hotel yalnızca bir telefon görseli, ziyaretçi örnek siteye ulaşamıyor. "Örnek siteler" bölümü olsun; otel, restoran, okul, şirket gibi örnekler konsun, site yaptıracak kişi neye sahip olacağını görsün. Önce restoran.
 
