@@ -27,6 +27,7 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - Site sohbeti: `js/sohbet.js` → `POST /api/sohbet` → `Asistan::web()`. Ad + telefon alınınca Cem'e özetli bildirim.
 - Ekip (Cem) bot hattına yazınca: "durum" → günün özeti ve bekleyenler, "bitti 4321" → işi kapatır, "aç" → 24 saatlik ücretsiz bildirim penceresini açar, "test …" → asistanı müşteri gibi dener.
 - Yazı tipleri yerel (`fonts/`), Google'a istek yok. Logo: `images/alfa.webp|png` (şeffaf α), favicon ve paylaşım görseli `images/`.
+- **Örnek siteler** (`app/views/ornekler.php`, `app/lib/ornek.php`): `/ornek-siteler` 7 dilli liste sayfası (alt bilgide ve Referanslar sayfasında bağlantısı var). Demolar uydurma işletmedir, `noindex`, kendi tasarımıyla `layout()` dışında üretilir, yalnız Türkçe + İngilizce (`/en/ornek/...`; diğer dil önekleri İngilizce açılır). Üstte sarı "Örnek site" şeridi ve paket adı zorunlu. Restoran: `/ornek/restoran` (Pupa Balık & Meze) — menü tek kaynak `RESTORAN` sabiti; sipariş asistanı `POST /api/ornek-sohbet` → `Ornek::restoran()`: kişisel veri sunucuda tutulmaz (konuşma/sepet tarayıcıda), sepet tutarını model değil menü hesaplar, aylık asistan tavanı + günlük sınırlar (adres başına 60, toplam 800, dakikada 10; `app/data/ornek-sinir.json`). Yeni demo (otel/okul/şirket) eklenince `ORNEKLER` listesine ve `bilgi_body()` "Örnek siteler" paragrafına eklenir.
 - Bilgisayarda deneme: `php -S 127.0.0.1:8080 dev-router.php` → http://127.0.0.1:8080
 
 ## Çok dil ve SEO (Balkar/Aynur derslerine göre)

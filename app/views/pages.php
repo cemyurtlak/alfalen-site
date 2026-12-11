@@ -32,6 +32,7 @@ const SITE_HARITASI = [
   '/sosyal-medya-danismanligi' => [['views/pages.php'], '0.8'],
   '/egitici-oyun-tasarimi' => [['views/pages.php'], '0.8'],
   '/referanslar' => [['views/pages.php'], '0.7'],
+  '/ornek-siteler' => [['views/ornekler.php'], '0.7'],
   '/hakkimizda' => [['views/pages.php'], '0.7'],
   '/iletisim' => [['views/pages.php'], '0.7'],
 ];
@@ -329,7 +330,7 @@ function page_hizmetler(): string {
 function page_referanslar(): string {
   return layout(['path' => '/referanslar', 'title' => 'Referanslar ve Örnek Web Siteleri', 'description' => 'Alfalen’in yaptığı, yayındaki web siteleri: çok dilli kurumsal siteler, WhatsApp yapay zekâ asistanı, ilan aktarımı ve yönetim paneli örnekleri.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Yayındaki işlerimiz</h1><p class="lead">Kurduğumuz siteleri bizzat ziyaret edip deneyebilirsiniz.</p></div></section>'
-      . '<section class="blok"><div class="wrap">' . ref_vitrin() . '</div></section>' . cta_bant()]);
+      . '<section class="blok"><div class="wrap">' . ref_vitrin() . '<p class="ornek-yonlendir"><b>Kendi sektörünüzde nasıl görünür?</b> Restoran örneğimizde menüyü gezip yapay zekâ asistanıyla siparişi kendiniz deneyebilirsiniz. <a href="/ornek-siteler">Örnek sitelere bakın</a></p></div></section>' . cta_bant()]);
 }
 
 function page_iletisim(?bool $ok = null, string $err = '', array $b = []): string {
@@ -406,6 +407,7 @@ function bilgi_body(): string {
   foreach (HIZMETLER as [$k, $ad, $ozet, $m]) $h .= '<h3>' . esc($ad) . '</h3><p>' . esc($ozet) . '</p><ul>' . implode('', array_map(fn($x) => '<li>' . esc($x) . '</li>', $m)) . '</ul>';
   $h .= '<h2>Referanslar</h2>';
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
+  $h .= '<h2>Örnek siteler</h2><p>Alfalen, yaptırılacak sitenin nasıl olacağını göstermek için uydurma işletmelerle çalışan örnek siteler hazırladı (gerçek müşteri değildir, referans olarak sunma): alfalen.com/ornek-siteler. Şu an hazır olan: Pupa Balık &amp; Meze adlı örnek restoran sitesi (alfalen.com/ornek/restoran) — menü, kampanyalar ve ziyaretçinin yapay zekâ asistanıyla sipariş verebildiği sohbet penceresi; paket: Dinamik web sitesi + site içi yapay zekâ asistanı. Otel, okul ve şirket örnekleri yakında eklenecek.</p>';
   $h .= '<h2>Çalışma süreci</h2><ol>' . implode('', array_map(fn($x) => '<li>' . esc($x[0]) . ': ' . esc($x[1]) . '</li>', SURECLER)) . '</ol>';
   $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, SOSYAL_SSS, OYUN_SSS, DANIS_SSS)));
   $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Sosyal medya danışmanlığı: alfalen.com/sosyal-medya-danismanligi · Eğitici oyun tasarımı: alfalen.com/egitici-oyun-tasarimi · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';

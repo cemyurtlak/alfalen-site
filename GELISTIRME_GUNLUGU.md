@@ -4,6 +4,22 @@
 
 ---
 
+## Aşama 6 – Örnek siteler: restoran demosu ve yapay zekâyla sipariş (11.12.2026)
+**İstek:** Cem: Ana sayfadaki Sky Hotel yalnızca bir telefon görseli, ziyaretçi örnek siteye ulaşamıyor. "Örnek siteler" bölümü olsun; otel, restoran, okul, şirket gibi örnekler konsun, site yaptıracak kişi neye sahip olacağını görsün. Önce restoran.
+
+**Yapılanlar:**
+- `/ornek-siteler` (7 dil): hazır demoları referans vitrini düzeninde gösterir; "Otel, okul ve şirket örnekleri de yakında burada." Alt bilgide (Sayfalar), Referanslar sayfasında yönlendirme kutusu, site haritasında (7 dil) ve asistanın bilgi kaynağında (`bilgi_body()`, gerçek müşteri değil diye) yer alıyor.
+- `/ornek/restoran` (TR) ve `/en/ornek/restoran` (EN): uydurma "Pupa Balık & Meze", Kaleiçi. Kendi tasarımı (koyu deniz mavisi, açık kırık beyaz, deniz camı yeşili, limon sarısı; Lora + DM Sans, yerel woff2). Bölümler: kahraman görsel, öne çıkan 3 yemek, kategori sekmeli menü (20 ürün, noktalı fiyat çizgisi, "Sepete ekle"), kampanyalar, hikâye + saat/teslimat/ödeme, çizim harita, alt bilgi. Üstte sarı şerit: "Örnek site … Paket: Dinamik web sitesi + site içi yapay zekâ asistanı" ve Fiyatlar / Diğer örnekler bağlantıları. Fiyatlar, adres ve telefon açıkça "örnek" yazılı. `noindex`.
+- Yemek fotoğrafları Cem'in Gemini hesabıyla üretildi (`images/ornek/`): kahraman, meze, levrek, kalamar, deniz börülcesi; liste kartı görselleri demonun ekran görüntüsü (TR ve EN).
+- Sipariş asistanı (`app/lib/ornek.php`, `js/ornek-restoran.js`, `POST /api/ornek-sohbet`): sohbet penceresi (logo, "Çevrimiçi", hazır cevap düğmeleri, sepet çubuğu, sipariş özeti kartı, onay kartı + sipariş no). Claude Haiku araç çıktısıyla sepet/müşteri/durum döner; sepet menüye göre doğrulanır ve tutarı sunucu hesaplar (model hesap yapmaz, menüde olmayan ürün düşer). Sipariş "tamam" sayılması için sepet + ad + telefon şart. Kişisel veri sunucuda tutulmaz; konuşma sekmede (sessionStorage). "Bilgilerimi bu cihazda hatırla" kutusu işaretlenirse ad/telefon/adres yalnız o tarayıcıda (localStorage) kalır ve sonraki gelişte "Tekrar hoş geldiniz …, yine kayıtlı adresinize mi?" diye teyit ettirir. Sınırlar: aylık asistan tavanı, Spam kalkanı, adres başına günde 60 / dakikada 10, toplam günde 800 mesaj.
+- Mobil: kahramandaki sipariş düğmesi görünürken yüzen "Sipariş ver" düğmesi gizlenir; sohbet penceresi telefonda tam ekran.
+
+**Değişen dosyalar:** app/views/ornekler.php (yeni), app/lib/ornek.php (yeni), css/ornek-restoran.css (yeni), js/ornek-restoran.js (yeni), fonts/{lora,lora-italic,dmsans}.woff2 (yeni), images/ornek/* (yeni), app/bootstrap.php, app/router.php, app/views/layout.php, app/views/pages.php, css/site.css, app/locales/{en,ru,de,es,fr,ar}.json, tools/ceviri-denetim.php, .gitignore, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Çeviri denetimi 6 dilde 0 eksik. Yerelde masaüstü (1366) ve mobil (390) ekran görüntüleri kontrol edildi (TR, EN, AR). Sahte Claude API ile uçtan uca: sepete ekle → sohbet → özet kartı → onay → sipariş no; menüde olmayan ürün düştü, toplam doğru (1.480 ₺); "hatırla" sonrası yeniden açılışta karşılama doğru. Tarayıcı konsolunda hata yok. PHP sözdizimi temiz.
+
+**Sonraki:** otel (Sky Hotel görseli buna bağlanacak), okul ve şirket demoları.
+
 ## Aşama 5 – "Stüdyo" ifadesi kaldırıldı; spam engellenince e-posta + öğrenme (03.12.2026)
 **İstek:** Cem: Alfalen'in bir stüdyosu yok, "stüdyo" kelimesi kullanılmasın ("…web tasarım ve yazılım çözümleri" gibi olsun). Spam engellenince WhatsApp'a değil cemyurtlak@gmail.com'a e-posta gelsin; panelde «spam değil» derse yapay zekâ öğrensin, kişinin engeli kalksın.
 

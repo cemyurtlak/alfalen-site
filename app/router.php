@@ -52,6 +52,13 @@ switch (true) {
   case $route === 'GET /proje-danismanligi': html(page_danis()); break;
   case $route === 'GET /sosyal-medya-danismanligi': html(page_sosyal()); break;
   case $route === 'GET /egitici-oyun-tasarimi': html(page_oyun()); break;
+  case $route === 'GET /ornek-siteler': html(page_ornek_siteler()); break;
+  // Demo siteler kendi tasarımında, Türkçe + İngilizce; Alfalen çeviri sözlüğünden geçmez
+  case $route === 'GET /ornek/restoran':
+    header('Content-Type: text/html; charset=utf-8'); header('X-Robots-Tag: noindex'); echo page_ornek_restoran(I18n::lang()); break;
+  case $route === 'POST /api/ornek-sohbet':
+    if (Spam::engelli()) { json_out(['ok' => true, 'cevap' => '…', 'secenekler' => []]); break; }
+    json_out(Ornek::restoran(body(), (string)($_SERVER['REMOTE_ADDR'] ?? ''))); break;
   case $route === 'GET /bilgi': header('X-Robots-Tag: noindex'); html(page_bilgi()); break;
 
   /* ---------- İletişim formu: Cem'in WhatsApp'ına bildirim (ziyaretçinin WhatsApp'ı açılmaz) ---------- */
