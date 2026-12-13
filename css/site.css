@@ -96,7 +96,7 @@ p{margin:0 0 1em}
 .tarayici-bar{display:flex;align-items:center;gap:6px;padding:.6rem .9rem;background:#EDEDF4;border-bottom:1px solid #DDDDE8}
 .tarayici-bar i{width:10px;height:10px;border-radius:50%;background:#D0D0DC}
 .tarayici-bar i:nth-child(1){background:#F26D6D}.tarayici-bar i:nth-child(2){background:#F2C14E}.tarayici-bar i:nth-child(3){background:#5CCB7A}
-.tarayici-bar span{margin-left:.8rem;flex:1;max-width:260px;background:#fff;border-radius:999px;padding:.15rem .8rem;font-size:.72rem;color:#6A6880}
+.tarayici-bar span{margin-left:.8rem;flex:1;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .3s;background:#fff;border-radius:999px;padding:.15rem .8rem;font-size:.72rem;color:#6A6880}
 .ornek-site{padding:1rem 1.2rem 1.4rem;background:linear-gradient(180deg,#F5F0FF,#fff 60%);color:#2A2340}
 .os-nav{display:flex;align-items:center;gap:.6rem;font-size:.8rem}
 .os-nav b{font-weight:700;color:#5B3FA8;margin-right:auto}.os-nav b em{font-style:normal;color:#9C7BE0}
@@ -125,6 +125,16 @@ p{margin:0 0 1em}
   .tel-log .m1{animation-delay:.6s}.tel-log .m2{animation-delay:1.7s}.tel-log .m3{animation-delay:2.9s}.tel-log .m4{animation-delay:4s}.bildirim{animation-delay:4.9s}
 }
 @keyframes gir{to{opacity:1;transform:none}}
+/* Ana sahne videoları */
+.sahne-v{display:block;width:100%;height:auto;background:#f4f2fa}
+.sahne-v-t{aspect-ratio:16/10}
+.sahne:has(.telefon-v){padding:0 3rem 4.2rem 0}
+.sahne .telefon-v{right:-.6rem;bottom:-.4rem}
+.telefon-v{width:min(172px,29%);padding:7px;background:#0B0A22;border-radius:30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.12)}
+.telefon-v .sahne-v{aspect-ratio:540/1168;border-radius:23px;background:#fff}
+.sahne .bildirim{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.sahne[data-oynuyor] .bildirim{animation:none;opacity:0;transform:translateY(10px)}
+.sahne[data-oynuyor] .bildirim.gorunur{opacity:1;transform:none}
 @media (max-width:560px){.sahne{padding:0}.telefon{position:relative;right:auto;bottom:auto;width:80%;margin:-5.5rem -.3rem 0 auto}.bildirim{position:relative;left:auto;bottom:auto;margin-top:1rem;max-width:none}.os-hero h3{font-size:1.05rem}.os-gorsel{display:none}.os-hero{grid-template-columns:1fr}}
 
 /* Bölümler */
@@ -564,3 +574,4 @@ html,body{overflow-x:clip}
 .ors-ac{font-size:.9rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1000px){.ors-kartlar{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.ors-kartlar{grid-template-columns:1fr}.ors-fiyat{align-items:flex-start}}
+@media (max-width:560px){.sahne:has(.telefon-v){padding:0}.sahne .telefon-v{right:auto;bottom:auto;width:38%;margin:-6.5rem .2rem 0 auto}}

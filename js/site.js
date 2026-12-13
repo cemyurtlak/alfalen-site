@@ -39,3 +39,31 @@
   document.addEventListener('click', e => { if (d.open && !d.contains(e.target)) d.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
 })();
+
+/* Ana sayfa sahnesi: örnek site videoları (sayfa açıldıktan sonra yüklenir; hareket azaltmada ve veri tasarrufunda sabit kare) */
+(() => {
+  const s = document.querySelector('[data-sahne]');
+  if (!s) return;
+  const az = matchMedia('(prefers-reduced-motion: reduce)').matches, tasarruf = navigator.connection && navigator.connection.saveData;
+  if (az || tasarruf) return;
+  const vt = s.querySelector('.sahne-v-t'), vf = s.querySelector('.sahne-v-f'), adres = s.querySelector('[data-sahne-adres]'), bil = s.querySelector('[data-sahne-bildirim]');
+  let sinir = []; try { sinir = JSON.parse(s.dataset.sinir); } catch (e) {}
+  const yukle = () => {
+    vt.src = (innerWidth < 700 && vt.dataset.srcKucuk) ? vt.dataset.srcKucuk : vt.dataset.src;
+    vf.src = vf.dataset.src;
+    s.setAttribute('data-oynuyor', '');
+    [vt, vf].forEach(v => { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); });
+  };
+  vt.addEventListener('timeupdate', () => {
+    let u = sinir.length ? sinir[0][1] : '';
+    for (const [t, x] of sinir) if (vt.currentTime >= t) u = x;
+    if (adres && u && adres.textContent !== u) adres.textContent = u;
+  });
+  vf.addEventListener('timeupdate', () => { if (bil) bil.classList.toggle('gorunur', vf.currentTime >= 15.1 && vf.currentTime < 19.3); });
+  // Ekranda değilken durdur, görününce oynat
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => {
+    if (!s.hasAttribute('data-oynuyor')) return;
+    [vt, vf].forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause());
+  })).observe(s);
+  if (document.readyState === 'complete') setTimeout(yukle, 300); else addEventListener('load', () => setTimeout(yukle, 300));
+})();

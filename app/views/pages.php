@@ -90,26 +90,18 @@ function cta_bant(string $baslik = 'Bir sonraki proje sizinki olsun'): string {
 }
 
 function demo_sahne(): string {
+  // Ana sayfa sahnesi: tarayıcıda gerçek örnek sitelerimiz, telefonda Atlas Otomotiv'in yapay zekâ asistanı (video, /videos)
+  $sinir = esc('[[0.0, "alfalen.com/ornek/lavanta-koy-otel"], [4.13, "alfalen.com/ornek/atlas-otomotiv/araclar"], [8.53, "alfalen.com/ornek/feslegen-bistro"], [12.93, "alfalen.com/ornek/ladin-hastanesi"], [17.33, "alfalen.com/ornek/pruva-koleji"], [21.73, "alfalen.com/ornek/lavanta-koy-otel"]]');
   return <<<HTML
-<div class="sahne" aria-label="Örnek senaryo: bir otel için kurulan site ve rezervasyon asistanı" role="img">
+<div class="sahne" data-sahne data-sinir="$sinir" aria-label="Örnek sitelerimizden bir gösterim: otel, otomotiv, restoran, hastane ve okul siteleri; telefonda otomotiv sitesinin yapay zekâ asistanı test sürüşü talebi alıyor" role="img">
   <div class="tarayici">
-    <div class="tarayici-bar"><i></i><i></i><i></i><span>skyhotel.com</span></div>
-    <div class="ornek-site">
-      <div class="os-nav"><b>Sky<em>Hotel</em></b><span></span><span></span><span></span><u>Rezervasyon</u></div>
-      <div class="os-hero"><div><h3>Denize elli adım, huzura bir adım</h3><p></p><p class="kisa"></p><u>Oda seçin</u></div><div class="os-gorsel"><span></span></div></div>
-      <div class="os-kartlar"><span></span><span></span><span></span></div>
-    </div>
+    <div class="tarayici-bar"><i></i><i></i><i></i><span data-sahne-adres>alfalen.com/ornek/lavanta-koy-otel</span></div>
+    <video class="sahne-v sahne-v-t" muted loop playsinline preload="none" poster="/images/sahne-tarayici.webp" width="1280" height="800" data-src="/videos/sahne-tarayici.mp4" data-src-kucuk="/videos/sahne-tarayici-960.mp4" aria-hidden="true"></video>
   </div>
-  <div class="telefon">
-    <div class="tel-ust"><span class="tel-av">S</span><div><b>Sky Hotel</b><small>çevrimiçi</small></div></div>
-    <div class="tel-log">
-      <p class="b m1">Merhaba, 12–15 Temmuz arası iki kişi için oda fiyatı nedir?</p>
-      <p class="a m2">Merhaba! Bu tarihlerde deniz manzaralı odamız kahvaltı dahil gecelik 3.200 TL. Sizin için ayıralım mı?</p>
-      <p class="b m3">Evet, ayıralım lütfen.</p>
-      <p class="a m4">Rezervasyon talebinizi aldım, onay için resepsiyon size hemen dönecek 🙂</p>
-    </div>
+  <div class="telefon telefon-v">
+    <video class="sahne-v sahne-v-f" muted loop playsinline preload="none" poster="/images/sahne-telefon.webp" width="540" height="1168" data-src="/videos/sahne-telefon.mp4" aria-hidden="true"></video>
   </div>
-  <div class="bildirim"><span class="bil-ikon">α</span><div><b>Yeni rezervasyon talebi</b><small>Ayşe K. · 12–15 Temmuz · 2 kişi</small></div></div>
+  <div class="bildirim" data-sahne-bildirim><span class="bil-ikon">α</span><div><b>Yeni test sürüşü talebi</b><small>Mert · Hyundai Tucson 2022</small></div></div>
 </div>
 HTML;
 }

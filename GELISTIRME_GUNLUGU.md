@@ -4,6 +4,19 @@
 
 ---
 
+## Aşama 11 – Ana sayfa açılış videosu (13.12.2026)
+**İstek:** Cem: ana sayfanın açılışı için mükemmel ve etkileyici bir video hazırla.
+
+**Yapılanlar:**
+- Açılıştaki çizim sahne yerine gerçek işlerimizi gösteren iki video: tarayıcı çerçevesinde beş örnek sitemiz (Lavanta Koy, Atlas Otomotiv, Fesleğen, Ladin Hastanesi, Pruva Koleji) yumuşak kaydırma ve sayfa geçişiyle akar; adres çubuğu o an görünen sitenin gerçek adresini gösterir. Telefon çerçevesinde Atlas Otomotiv'in yapay zekâ asistanı test sürüşü talebi alır; talep oluştuğu anda "Yeni test sürüşü talebi" bildirimi düşer.
+- Videolar sitelerin kendisinden kaydedildi (Chrome ekran kaydı, 30 kare/sn, H.264): `videos/sahne-tarayici.mp4` (1280×800, ~1,5 MB), `videos/sahne-tarayici-960.mp4` (telefonlar için, ~1,1 MB), `videos/sahne-telefon.mp4` (540×1168, ~0,4 MB); kapak kareleri `images/sahne-*.webp`.
+- Sayfa önce açılır, videolar sonra yüklenir; ekranda değilken durur. Hareket azaltma ya da veri tasarrufu açıksa video hiç inmez, sabit kare görünür. Tarayıcı adresleri `demo_sahne()` içindeki `data-sinir` zaman listesinden gelir; telefon bildirimi 15,1 sn'de görünür.
+- .htaccess: mp4 türü ve 30 günlük önbellek.
+
+**Değişen dosyalar:** app/views/pages.php, css/site.css, js/site.js, app/locales/*.json, .htaccess, videos/*, images/sahne-*.webp, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Bilgisayarda masaüstü (1440), tablet (1100) ve telefon (390) görünümleri; adres çubuğu senkronu ve bildirim zamanı; çeviri denetimi 7 dilde 0 eksik.
+
 ## Aşama 10 – Net görseller, site içi asistan, otomotiv/hastane/okul örnekleri, SEO hizmeti, Örnek siteler menüsü (13.12.2026)
 **İstek:** Cem: örnek sitelerdeki bulanık fotoğrafları ve gereksiz boşlukları düzelt, metinleri müşteri gözüyle kontrol et ("Makarnamız her sabah burada açılıyor" gibi anlamsız cümleler olmasın). Dinamik web sitesinde site içi yapay zekâ asistanı olsun (sağ altta simge) ve Fiyatlar'da "Site içi yapay zekâ asistanı hediye" satırı eklensin. Örneklere otomotiv (Balkar benzeri) üç paket yapısında eklensin; Fiyatlar'da dinamik paketin Otomotiv bağlantısının üstüne gelince sahibinden.com mağazasıyla otomatik senkronizasyon yapan Chrome eklentisinin dahil olduğu yazsın.
 
