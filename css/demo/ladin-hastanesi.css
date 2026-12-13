@@ -1,0 +1,35 @@
+/* Ladin Hastanesi: ladin yeşili, nane zemin, sıcak mercan vurgu; tek aile, okunaklı ve sakin */
+:root{
+  --zemin:#ffffff; --zemin-2:#eef5f1; --metin:#16302a; --soluk:#55665f; --cizgi:#dbe7e1;
+  --vurgu:#173f35; --vurgu-metin:#fff; --koyu:#173f35; --koyu-metin:#eef5f1; --koyu-soluk:#a9c2b8;
+  --baslik:"Figtree",system-ui,sans-serif; --govde:"Figtree",system-ui,sans-serif; --baslik-agirlik:700; --baslik-izleme:-.025em;
+  --r:14px; --r-dg:999px; --mercan:#e0694f; --nane:#2f8f6b;
+}
+.logo{color:var(--nane)}
+.logo-ladin{width:30px;height:30px}
+.logo-yazi{font:800 1.3rem/1 var(--baslik);color:var(--metin);display:flex;flex-direction:column;letter-spacing:-.01em}
+.logo-yazi small{font:500 .72rem var(--govde);color:var(--soluk);margin-top:.2rem;letter-spacing:.04em}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.04}
+.b-kahraman h1 em{font-style:normal;color:var(--nane)}
+.ust-yazi{color:var(--nane);font-weight:600}
+.ozellikler .ikon,.il-satir .ikon{color:var(--nane)}
+.tikli li::before{border-color:var(--nane)}
+.liste h3{color:var(--vurgu)}
+.sss summary{font-weight:600}
+.b-cta .dg{background:#fff;color:var(--metin);border-color:#fff}
+.b-cta .dg-2{background:transparent;color:#fff;border-color:#fff}
+.r-secim button[aria-pressed=true],.r-gunler button[aria-pressed=true],.r-saatler button[aria-pressed=true]{background:var(--nane);border-color:var(--nane);color:#fff}
+.asis-ac{background:var(--nane)}
+.b-kahraman.v-bolunmus{color:var(--metin);min-height:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,4vw,3.5rem);align-items:center;max-width:1280px;margin:0 auto;padding:clamp(1.5rem,4vw,3rem) var(--pad) clamp(3rem,6vw,5rem)}
+.v-bolunmus .k-gorsel{position:relative;inset:auto;z-index:0;order:2;border-radius:24px;overflow:hidden;aspect-ratio:4/3.4}
+.v-bolunmus .k-gorsel::after{display:none}
+.v-bolunmus .k-ic{padding:0;max-width:none}
+.v-bolunmus h1{font-size:clamp(2.4rem,4.2vw,3.7rem);line-height:1.06}
+.v-bolunmus h1 em{font-style:normal;color:var(--nane)}
+.v-bolunmus .ust-yazi{color:var(--nane)}
+.v-bolunmus .k-alt{color:var(--soluk)}
+.v-bolunmus .dg-2{color:var(--metin)}
+.v-bolunmus .k-bilgi{border-top-color:var(--cizgi)}
+.v-bolunmus .k-bilgi span{color:var(--soluk);opacity:1}
+@media (max-width:960px){.b-kahraman.v-bolunmus{grid-template-columns:1fr}.v-bolunmus .k-gorsel{order:0}}

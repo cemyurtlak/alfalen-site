@@ -52,7 +52,7 @@ return [
     ]],
     'galeri' => ['title' => 'Galeri', 'bolumler' => [
       $sb('Galeri', 'Otelden ve çevreden kareler.', ''),
-      ['tip' => 'galeri', 'gorseller' => [['kordon-kahraman', 'Çatı havuzu'], ['kordon-1', 'Deniz manzaralı oda'], ['kordon-4', 'Teras restoran'], ['kordon-2', 'Lobi'], ['kordon-3', 'Hamam'], ['kordon-1', 'Oda']]],
+      ['tip' => 'galeri', 'gorseller' => [['kordon-kahraman', 'Çatı havuzu'], ['kordon-1', 'Deniz manzaralı oda'], ['kordon-4', 'Teras restoran'], ['kordon-2', 'Lobi'], ['kordon-3', 'Hamam'], ['kordon-5', 'Aile odası']]],
     ]],
     'hakkimizda' => ['title' => 'Hakkımızda', 'bolumler' => [
       $sb('Hakkımızda', 'Konyaaltı’nda bir aile işletmesi.', 'kordon-2'),

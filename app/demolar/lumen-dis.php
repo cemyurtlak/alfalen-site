@@ -12,6 +12,7 @@ return [
   'ust_dugme' => ['Randevu alın', 'randevu'],
   'alt_yazi' => 'Dijital diş hekimliği, sakin bir ortam ve dakik randevular.',
   'alt_bilgi' => [['Adres', 'Lara, Muratpaşa / Antalya'], ['Hafta içi', '09:00–19:00'], ['Online randevu', '7/24']],
+  'asistan' => ['Merhaba! Lumen Diş Kliniği’nin asistanıyım. Tedaviler, çalışma saatleri ya da randevu hakkında yardımcı olabilirim.', ['Randevu almak istiyorum', 'Çalışma saatleri', 'İmplant hakkında', 'Otopark var mı?']],
   'veri' => [
     'islemler' => [['Muayene ve kontrol', 30], ['Diş taşı temizliği', 45], ['Dolgu', 45], ['Kanal tedavisi', 60], ['Beyazlatma', 60], ['İmplant görüşmesi', 30]],
     'calisma' => ['09:00', '19:00'], 'kapaliGunler' => [0],

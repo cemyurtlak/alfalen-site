@@ -148,4 +148,108 @@ $kamp";
     return ['ok' => true, 'cevap' => $cevap, 'secenekler' => $durumOut === 'tamam' ? [] : $sec, 'tur' => $tur, 'sepet' => $yeni, 'toplam' => $yTop, 'toplamYazi' => self::tl($yTop),
       'musteri' => (object)$mAll, 'durum' => $durumOut, 'no' => $durumOut === 'tamam' ? ($tur === 'rezervasyon' ? 'R-' : 'M-') . random_int(1000, 9999) : ''];
   }
+
+  /* ---------- Dinamik paket örneklerinin site içi asistanı (otel, diş, otomotiv) ---------- */
+  const GENEL = ['lavanta-koy-otel', 'lumen-dis', 'atlas-otomotiv', 'ladin-hastanesi', 'pruva-koleji'];
+
+  // Sitenin bütün sayfalarındaki metin (asistanın bilgi kaynağı); dosyada önbelleklenir
+  private static function siteMetni(string $slug): string {
+    $f = DATA_DIR . "/ornek-bilgi-$slug.txt";
+    $kaynak = APP_DIR . "/demolar/$slug.php";
+    if (is_file($f) && filemtime($f) >= filemtime($kaynak) && filemtime($f) >= filemtime(APP_DIR . '/views/demolar.php') && filemtime($f) >= filemtime(__FILE__)) return (string)file_get_contents($f);
+    $s = demo_site($slug); $out = '';
+    foreach (array_keys($s['sayfalar']) as $sayfa) {
+      if ($sayfa === 'panel') continue;
+      $h = (string)demo_sayfa($slug, $sayfa);
+      $h = preg_replace('#<(script|style|header|footer|svg|noscript)\b[\s\S]*?</\1>#i', ' ', $h);
+      $h = preg_replace('#<div class="ornek-serit"[\s\S]*?</div>#', ' ', $h);
+      $h = preg_replace('#<(div|aside) class="asis"[\s\S]*$#', ' ', $h);
+      $h = preg_replace('#<(br|/a|/span|/em|/b|/strong|/button|/label|/div|/h[1-6]|/p|/li)\b[^>]*>#i', '$0 ', $h);
+      $t = html_entity_decode(strip_tags(preg_replace('#<(h[1-3]|p|li|dt|dd|summary|details|tr)\b#i', "\n<$1", $h)), ENT_QUOTES, 'UTF-8');
+      $t = preg_replace("/[ \t]+/", ' ', $t); $t = preg_replace("/\n\s*\n+/", "\n", $t);
+      $out .= "\n### Sayfa: " . ($sayfa === '' ? 'Ana sayfa' : $sayfa) . "\n" . trim($t);
+    }
+    $out = mb_substr($out, 0, 14000);
+    @file_put_contents($f, $out);
+    return $out;
+  }
+
+  static function genel(array $b, string $ip): array {
+    $slug = (string)($b['demo'] ?? '');
+    $kapali = ['ok' => true, 'cevap' => 'Örnek asistan şu an çok yoğun, lütfen biraz sonra tekrar deneyin.', 'secenekler' => []];
+    if (!in_array($slug, self::GENEL, true) || !($s = demo_site($slug))) return ['ok' => false, 'cevap' => ''];
+    if (!chat_on() || Asistan::overBudget() || !self::sinir($ip)) return $kapali;
+    $hist = [];
+    foreach (array_slice((array)($b['mesajlar'] ?? []), -14) as $m) {
+      $role = (($m['r'] ?? '') === 'u') ? 'user' : 'assistant';
+      $t = trim(mb_substr((string)($m['t'] ?? ''), 0, 500));
+      if ($t === '') continue;
+      if ($hist && end($hist)['role'] === $role) { $hist[count($hist) - 1]['content'] .= "\n" . $t; continue; }
+      if (!$hist && $role === 'assistant') continue;
+      $hist[] = ['role' => $role, 'content' => $t];
+    }
+    if (!$hist || end($hist)['role'] !== 'user') return ['ok' => false, 'cevap' => ''];
+    // Panelde güncellenen güncel veriler (ziyaretçinin tarayıcısından); yalnız beklenen alanlar, sayılar sayı olarak
+    $guncel = '';
+    $v = (array)($b['veri'] ?? []);
+    if ($slug === 'lavanta-koy-otel') {
+      $od = [];
+      foreach (array_slice((array)($v['odalar'] ?? $s['veri']['odalar']), 0, 8) as $o) $od[] = mb_substr((string)($o['ad'] ?? ''), 0, 40) . ': gecelik ' . (int)($o['fiyat'] ?? 0) . ' TL, en çok ' . (int)($o['kapasite'] ?? 0) . ' kişi' . (empty($o['acik']) ? ' (şu an satışta değil)' : '');
+      $k = (array)($v['kampanya'] ?? $s['veri']['kampanya']);
+      $guncel = "GÜNCEL ODA FİYATLARI (panelden):\n" . implode("\n", $od) . "\nKAMPANYA: " . (!empty($k['aktif']) ? mb_substr((string)$k['baslik'], 0, 60) . ' — %' . (int)$k['indirim'] . ' indirim. ' . mb_substr((string)$k['metin'], 0, 120) : 'yok');
+      $is = 'Görevin: oda, fiyat, olanak ve konum sorularını yanıtlamak; rezervasyon talebi için tarih, kişi sayısı, oda tercihi, ad ve telefon almak. Müsaitliği kesin söyleme; "Rezervasyon sayfasında tarih seçerek anında görebilirsiniz" de ve talebi al.';
+    } elseif ($slug === 'pruva-koleji') {
+      $dy = [];
+      foreach (array_slice((array)($v['ekDuyurular'] ?? []), 0, 5) as $d) if (is_array($d)) $dy[] = mb_substr(trim((string)($d['tarih'] ?? '')), 0, 20) . ': ' . mb_substr(trim((string)($d['baslik'] ?? '')), 0, 120) . ' — ' . mb_substr(trim((string)($d['metin'] ?? '')), 0, 300);
+      foreach ($s['veri']['duyurular'] as $d) $dy[] = "{$d['tarih']}: {$d['baslik']} — {$d['metin']}";
+      $guncel = "GÜNCEL DUYURULAR (panelden, en yenisi üstte):\n" . implode("\n", $dy);
+      $is = 'Görevin: velilerin ve öğrencilerin okulla ilgili sorularını (kademeler, ders saatleri, kulüpler, servis, yemek, bursluluk sınavı, ön kayıt, kampüs ziyareti, duyurular) okulun kendi bilgileriyle yanıtlamak; kayıt ya da kampüs ziyareti isteyen veliden velinin adı, telefon ve öğrencinin gireceği sınıfı alıp talep oluşturmak. Ücret, indirim, burs oranı ya da sitede olmayan bir bilgiyi uydurma; kayıt ofisinin arayacağını söyle. Öğrenciler hakkında kişisel bilgi isteme ve verme.';
+    } elseif ($slug === 'lumen-dis' || $slug === 'ladin-hastanesi') {
+      $c = (array)($v['calisma'] ?? $s['veri']['calisma']); $kg = (array)($v['kapaliGunler'] ?? $s['veri']['kapaliGunler']);
+      $gunler = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+      $guncel = 'GÜNCEL ÇALIŞMA SAATLERİ (panelden): ' . mb_substr((string)($c[0] ?? ''), 0, 5) . '–' . mb_substr((string)($c[1] ?? ''), 0, 5) . '; kapalı günler: ' . (implode(', ', array_map(fn($g) => $gunler[(int)$g] ?? '', $kg)) ?: 'yok');
+      $is = 'Görevin: tedavi, randevu, çalışma saati ve klinik sorularını yanıtlamak; randevu isteyene Online randevu sayfasını önermek ya da işlem, gün/saat tercihi, ad ve telefonu alıp talep oluşturmak. Teşhis koyma, ilaç önerme, tedavi ücreti söyleme; acil ağrı ve şişlikte kliniği aramasını öner.';
+      if ($slug === 'ladin-hastanesi') {
+        $guncel = str_replace('ÇALIŞMA SAATLERİ', 'POLİKLİNİK SAATLERİ', $guncel) . "\nPOLİKLİNİKLER: " . implode(', ', array_column($s['veri']['islemler'], 0)) . '. Acil servis 7/24 açık.';
+        $is = "Görevin: hastanın anlattığı şikâyete göre başvurabileceği polikliniği önermek ve randevu almasına yardım etmek; ayrıca bölümler, saatler, sigorta, ziyaret ve ulaşım sorularını yanıtlamak.\n"
+          . "YÖNLENDİRME: Şikâyeti kendi cümleleriyle anlatmasını iste; gerekirse en çok 1-2 kısa soru sor (yaş grubu, ne zamandır sürdüğü, ateş var mı gibi). Sonra yalnız POLİKLİNİKLER listesinden bir, en çok iki bölüm öner ve kısaca nedenini söyle. Çocuklar (0-18) için önce Çocuk sağlığı polikliniğini öner. Emin olamadığında Dahiliye'yi öner.\n"
+          . "GÜVENLİK (her şeyden önce gelir): Teşhis koyma, hastalık adı söyleyerek 'sizde şu var' deme, ilaç ya da doz önerme, tahlil yorumlama. Her öneride bunun tıbbi değerlendirme olmadığını, muayenede netleşeceğini belirt. Göğüs ağrısı ya da baskısı, nefes darlığı, bilinç kaybı ya da bayılma, yüzde kayma, konuşma bozukluğu, kolda ya da bacakta ani güç kaybı, şiddetli kanama, ciddi yaralanma, zehirlenme, intihar düşüncesi, yüksek ateşle birlikte ense sertliği, bebekte yüksek ateş ya da hamilelikte kanama ve şiddetli ağrı gibi acil belirtilerde randevu önerme: hemen 112'yi aramasını ve en yakın acil servise gitmesini söyle, durum 'sohbet' kalsın.\n"
+          . "RANDEVU: Acil olmayan durumda Online randevu sayfasından poliklinik, gün ve saat seçebileceğini söyle ya da poliklinik, gün/saat tercihi, ad ve telefonu alıp talep oluştur (özet: poliklinik ve tercih edilen zaman; şikâyet ayrıntısını özete yazma). Talep tamamlanınca gerçek sitede talebin hastanenin randevu sistemine düşeceğini söyle.";
+      }
+    } else {
+      $ar = [];
+      // Araç bilgileri sunucudaki listeden; ziyaretçinin tarayıcısından yalnız fiyat ve satıldı bilgisi alınır
+      $ist = [];
+      foreach ((array)($v['araclar'] ?? []) as $x) if (is_array($x) && isset($x['id'])) $ist[(string)$x['id']] = $x;
+      foreach ($s['veri']['araclar'] as $a) {
+        $x = $ist[$a['id']] ?? [];
+        $fiyat = isset($x['fiyat']) && (int)$x['fiyat'] > 0 ? (int)$x['fiyat'] : (int)$a['fiyat'];
+        $satildi = !empty($x['satildi']);
+        $ar[] = "{$a['marka']} {$a['model']} · {$a['yil']} · {$a['km']} km · {$a['yakit']} · {$a['vites']} · {$a['kasa']} · {$a['renk']} · " . number_format($fiyat, 0, ',', '.') . ' TL' . ($satildi ? ' (SATILDI)' : '');
+      }
+      $guncel = "GÜNCEL İLANLAR (panelden; km ve fiyat TL):\n" . implode("\n", $ar);
+      $is = 'Görevin: ilandaki araçlar, takas, kredi, ekspertiz ve ziyaret sorularını yanıtlamak; aracını satmak isteyen ziyaretçiden marka, model, yıl, km ve ad-telefon almak; bir araçla ilgilenenden ad-telefon alıp talep oluşturmak. İlanda olmayan aracı ya da fiyatı uydurma; pazarlık payı sorulursa satış danışmanının arayacağını söyle.';
+    }
+    $sistem = "Sen \"{$s['ad']}\" web sitesinin asistanısın. Bu site Alfalen'in hazırladığı ÖRNEK bir sitedir; talepler hiçbir yere gönderilmez.\n$is\nKURALLAR: Kısa ve sıcak yaz (1-3 cümle). Türkçe yaz; ziyaretçi başka dilde yazarsa onun dilinde. Yalnız aşağıdaki bilgileri kullan, bilmediğini uydurma; bilmiyorsan işletmenin dönüş yapacağını söyle. Madde işareti ve yıldız kullanma. Talep tamamlanınca (ad ve telefon alındıysa) teşekkür et ve tek cümleyle bunun örnek site olduğunu, gerçek sitede talebin işletmeye anında iletileceğini söyle.\nÇIKTI: her zaman \"yanit\" aracını kullan. secenekler: ziyaretçinin seçebileceği 2-4 kısa hazır cevap (en çok 4 kelime). talep: bilinen ad, telefon ve bir cümlelik özet. durum: sohbet | talep (bilgi toplanıyor) | tamam (ad ve telefon alındı, talep oluşturuldu).\n\n$guncel\n\nSİTE İÇERİĞİ:\n" . self::siteMetni($slug);
+    $tool = ['name' => 'yanit', 'description' => 'Ziyaretçiye cevap.', 'input_schema' => ['type' => 'object', 'required' => ['cevap', 'secenekler', 'durum'], 'properties' => [
+      'cevap' => ['type' => 'string'], 'secenekler' => ['type' => 'array', 'items' => ['type' => 'string'], 'maxItems' => 4],
+      'talep' => ['type' => 'object', 'properties' => ['ad' => ['type' => 'string'], 'telefon' => ['type' => 'string'], 'ozet' => ['type' => 'string']]],
+      'durum' => ['type' => 'string', 'enum' => ['sohbet', 'talep', 'tamam']]]]];
+    $once = Asistan::harcanan();
+    try {
+      $content = Asistan::api(['model' => env('ASISTAN_MODEL') ?: 'claude-haiku-5-5', 'max_tokens' => 600,
+        'system' => [['type' => 'text', 'text' => $sistem, 'cache_control' => ['type' => 'ephemeral']]],
+        'tools' => [$tool], 'tool_choice' => ['type' => 'tool', 'name' => 'yanit'], 'messages' => $hist]);
+    } catch (Throwable $e) { Asistan::log('ORNEK HATA ' . $e->getMessage()); return $kapali; }
+    self::harcamaEkle(Asistan::harcanan() - $once);
+    $o = [];
+    foreach ($content as $p) if (($p['type'] ?? '') === 'tool_use' && is_array($p['input'] ?? null)) $o = $p['input'];
+    $cevap = trim((string)($o['cevap'] ?? ''));
+    if ($cevap === '') return $kapali;
+    $t = array_map(fn($x) => mb_substr(trim((string)$x), 0, 160), array_intersect_key((array)($o['talep'] ?? []), array_flip(['ad', 'telefon', 'ozet'])));
+    $durum = in_array($o['durum'] ?? '', ['sohbet', 'talep', 'tamam'], true) ? $o['durum'] : 'sohbet';
+    if ($durum === 'tamam' && (empty($t['ad']) || strlen(preg_replace('/\D/', '', $t['telefon'] ?? '')) < 10)) $durum = 'talep';
+    $sec = array_values(array_slice(array_filter(array_map(fn($x) => mb_substr(trim((string)$x), 0, 40), (array)($o['secenekler'] ?? [])), fn($x) => $x !== ''), 0, 4));
+    return ['ok' => true, 'cevap' => $cevap, 'secenekler' => $durum === 'tamam' ? [] : $sec, 'durum' => $durum, 'talep' => (object)$t];
+  }
 }

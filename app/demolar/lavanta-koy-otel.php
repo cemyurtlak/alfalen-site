@@ -19,6 +19,7 @@ return [
   'ust_dugme' => ['Müsaitlik', 'rezervasyon'],
   'alt_yazi' => 'Kemer’de çamların arasında, kendi koyu olan bir otel.',
   'alt_bilgi' => [['Adres', 'Kemer / Antalya'], ['Rezervasyon', '7/24 online'], ['Sezon', 'Nisan – Kasım']],
+  'asistan' => ['Merhaba! Lavanta Koy’a hoş geldiniz. Odalar, fiyatlar ya da rezervasyon hakkında size nasıl yardımcı olabilirim?', ['Oda fiyatları', 'Plaj ve havuz', 'Rezervasyon talebi', 'Transfer var mı?']],
   'veri' => ['odalar' => $odalar, 'kampanya' => ['aktif' => true, 'baslik' => 'Erken rezervasyon', 'metin' => 'Şimdi yapılan bütün rezervasyonlarda geçerli.', 'indirim' => 15], 'panelAd' => 'Lavanta Koy · Panel'],
   'sayfalar' => [
     '' => ['bolumler' => [

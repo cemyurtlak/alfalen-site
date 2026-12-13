@@ -1,0 +1,22 @@
+/* Atlas Otomotiv: gece mavisi, elektrik mavisi; tek aile sans, net ve teknolojik */
+:root{
+  --zemin:#ffffff; --zemin-2:#f1f4fa; --metin:#0b1320; --soluk:#5a6478; --cizgi:#e0e6f0;
+  --vurgu:#2f6bff; --vurgu-metin:#fff; --koyu:#0b1320; --koyu-metin:#eef2fb; --koyu-soluk:#9aa6bd;
+  --baslik:"Plus Jakarta Sans",system-ui,sans-serif; --govde:"Plus Jakarta Sans",system-ui,sans-serif; --baslik-agirlik:800; --baslik-izleme:-.025em;
+  --r:16px; --r-dg:999px;
+}
+.logo{color:var(--vurgu)}
+.logo-atlas{width:28px;height:28px}
+.logo-yazi{font:800 1.35rem/1 var(--baslik);letter-spacing:.08em;color:var(--metin);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .68rem var(--govde);letter-spacing:.12em;color:var(--soluk);margin-top:.25rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.6vw,5.6rem)}
+.b-kahraman h1 em{font-style:normal;background:linear-gradient(90deg,#8fb0ff,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-kahraman .k-gorsel::after{background:linear-gradient(0deg,rgba(11,19,32,.9) 0%,rgba(11,19,32,.35) 55%,rgba(11,19,32,.15) 100%)}
+.b-kahraman .dg-2{color:#fff}
+.ust-yazi{color:var(--vurgu)}
+.ilan-kart{border-radius:16px}
+.ozellikler .ikon{color:var(--vurgu)}
+.b-cta .dg{background:#fff;color:var(--metin);border-color:#fff}
+.b-cta .dg-2{background:transparent;color:#fff;border-color:#fff}
+.b-html .form{max-width:820px}

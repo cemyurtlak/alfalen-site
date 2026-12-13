@@ -21,10 +21,10 @@ return [
   'sayfalar' => [
     '' => ['bolumler' => [
       ['tip' => 'kahraman', 'varyant' => 'kart', 'gorsel' => 'feslegen-kahraman', 'alt' => 'Bitkilerle dolu aydınlık bistro salonu', 'ust' => 'Lara · Antalya',
-        'baslik' => 'Makarnamız her sabah <em>burada</em> açılıyor',
+        'baslik' => 'Makarnamızı her sabah <em>kendimiz</em> yapıyoruz',
         'metin' => 'Mevsimin sebzesi, ev yapımı makarna ve bahçede uzun akşamlar. Öğle ve akşam açığız.',
         'dugmeler' => [['Masa ayırtın', $u('iletisim')], ['Menüye bakın', $u('menu')]]],
-      ['tip' => 'kartlar', 'baslik' => 'Bu hafta sevilenler', 'ozet' => 'Menünün tamamı mevsime göre değişir; bunlar hiç eksik olmayanlar.',
+      ['tip' => 'kartlar', 'baslik' => 'Menüden üç klasik', 'ozet' => 'Menünün çoğu mevsime göre değişir; bu üçü her zaman var.',
         'ogeler' => [
           ['ad' => 'Tagliatelle pomodoro', 'gorsel' => 'feslegen-1', 'metin' => 'Ev yapımı makarna, San Marzano domates ve bahçemizden fesleğen.', 'fiyat' => '380 ₺'],
           ['ad' => 'Mantarlı risotto', 'gorsel' => 'feslegen-2', 'metin' => 'Kestane mantarı, yıllanmış parmesan ve kekik.', 'fiyat' => '440 ₺'],
@@ -39,7 +39,7 @@ return [
     ]],
     'hakkimizda' => ['title' => 'Hakkımızda', 'bolumler' => [
       $sb('Hakkımızda', 'Küçük bir mutfak, kısa bir menü.', 'feslegen-kahraman'),
-      ['tip' => 'metin-gorsel', 'ust' => 'Mutfak', 'h' => 'Makarna makinesi sabah yedide çalışmaya başlar', 'metin' => "Fesleğen’i bir aşçı ve bir pastacı birlikte açtı. Menüyü kısa tutuyoruz ki her tabağı her gün aynı özenle hazırlayabilelim.\n\nSebzeyi Antalya’daki küçük üreticilerden, unu taş değirmenden alıyoruz. Fesleğen ise arka bahçeden.", 'gorsel' => 'feslegen-1'],
+      ['tip' => 'metin-gorsel', 'ust' => 'Mutfak', 'h' => 'Makarnayı her sabah yedide yapmaya başlıyoruz', 'metin' => "Fesleğen’i bir aşçı ve bir pastacı birlikte açtı. Menüyü kısa tutuyoruz ki her tabağı her gün aynı özenle hazırlayabilelim.\n\nSebzeyi Antalya’daki küçük üreticilerden, unu taş değirmenden alıyoruz. Fesleğen ise arka bahçeden.", 'gorsel' => 'feslegen-1'],
       ['tip' => 'ozellikler', 'tema' => 'acik', 'baslik' => 'Neye önem veriyoruz', 'ogeler' => [['yaprak', 'Mevsim', 'Menü her ay değişir'], ['ates', 'Ev yapımı', 'Makarna, ekmek, tatlı'], ['kalp', 'Yerel üretici', 'Antalya’dan sebze ve peynir']]],
     ]],
     'ozel-gunler' => ['title' => 'Özel günler', 'bolumler' => [

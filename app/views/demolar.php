@@ -8,13 +8,13 @@ const DEMO_PAKETLER = [
   'kurumsal' => ['Kurumsal web sitesi', '20.000'],
   'dinamik' => ['Dinamik web sitesi', '30.000'],
 ];
-const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi'];
+const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul'];
 
 // Paket => sektör => adres. Restoran dinamik örneği ayrı dosyadadır (ornekler.php, /ornek/restoran).
 const DEMO_HARITA = [
-  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis'],
-  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis'],
-  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis'],
+  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv'],
+  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv'],
+  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji'],
 ];
 
 function demo_site(string $slug): ?array {
@@ -129,7 +129,7 @@ function d_bolum(array $s, array $b): string {
     case 'ozellikler':
       $li = '';
       foreach ($b['ogeler'] as [$ik, $ad, $acik]) $li .= '<li class="gor">' . d_ikon($ik) . '<div><b>' . esc($ad) . '</b>' . ($acik ? '<span>' . esc($acik) . '</span>' : '') . '</div></li>';
-      $ic = '<ul class="ozellikler">' . $li . '</ul>';
+      $ic = '<ul class="ozellikler">' . $li . '</ul>' . (!empty($b['dugme']) ? '<p class="ilan-tumu"><a class="dg dg-2" href="' . esc($b['dugme'][1]) . '">' . esc($b['dugme'][0]) . '</a></p>' : '');
       break;
     case 'galeri':
       $g = '';
@@ -163,6 +163,7 @@ function d_bolum(array $s, array $b): string {
       $ic = '<div class="yazilar" data-yazilar></div><noscript><p>Duyurular için JavaScript gerekir.</p></noscript>';
       break;
     case 'musaitlik': $ic = d_musaitlik($s); break;
+    case 'ilanlar': $ic = '<div class="ilan gor" data-ilanlar' . (!empty($b['sinir']) ? ' data-sinir="' . (int)$b['sinir'] . '"' : '') . '></div>' . (!empty($b['dugme']) ? '<p class="ilan-tumu"><a class="dg dg-2" href="' . esc($b['dugme'][1]) . '">' . esc($b['dugme'][0]) . '</a></p>' : ''); break;
     case 'randevu': $ic = d_randevu($s); break;
     case 'panel': $ic = '<div class="panel gor" data-panel-ui></div><p class="b-not">' . esc($b['not'] ?? '') . '</p>'; break;
     case 'html': $ic = $b['html']; break;
@@ -188,6 +189,16 @@ function d_form(array $f): string {
     . '<button class="dg" type="submit">' . esc($f['dugme'] ?? 'Gönder') . '</button><p class="f-sonuc" role="status" hidden></p></form>';
 }
 
+function d_araclar(): array { static $a = null; return $a ??= require APP_DIR . '/demolar/_araclar.php'; }
+function d_tl(int $n): string { return number_format($n, 0, ',', '.') . "\u{00A0}₺"; }
+// Statik araç kartları (tanıtım ve kurumsal örnekler)
+function d_arac_kartlari(array $idler, string $link = ''): array {
+  $out = [];
+  foreach (d_araclar() as $a) if (in_array($a['id'], $idler, true))
+    $out[] = ['ad' => $a['marka'] . ' ' . $a['model'], 'gorsel' => $a['gorsel'], 'etiket' => (string)$a['yil'], 'ozellik' => [number_format($a['km'], 0, ',', '.') . ' km', $a['yakit'], $a['vites']], 'fiyat' => d_tl($a['fiyat'])] + ($link ? ['link' => ['Bu araç için yazın', $link]] : []);
+  return $out;
+}
+
 /* ---------- Dinamik bileşenler (veri panelden gelir; örnekte tarayıcıda saklanır) ---------- */
 function d_musaitlik(array $s): string {
   return '<div class="musait gor" data-musait><form class="m-ara" data-m-ara><label><span>Giriş</span><input type="date" name="giris" required></label><label><span>Çıkış</span><input type="date" name="cikis" required></label>'
@@ -195,7 +206,7 @@ function d_musaitlik(array $s): string {
     . '<div class="m-sonuc" data-m-sonuc aria-live="polite"></div></div>';
 }
 function d_randevu(array $s): string {
-  return '<div class="randevu gor" data-randevu><div class="r-adim"><h3>1. İşlem</h3><div class="r-secim" data-r-islem></div></div>'
+  return '<div class="randevu gor" data-randevu><div class="r-adim"><h3>1. ' . esc($s['veri']['randevuEtiket'] ?? 'İşlem') . '</h3><div class="r-secim" data-r-islem></div></div>'
     . '<div class="r-adim"><h3>2. Gün</h3><div class="r-gunler" data-r-gun></div></div><div class="r-adim"><h3>3. Saat</h3><div class="r-saatler" data-r-saat><p class="r-bos">Önce bir gün seçin.</p></div></div>'
     . '<form class="r-form" data-r-form hidden><h3>4. Bilgileriniz</h3><div class="f-izgara"><label class="f-yarim"><span>Adınız soyadınız</span><input name="ad" required autocomplete="name"></label><label class="f-yarim"><span>Telefon</span><input name="tel" type="tel" required inputmode="tel"></label></div>'
     . '<p class="r-ozet" data-r-ozet></p><label class="f-onay"><input type="checkbox" required> <span>Kişisel verilerimin randevu için işlenmesini kabul ediyorum.</span></label><button class="dg" type="submit">Randevuyu onaylayın</button></form><div class="r-tamam" data-r-tamam hidden></div></div>';
@@ -235,6 +246,15 @@ function demo_sayfa(string $slug, string $sayfa = ''): ?string {
   $robot = '<meta name="robots" content="noindex, follow">';
   $tema = esc($s['renk']);
   $seritUrl = '/fiyatlar';
+  $asistan = '';
+  if (!empty($s['asistan'])) {
+    [$aBas, $aSecenek] = $s['asistan'];
+    $cfg = esc(js_json(['demo' => $slug, 'selam' => $aBas, 'cipler' => $aSecenek, 'acik' => chat_on()]));
+    $asistan = '<div class="asis" data-asis data-cfg="' . $cfg . '"><button type="button" class="asis-ac" data-asis-ac aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm4 6.2a1.3 1.3 0 1 0 0 .1Zm4 0a1.3 1.3 0 1 0 0 .1Zm4 0a1.3 1.3 0 1 0 0 .1Z"/></svg><span>Asistan</span></button>'
+      . '<section class="asis-panel" data-asis-panel hidden aria-label="Site asistanı"><header><span class="asis-logo">' . esc(mb_substr($s['ad'], 0, 1)) . '</span><div><b>' . esc($s['ad']) . '</b><small><i></i>Çevrimiçi · yapay zekâ asistanı</small></div><button type="button" data-asis-kapat aria-label="Kapat">×</button></header>'
+      . '<div class="asis-log" data-asis-log aria-live="polite"></div><div class="asis-cip" data-asis-cip></div><form data-asis-form><input type="text" maxlength="400" placeholder="Mesajınızı yazın…" aria-label="Mesaj" autocomplete="off"><button type="submit" aria-label="Gönder">→</button></form>'
+      . '<p class="asis-alt">Örnek asistan · Mesajlar işletmeye gönderilmez</p></section></div>';
+  }
   $seritEk = isset($sayfalar['panel']) ? '<a href="' . d_url($s, 'panel') . '">Yönetim paneli</a>' : '';
   $govdeCls = 'paket-' . $s['paket'] . ' sektor-' . $s['sektor'] . ($tek ? ' tek' : '');
 
@@ -273,6 +293,7 @@ $govde
   $altNav
   <p class="alt-imza"><span>© 2026 {$s['ad']}</span><span>Web sitesi: <a href="/">Alfalen</a></span></p>
 </footer>
+$asistan
 <div class="toast" data-toast role="status" hidden></div>
 $veri
 <script src="/js/demo.js?v=$V" defer></script>

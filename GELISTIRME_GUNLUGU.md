@@ -4,12 +4,32 @@
 
 ---
 
+## Aşama 10 – Net görseller, site içi asistan, otomotiv/hastane/okul örnekleri, SEO hizmeti, Örnek siteler menüsü (13.12.2026)
+**İstek:** Cem: örnek sitelerdeki bulanık fotoğrafları ve gereksiz boşlukları düzelt, metinleri müşteri gözüyle kontrol et ("Makarnamız her sabah burada açılıyor" gibi anlamsız cümleler olmasın). Dinamik web sitesinde site içi yapay zekâ asistanı olsun (sağ altta simge) ve Fiyatlar'da "Site içi yapay zekâ asistanı hediye" satırı eklensin. Örneklere otomotiv (Balkar benzeri) üç paket yapısında eklensin; Fiyatlar'da dinamik paketin Otomotiv bağlantısının üstüne gelince sahibinden.com mağazasıyla otomatik senkronizasyon yapan Chrome eklentisinin dahil olduğu yazsın.
+
+**Yapılanlar:**
+- Örnek sitelerdeki küçük fotoğraflar (eskiden tek görselin dörde bölünmesiyle üretiliyordu, bulanıktı) tek tek, tam boyutta yeniden üretildi.
+- Galeri ızgarası 3, 4 ve 6 görselde boşluk bırakmayacak şekilde yeniden düzenlendi; görselsiz sayfa başlıklarının altındaki ve aynı zeminli ardışık bölümler arasındaki fazla boşluk kaldırıldı. Mobil menü paneli artık saydam değil; mobilde kapak yazıları koyu geçişle okunaklı.
+- Metin düzeltmeleri: Fesleğen ("Makarnamızı her sabah kendimiz yapıyoruz", "Menüden üç klasik"), Çınaraltı ("Kıymayı zırhla çekiyor, şişe elle sarıyoruz").
+- Site içi yapay zekâ asistanı: Lavanta Koy, Lumen ve Atlas Otomotiv'de sağ altta. Sitenin kendi sayfalarını ve paneldeki güncel bilgileri (oda fiyatları, çalışma saatleri, ilanlar) bilir; ad ve telefon alınca talep kartı gösterir. Örnek asistan Pupa ile aynı aylık tavanı ve sınırları kullanır.
+- Fiyatlar: dinamik pakete "Site içi yapay zekâ asistanı hediye" satırı; SSS, ek hizmet notu ve açıklamalar "tanıtım ve kurumsal pakete +5.000 TL + KDV, dinamik pakette hediye" olarak tutarlı hâle getirildi (7 dil).
+- Otomotiv örnekleri: Liman Otomotiv (tanıtım, tek sayfa), Toros Otomotiv (kurumsal; araçlar, aracınızı satın formu, hizmetler), Atlas Otomotiv (dinamik; marka/kasa/yakıt/vites/fiyat filtreli ilanlar, araç ayrıntı penceresi, aracınızı satın, yönetim paneli ve sahibinden.com senkron kutusu, asistan).
+- Hastane örneği (dinamik): Ladin Hastanesi. Asistan hastanın şikâyetine göre poliklinik önerir, randevu talebi alır; teşhis koymaz, ilaç önermez, acil belirtilerde 112’ye ve acil servise yönlendirir. Online randevu (poliklinik/gün/saat), bölümler, hasta rehberi, duyurular, panel.
+- Okul örneği (dinamik): Pruva Koleji (yapı olarak Yükseliş'in sitesinden esinlenildi, isim ve içerik kurgusal). Asistan velilerin kademe, ders saati, servis, yemek, kulüp, bursluluk sınavı ve ön kayıt sorularını okulun bilgileriyle yanıtlar; panelden eklenen duyuruyu da bilir. Ön kayıt formu, kulüpler, duyurular.
+- SEO kurulumu hizmeti: Hizmetler'e (yapılan işler madde madde), Fiyatlar ek hizmetlere 2.000 TL + KDV, SSS'ye ve iletişim formu konularına eklendi; sıralama garantisi verilmediği açıkça yazıyor.
+- Üst menüye "Örnek siteler" sekmesi; Referanslar'daki örnek site kutusu kaldırıldı; Hizmetler (web sitesi), ana sayfa fiyat bölümü ve Fiyatlar'dan örnek sitelere bağlantı. Menü 1240 px altında hamburger menüye geçiyor (7 dilde taşma olmasın diye); Arapçada dil düğmesi doğru tarafta.
+- Fiyatlar sayfasında dinamik paketin Otomotiv bağlantısında sahibinden.com Chrome eklentisi açıklaması (fareyle üstüne gelince/klavye odağında). `/ornek-siteler` 4 sütun; asistan bilgi kaynağı güncellendi.
+
+**Değişen dosyalar:** app/views/layout.php, js/site.js, app/demolar/(ladin-hastanesi, pruva-koleji), css/demo/(ladin-hastanesi|pruva-koleji).css, app/views/demolar.php, app/views/pages.php, app/views/ornekler.php, app/lib/ornek.php, app/router.php, app/demolar/(fesleğen, çınaraltı, lavanta, lumen, liman-otomotiv, toros-otomotiv, atlas-otomotiv, _araclar.php), css/demo/ortak.css, css/demo/(liman|toros|atlas)-otomotiv.css, css/site.css, js/demo.js, images/demo/*, app/locales/*.json, .gitignore, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Bilgisayarda: üç otomotiv sitesi masaüstü ve mobil; ilan filtresi, ayrıntı penceresi, hastane randevusu ve okul duyuru paneli, panelde fiyat/satıldı değişikliğinin listeye ve asistana yansıması; asistan sahte API ile (Lavanta, Lumen, Atlas); Fiyatlar ipucu; çeviri denetimi 7 dilde 0 eksik.
+
 ## Aşama 9 – Örnek sitelerde iletişim bölümü: yazılar solda, harita sağda (13.12.2026)
 **İstek:** Cem: "Yer sorun", "Masa ayırtın" gibi iletişim bölümlerinde harita aşağı kaymış görünüyor; yazılar solda, harita sağda, dikeyde ortalı olsun.
 
 **Yapılanlar:** Formsuz iletişim bölümlerinde başlık ve açıklama sol sütuna alındı; sol sütun ve harita yan yana, dikeyde ortalı. Harita yüksekliği sabitlendi (masaüstü 320–440 px, mobil 300 px). Mobilde tek sütun: yazılar üstte, harita altta. Formlu iletişim sayfaları (kurumsal/dinamik) değişmedi.
 
-**Değişen dosyalar:** app/views/demolar.php, css/demo/ortak.css, GELISTIRME_GUNLUGU.md
+**Değişen dosyalar:** app/views/layout.php, js/site.js, app/demolar/(ladin-hastanesi, pruva-koleji), css/demo/(ladin-hastanesi|pruva-koleji).css, app/views/demolar.php, css/demo/ortak.css, GELISTIRME_GUNLUGU.md
 
 **Test durumu:** Sardunya ve Çınaraltı masaüstünde, Nane mobilde (390 px) kontrol edildi.
 

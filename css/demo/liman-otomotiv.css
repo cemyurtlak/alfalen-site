@@ -1,0 +1,26 @@
+/* Liman Otomotiv: lacivert, sinyal sarısı; kalın, sıkı grotesk başlıklar */
+:root{
+  --zemin:#ffffff; --zemin-2:#f2f4f7; --metin:#0d1b2a; --soluk:#566273; --cizgi:#e1e5ec;
+  --vurgu:#ffc93c; --vurgu-metin:#0d1b2a; --koyu:#0d1b2a; --koyu-metin:#eef2f7; --koyu-soluk:#a3afbf;
+  --baslik:"Inter Tight",system-ui,sans-serif; --govde:"Manrope",system-ui,sans-serif; --baslik-agirlik:800; --baslik-izleme:-.02em;
+  --r:10px; --r-dg:8px;
+}
+.logo-yazi{display:flex;flex-direction:column;line-height:.9}
+.logo-yazi b{font:900 1.55rem/1 var(--baslik);letter-spacing:-.02em;color:var(--metin);border-bottom:4px solid var(--vurgu);padding-bottom:2px}
+.logo-yazi small{font:600 .7rem var(--govde);letter-spacing:.18em;color:var(--soluk);margin-top:.35rem;text-transform:uppercase}
+.alt .logo-yazi b{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.4vw,5.4rem)}
+.b-kahraman h1 em{font-style:normal;color:var(--vurgu)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(13,27,42,.88) 0%,rgba(13,27,42,.55) 45%,rgba(13,27,42,.1) 80%)}
+.ust-yazi{color:#b58300}
+.b-kahraman .ust-yazi{color:var(--vurgu)}
+.kt{border:1px solid var(--cizgi)}
+.kt-gorsel{aspect-ratio:3/2}
+.kt h3{font-size:1.2rem;font-weight:700;letter-spacing:-.02em}
+.kt-fiyat{font-size:1.3rem;font-family:var(--baslik);font-weight:800}
+.kt-link{color:var(--metin);text-decoration-color:var(--vurgu);text-decoration-thickness:3px}
+.ozellikler .ikon,.il-satir .ikon{color:#d9a100}
+.tikli li::before{border-color:#d9a100}
+.mg-gorsel>img:first-child{border-radius:10px}
+.dg-2{color:var(--metin)}
+.b-kahraman .dg-2{color:#fff}

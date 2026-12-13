@@ -4,6 +4,8 @@
 const HIZMETLER = [
   ['web', 'Kurumsal web sitesi', 'Mobil uyumlu, hızlı açılan, Google’da bulunabilir bir site. İsterseniz birden çok dilde.',
     ['Telefonda ve bilgisayarda kusursuz görünüm', 'Google için temel arama motoru ayarları ve site haritası', 'İletişim formu ve WhatsApp butonları', 'İsteğe bağlı çok dilli yapı (Türkçe, İngilizce, Rusça, Almanca…)']],
+  ['seo', 'SEO kurulumu', 'Sitenizin Google’da doğru taranması ve bulunabilmesi için gereken teknik ve içerik ayarlarını yapıyoruz. Sıralama garantisi vermiyoruz; yaptığımız her işi ve ilk sonuçları raporluyoruz.',
+    ['Google Search Console kurulumu, site haritası gönderimi ve dizin kontrolü', 'Her sayfaya başlık, açıklama ve paylaşım önizlemesi', 'Hız, mobil uyum ve yapılandırılmış veri (schema) düzenlemesi', 'Google İşletme Profili ve yerel arama ayarları', 'Çok dilli sitelerde dil etiketleri (hreflang)', 'Kurulumdan sonra gösterim, tıklama ve arama sözcükleri raporu']],
   ['ozel', 'Size özel yazılım', 'Hazır programların yetmediği yerde ihtiyacınızı dinliyor, işletmenize özel yazılımı sıfırdan geliştiriyoruz.',
     ['Randevu, rezervasyon, sipariş ve stok takibi', 'Müşteri ve talep yönetimi, raporlama ekranları', 'Mevcut programlarınızla bağlantı (entegrasyon)', 'Web, tablet ve telefondan kullanılabilir paneller']],
   ['wa', 'WhatsApp yapay zekâ asistanı', 'İşletmenizin WhatsApp hattına yazanlara gece gündüz ilk cevabı veren dijital asistan.',
@@ -36,7 +38,7 @@ const SITE_HARITASI = [
   '/hakkimizda' => [['views/pages.php'], '0.7'],
   '/iletisim' => [['views/pages.php'], '0.7'],
 ];
-const FORM_KONULAR = ['Web sitesi', 'Özel yazılım talebi', 'WhatsApp asistanı', 'Site sohbet asistanı', 'Otomasyon / panel', 'Sosyal medya danışmanlığı', 'Eğitici oyun tasarımı', 'Proje ve yarışma danışmanlığı', 'Diğer'];
+const FORM_KONULAR = ['Web sitesi', 'SEO kurulumu', 'Özel yazılım talebi', 'WhatsApp asistanı', 'Site sohbet asistanı', 'Otomasyon / panel', 'Sosyal medya danışmanlığı', 'Eğitici oyun tasarımı', 'Proje ve yarışma danışmanlığı', 'Diğer'];
 
 const REFERANSLAR = [
   ['Aynur Tümen', 'Aile dizimi ve konstelasyon', 'https://www.aynurtumen.com.tr', 'aynurtumen.com.tr',
@@ -55,11 +57,12 @@ const SURECLER = [
 ];
 
 const SSS = [
-  ['Bir web sitesinin fiyatı ne kadar?', 'Başlangıç fiyatları: tanıtım sayfası 10.000 TL + KDV, kurumsal site 20.000 TL + KDV, dinamik site 30.000 TL + KDV; yapay zekâ asistanı +5.000 TL + KDV. Kesin fiyatı kısa bir görüşmeden sonra yazılı teklif olarak veriyoruz.'],
+  ['Bir web sitesinin fiyatı ne kadar?', 'Başlangıç fiyatları: tanıtım sayfası 10.000 TL + KDV, kurumsal site 20.000 TL + KDV, dinamik site 30.000 TL + KDV. Site içi yapay zekâ asistanı tanıtım ve kurumsal pakete +5.000 TL + KDV, dinamik pakette hediye. Kesin fiyatı kısa bir görüşmeden sonra yazılı teklif olarak veriyoruz.'],
   ['Alan adı ve barındırma kimin adına olur?', 'Alan adı işletmenizin adına kaydedilir. Barındırmayı isterseniz biz yönetiriz, isterseniz kendi hesabınızda kurarız.'],
   ['Yapay zekâ asistanı yanlış bilgi verir mi?', 'Asistan yalnızca sizin verdiğiniz bilgilere dayanır. Bilmediği bir konu ya da kayıt, ödeme gibi önemli bir adım olduğunda konuşmayı size aktarır.'],
   ['Sitede değişiklik yapmak istersem ne olur?', 'Değişiklik isteğinizi WhatsApp’tan iletmeniz yeterli. Panel kurduğumuz sitelerde içerikleri kendiniz de güncelleyebilirsiniz.'],
   ['Hazır bir programda olmayan bir şey istiyorum, yapabilir misiniz?', 'Evet. İhtiyacınızı dinleyip işletmenize özel yazılım geliştiriyoruz. Önce ne istediğinizi kısaca yazın; inceleyip size yol haritası ve teklifle dönelim.'],
+  ['SEO yapıyor musunuz? Google’da ilk sıraya çıkar mıyım?', 'SEO kurulumu 2.000 TL + KDV: Search Console ve site haritası, sayfa başlık ve açıklamaları, hız ve mobil uyum, yapılandırılmış veri, Google İşletme Profili ve yerel arama ayarlarını yapıyor, sonra gösterim ve tıklamaları raporluyoruz. Sıralamayı Google belirlediği için kimse ilk sırayı garanti edemez; biz yaptığımız işi ve sonuçları açıkça gösteririz.'],
   ['Mevcut sitemi yenileyebilir misiniz?', 'Evet. Eski sitenizdeki içerikleri ve Google’daki adreslerinizi koruyarak yeni siteye taşıyoruz.'],
 ];
 
@@ -72,6 +75,7 @@ function hizmet_ikon(string $k): string {
     'oto' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
     'bakim' => '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
     'sosyal' => '<path d="M3 20h18"/><path d="m5 15 4-4 3 3 7-7"/><path d="M15 7h4v4"/>',
+    'seo' => '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6M8 11.5l2 2 3.5-4"/>',
     'oyun' => '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="14" r=".9"/>',
     'danis' => '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
   ][$k] ?? '';
@@ -114,11 +118,12 @@ HTML;
 const FIYATLAR = [
   ['Tanıtım sayfası', '10.000', 'Tek sayfada işletmenizi, hizmetlerinizi ve iletişim bilgilerinizi anlatan, mobil uyumlu site.', ['Tek sayfa, mobil uyumlu tasarım', 'WhatsApp ve arama düğmeleri', 'Google harita ve temel arama motoru ayarları', 'İlk yıl alan adı ve barındırma dahil', 'Teslim: yaklaşık 1 hafta']],
   ['Kurumsal web sitesi', '20.000', 'Hizmetler, hakkımızda, galeri ve iletişim gibi bölümleri olan çok sayfalı site.', ['5–8 sayfaya kadar', 'İletişim formu, bildirimi WhatsApp’ınıza gelir', 'Hız ve arama motoru ayarları', 'İlk yıl alan adı ve barındırma dahil', 'Teslim: 2–3 hafta']],
-  ['Dinamik web sitesi', '30.000', 'İçeriği panelden ya da otomatik olarak güncellenen site; ilan, ürün, etkinlik gibi sık değişen bilgiler için.', ['Yönetim paneli ya da otomatik içerik aktarımı', 'Kurumsal sitedeki her şey', 'Talep ve kayıt takibi', 'İlk yıl alan adı ve barındırma dahil', 'Teslim: 3–5 hafta']],
+  ['Dinamik web sitesi', '30.000', 'İçeriği panelden ya da otomatik olarak güncellenen site; ilan, ürün, etkinlik gibi sık değişen bilgiler için.', ['Yönetim paneli ya da otomatik içerik aktarımı', 'Kurumsal sitedeki her şey', 'Site içi yapay zekâ asistanı hediye', 'Talep ve kayıt takibi', 'İlk yıl alan adı ve barındırma dahil', 'Teslim: 3–5 hafta']],
 ];
 const FIYAT_EK = [
-  ['Site içi yapay zekâ asistanı', '+5.000 TL + KDV', 'Ziyaretçi sorularını 7/24 yanıtlar, iletişim bilgisini alıp size iletir. Mevcut sitenize de eklenebilir.'],
+  ['Site içi yapay zekâ asistanı', '+5.000 TL + KDV', 'Ziyaretçi sorularını 7/24 yanıtlar, iletişim bilgisini alıp size iletir. Dinamik web sitesi paketinde hediyedir; mevcut sitenize de eklenebilir.'],
   ['WhatsApp yapay zekâ asistanı', '+7.500 TL + KDV', 'WhatsApp hattınızda ilk cevabı verir, önemli konuşmaları size aktarır. Meta kurulumu dahil.'],
+  ['SEO kurulumu', '2.000 TL + KDV', 'Search Console kurulumu ve site haritası, her sayfaya başlık ve açıklama, hız ve mobil uyum, yapılandırılmış veri, Google İşletme Profili ve yerel arama ayarları, kurulum sonrası rapor. Her pakette temel ayarlar zaten vardır; SEO kurulumu bunların üzerine yapılır, mevcut sitenize de yapılabilir. Google sıralaması için garanti verilmez.'],
   ['Ek dil', '+3.000 TL + KDV / dil', 'İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.'],
   ['Yapay zekâ ve WhatsApp kullanım ücretleri', 'Aracısız', 'Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.'],
   ['Barındırma ve bakım (2. yıldan itibaren)', '4.000 TL + KDV / yıl', 'İlk yıl paket fiyatına dahildir, ayrıca ödeme yapılmaz. Sonraki yıllarda alan adı, barındırma, SSL, yedekleme ve küçük güncellemeler.'],
@@ -131,20 +136,23 @@ function fiyat_bolum(bool $sayfa = false): string {
   foreach (FIYATLAR as $i => [$ad, $tl, $ozet, $madde]) {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $madde));
     $orn = '';
-    foreach ($ornek[$paketAnahtar[$i]] ?? [] as [$sektor, $sAd, $url]) $orn .= '<a href="@@' . $url . '" target="_blank" rel="noopener">' . esc(DEMO_SEKTORLER[$sektor]) . '</a>';
+    foreach ($ornek[$paketAnahtar[$i]] ?? [] as [$sektor, $sAd, $url]) {
+      $ipucu = ($paketAnahtar[$i] === 'dinamik' && $sektor === 'otomotiv') ? '<span class="ipucu" role="tooltip">sahibinden.com’daki mağazanızla otomatik senkronizasyon yapan Chrome eklentisi dahil</span>' : '';
+      $orn .= '<a href="@@' . $url . '" target="_blank" rel="noopener"' . ($ipucu ? ' class="ipuclu"' : '') . '>' . esc(DEMO_SEKTORLER[$sektor]) . $ipucu . '</a>';
+    }
     $kart .= '<article class="paket' . ($i === 2 ? ' paket-one' : '') . '">' . ($i === 2 ? '<span class="paket-rozet">En çok tercih edilen</span>' : '')
       . '<h3>' . esc($ad) . '</h3><p class="paket-fiyat"><b>' . esc($tl) . ' TL + KDV</b><span>başlangıç fiyatı</span></p><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul>' . ($orn ? '<div class="paket-ornek"><span>Örnek tasarımlar</span><div>' . $orn . '</div></div>' : '') . '</article>';
   }
   $ek = '';
   foreach (FIYAT_EK as [$ad, $tl, $not]) $ek .= '<li><div><b>' . esc($ad) . '</b><span>' . esc($not) . '</span></div><strong>' . esc($tl) . '</strong></li>';
   $bas = $sayfa ? '' : '<div class="blok-bas"><h2>Şeffaf başlangıç fiyatları</h2><p class="lead">Ne kadar harcayacağınızı baştan bilin. Kesin fiyatı ön görüşmeden sonra yazılı olarak iletiyoruz.</p></div>';
-  $alt = $sayfa ? '' : '<p class="fiyat-ai"><b>+ Yapay zekâ asistanı:</b> her pakete ya da mevcut sitenize +5.000 TL + KDV</p><p class="blok-alt"><a href="/fiyatlar">Tüm fiyatları ve ek hizmetleri görün</a></p>';
+  $alt = $sayfa ? '' : '<p class="fiyat-ai"><b>+ Yapay zekâ asistanı:</b> tanıtım ve kurumsal pakete ya da mevcut sitenize +5.000 TL + KDV, dinamik pakette hediye</p><p class="blok-alt"><a href="/fiyatlar">Tüm fiyatları ve ek hizmetleri görün</a> · <a href="/ornek-siteler">Örnek sitelere bakın</a></p>';
   $ekler = $sayfa ? '<h2 class="ek-bas">Ek hizmetler</h2><ul class="ek-liste">' . $ek . '</ul>' : '';
-  return $bas . '<div class="paketler">' . $kart . '</div>' . $ekler . '<p class="fiyat-not">' . esc(FIYAT_NOT) . '</p>' . $alt;
+  return $bas . '<div class="paketler">' . $kart . '</div>' . ($sayfa ? '<p class="blok-alt"><a href="/ornek-siteler">Örnek sitelere bakın</a></p>' : '') . $ekler . '<p class="fiyat-not">' . esc(FIYAT_NOT) . '</p>' . $alt;
 }
 
 function page_fiyatlar(): string {
-  return layout(['path' => '/fiyatlar', 'title' => 'Web Sitesi Fiyatları ve Paketler', 'description' => 'Web sitesi başlangıç fiyatları: tanıtım sayfası 10.000 TL + KDV, kurumsal web sitesi 20.000 TL + KDV, dinamik site 30.000 TL + KDV. İlk yıl alan adı ve barındırma dahil; yapay zekâ asistanı +5.000 TL + KDV.',
+  return layout(['path' => '/fiyatlar', 'title' => 'Web Sitesi Fiyatları ve Paketler', 'description' => 'Web sitesi başlangıç fiyatları: tanıtım sayfası 10.000 TL + KDV, kurumsal web sitesi 20.000 TL + KDV, dinamik site 30.000 TL + KDV. İlk yıl alan adı ve barındırma dahil; yapay zekâ asistanı +5.000 TL + KDV, dinamik pakette hediye.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Web sitesi fiyatları</h1><p class="lead">Başlangıç fiyatlarımız aşağıda. Kesin fiyatı ön görüşmeden sonra yazılı teklif olarak iletiyoruz.</p></div></section>'
       . '<section class="blok"><div class="wrap">' . fiyat_bolum(true) . '</div></section>' . cta_bant('Size uygun paketi birlikte seçelim')]);
 }
@@ -323,7 +331,8 @@ function page_hizmetler(): string {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $maddeler));
     $git = ['wa' => '/whatsapp-asistani', 'danis' => '/proje-danismanligi', 'sosyal' => '/sosyal-medya-danismanligi', 'oyun' => '/egitici-oyun-tasarimi'][$k] ?? '';
     $out .= '<article class="hz-detay" id="' . $k . '">' . hizmet_ikon($k) . '<div><h2>' . esc($ad) . '</h2><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul>'
-      . ($git ? '<p class="hz-git"><a href="' . $git . '">Ayrıntılı bilgi</a></p>' : '') . '</div></article>';
+      . ($git ? '<p class="hz-git"><a href="' . $git . '">Ayrıntılı bilgi</a></p>' : '')
+      . ($k === 'web' ? '<p class="hz-git"><a href="/ornek-siteler">Örnek sitelere bakın</a> · <a href="/fiyatlar">Fiyatlar</a></p>' : '') . '</div></article>';
   }
   return layout(['path' => '/hizmetler', 'title' => 'Web Tasarım, Özel Yazılım ve Yapay Zekâ Hizmetleri', 'description' => 'Kurumsal web sitesi tasarımı, işletmeye özel yazılım, WhatsApp yapay zekâ asistanı (chatbot), site içi sohbet asistanı, otomasyon, alan adı ve barındırma; sosyal medya danışmanlığı; eğitici oyun tasarımı; TÜBİTAK ve TEKNOFEST proje danışmanlığı.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Web tasarım ve yazılım hizmetleri</h1><p class="lead">İşletmenize göre seçin, birlikte kuralım. Her hizmeti ayrı ayrı ya da birlikte alabilirsiniz. Fiyat, seçtiğiniz kapsama göre netleşir.</p></div></section>'
@@ -333,7 +342,7 @@ function page_hizmetler(): string {
 function page_referanslar(): string {
   return layout(['path' => '/referanslar', 'title' => 'Referanslar ve Örnek Web Siteleri', 'description' => 'Alfalen’in yaptığı, yayındaki web siteleri: çok dilli kurumsal siteler, WhatsApp yapay zekâ asistanı, ilan aktarımı ve yönetim paneli örnekleri.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Yayındaki işlerimiz</h1><p class="lead">Kurduğumuz siteleri bizzat ziyaret edip deneyebilirsiniz.</p></div></section>'
-      . '<section class="blok"><div class="wrap">' . ref_vitrin() . '<p class="ornek-yonlendir"><b>Kendi sektörünüzde nasıl görünür?</b> Restoran örneğimizde menüyü gezip yapay zekâ asistanıyla sipariş vermeyi ya da masa ayırtmayı kendiniz deneyebilirsiniz. <a href="/ornek-siteler">Örnek sitelere bakın</a></p></div></section>' . cta_bant()]);
+      . '<section class="blok"><div class="wrap">' . ref_vitrin() . '</div></section>' . cta_bant()]);
 }
 
 function page_iletisim(?bool $ok = null, string $err = '', array $b = []): string {
@@ -410,7 +419,7 @@ function bilgi_body(): string {
   foreach (HIZMETLER as [$k, $ad, $ozet, $m]) $h .= '<h3>' . esc($ad) . '</h3><p>' . esc($ozet) . '</p><ul>' . implode('', array_map(fn($x) => '<li>' . esc($x) . '</li>', $m)) . '</ul>';
   $h .= '<h2>Referanslar</h2>';
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
-  $h .= '<h2>Örnek siteler</h2><p>Alfalen her fiyat paketi için otel, restoran ve diş hekimi örnek siteleri hazırladı (örnek işletmelerdir, gerçek müşteri değildir; referans olarak sunma). Hepsi alfalen.com/ornek-siteler sayfasında ve Fiyatlar sayfasında her paketin altında “Örnek tasarımlar” olarak yer alır. Tanıtım sayfası (10.000 TL + KDV): Sardunya Pansiyon, Çınaraltı Ocakbaşı, Nane Diş Muayenehanesi. Kurumsal web sitesi (20.000 TL + KDV): Kordon Butik Otel, Fesleğen Bistro, Mavi Lale Ağız ve Diş Sağlığı Polikliniği. Dinamik web sitesi (30.000 TL + KDV): Lavanta Koy Otel (online müsaitlik ve fiyat, yönetim paneli), Pupa Balık &amp; Meze (yapay zekâ asistanıyla masadan sipariş ve rezervasyon), Lumen Diş Kliniği (online randevu, duyurular, yönetim paneli).</p>';
+  $h .= '<h2>Örnek siteler</h2><p>Alfalen her fiyat paketi için otel, restoran, diş hekimi ve otomotiv örnek siteleri, dinamik paket için ayrıca hastane ve okul örnekleri hazırladı (örnek işletmelerdir, gerçek müşteri değildir; referans olarak sunma). Hepsi alfalen.com/ornek-siteler sayfasında ve Fiyatlar sayfasında her paketin altında “Örnek tasarımlar” olarak yer alır. Tanıtım sayfası (10.000 TL + KDV): Sardunya Pansiyon, Çınaraltı Ocakbaşı, Nane Diş Muayenehanesi, Liman Otomotiv. Kurumsal web sitesi (20.000 TL + KDV): Kordon Butik Otel, Fesleğen Bistro, Mavi Lale Ağız ve Diş Sağlığı Polikliniği, Toros Otomotiv (aracınızı satın formu). Dinamik web sitesi (30.000 TL + KDV, site içi yapay zekâ asistanı hediye): Lavanta Koy Otel (online müsaitlik ve fiyat, yönetim paneli), Pupa Balık &amp; Meze (asistanla masadan sipariş ve rezervasyon), Lumen Diş Kliniği (online randevu, duyurular, yönetim paneli), Atlas Otomotiv (filtrelenebilir ilanlar, sahibinden.com mağazasıyla otomatik eşitleme yapan Chrome eklentisi, yönetim paneli), Ladin Hastanesi (hasta şikâyetini anlatınca asistan uygun polikliniği önerir ve randevu talebi alır; teşhis koymaz, acil belirtilerde 112’ye yönlendirir; online randevu, yönetim paneli), Pruva Koleji (okul sitesi; asistan velilerin kademe, servis, yemek, kulüp, bursluluk sınavı ve ön kayıt sorularını okulun bilgileriyle yanıtlar; duyurular panelden). Dinamik örneklerin hepsinde sağ altta yapay zekâ asistanı var.</p>';
   $h .= '<h2>Çalışma süreci</h2><ol>' . implode('', array_map(fn($x) => '<li>' . esc($x[0]) . ': ' . esc($x[1]) . '</li>', SURECLER)) . '</ol>';
   $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, SOSYAL_SSS, OYUN_SSS, DANIS_SSS)));
   $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Sosyal medya danışmanlığı: alfalen.com/sosyal-medya-danismanligi · Eğitici oyun tasarımı: alfalen.com/egitici-oyun-tasarimi · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';

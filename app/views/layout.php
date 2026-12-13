@@ -8,7 +8,7 @@ function asset_version(): string {
   return $v = base_convert((string)$m, 10, 36); // dosya değişince tarayıcı yeni sürümü alır
 }
 
-const NAV = [['/', 'Ana sayfa'], ['/hizmetler', 'Hizmetler'], ['/fiyatlar', 'Fiyatlar'], ['/referanslar', 'Referanslar'], ['/hakkimizda', 'Hakkımızda'], ['/iletisim', 'İletişim']];
+const NAV = [['/', 'Ana sayfa'], ['/hizmetler', 'Hizmetler'], ['/fiyatlar', 'Fiyatlar'], ['/ornek-siteler', 'Örnek siteler'], ['/referanslar', 'Referanslar'], ['/hakkimizda', 'Hakkımızda'], ['/iletisim', 'İletişim']];
 
 function logo_h(string $cls = ''): string {
   return '<a class="logo ' . $cls . '" href="/" aria-label="Alfalen ana sayfa"><img src="/images/alfa.webp" width="48" height="36" alt=""><span>alfalen</span></a>';
