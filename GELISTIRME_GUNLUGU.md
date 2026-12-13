@@ -4,6 +4,18 @@
 
 ---
 
+## Aşama 12 – Güzellik merkezi örnekleri (14.12.2026)
+**İstek:** Cem: örnek sitelere güzellik merkezi ekle (epilasyon vb. her şey dahil).
+
+**Yapılanlar:**
+- Tanıtım: Nar Çiçeği Güzellik Salonu (tek sayfa; hizmetler, sekmeli fiyat listesi, iletişim). Kurumsal: Selvi Güzellik Merkezi (ana sayfa, hizmetler, fiyatlar, hakkımızda, galeri, randevu formlu iletişim). Dinamik: Lal Güzellik Merkezi (online randevu, telefon numarasıyla seans paketi takibi, ay sonuna geri sayan kampanya kutusu, panelden kampanya ekleme, yapay zekâ asistanı).
+- Lazer epilasyon ve tıbbi işlemler örneklere konmadı: güzellik salonlarında lazer epilasyon mevzuat açısından yasak/tartışmalı. Asistan bu sorularda hekime yönlendirir, cilt hastalığı ya da ilaç tavsiyesi vermez.
+- Görseller Gemini'de üretildi (insan yüzü yok). Fiyatlar sayfasında her pakete "Güzellik merkezi" bağlantısı, /ornek-siteler metinleri (7 dil) ve asistan bilgisi güncellendi.
+
+**Değişen dosyalar:** app/demolar/(nar-cicegi-guzellik, selvi-guzellik, lal-guzellik).php, css/demo/(aynı adlar).css, app/views/demolar.php, app/views/ornekler.php, app/views/pages.php, app/lib/ornek.php, js/demo.js, app/locales/*.json, images/demo/(nar|selvi|lal)-kahraman, guzel-1..6, kart-*.webp, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Bilgisayarda üç site masaüstü ve telefon; panelden kampanya ekleme → ana sayfa kampanyası ve asistan bilgisi; seans takibi; randevu ekranında "Hizmet" adımı; çeviri denetimi 7 dilde 0 eksik.
+
 ## Aşama 11 – Ana sayfa açılış videosu (13.12.2026)
 **İstek:** Cem: ana sayfanın açılışı için mükemmel ve etkileyici bir video hazırla.
 

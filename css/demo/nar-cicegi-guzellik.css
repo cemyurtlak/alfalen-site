@@ -1,0 +1,18 @@
+/* Nar Çiçeği: nar kırmızısı, krem, kiremit; Instrument Serif başlık, Manrope metin */
+:root{
+  --zemin:#fbf6f1; --zemin-2:#f3e9e1; --metin:#2c1a1a; --soluk:#6f5a55; --cizgi:#ead9cf;
+  --vurgu:#8f2430; --vurgu-metin:#fff; --koyu:#4a1a1f; --koyu-metin:#fbefe9; --koyu-soluk:#d9b8b0;
+  --baslik:"Instrument Serif",Georgia,serif; --govde:"Manrope",system-ui,sans-serif; --baslik-agirlik:400; --baslik-izleme:-.01em;
+  --r:18px; --r-dg:999px;
+}
+.logo-yazi{font:400 1.55rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .66rem var(--govde);color:var(--soluk);letter-spacing:.16em;margin-top:.25rem;text-transform:uppercase}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(3rem,7vw,6rem);line-height:.98}
+.b-kahraman h1 em{color:#f3b7a6}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(44,14,18,.82) 0%,rgba(44,14,18,.45) 50%,rgba(44,14,18,.1) 90%)}
+.ust-yazi{color:var(--vurgu)}
+.b-kahraman .ust-yazi{color:#f3b7a6}
+.ozellikler .ikon{color:var(--vurgu)}
+.tikli li::before{border-color:var(--vurgu)}
+.mn-fiyat{color:var(--vurgu);font-weight:600}

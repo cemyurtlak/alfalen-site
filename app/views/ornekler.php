@@ -66,8 +66,8 @@ function page_ornek_siteler(): string {
     }
     $bolum .= '<section class="ors-paket' . ($i++ % 2 ? ' ors-acik' : '') . '"><div class="wrap"><header class="ors-bas"><div><h2>' . esc($pAd) . '</h2><p>' . esc($ozet[$paket]) . '</p></div><p class="ors-fiyat"><b>' . esc($pTl) . ' TL + KDV</b><span>başlangıç fiyatı</span></p></header><div class="ors-kartlar">' . $kart . '</div></div></section>';
   }
-  return layout(['path' => '/ornek-siteler', 'title' => 'Örnek Siteler', 'description' => 'Her paket için otel, restoran, diş hekimi ve otomotiv örnek siteleri: site yaptırdığınızda neye sahip olacağınızı görün.',
-    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Örnek siteler</h1><p class="lead">Her paket için otel, restoran, diş hekimi ve otomotiv örnekleri. Site yaptırdığınızda tam olarak neye sahip olacağınızı burada görün; örnekler yeni sekmede açılır.</p></div></section>'
+  return layout(['path' => '/ornek-siteler', 'title' => 'Örnek Siteler', 'description' => 'Her paket için otel, restoran, diş hekimi, otomotiv ve güzellik merkezi örnek siteleri: site yaptırdığınızda neye sahip olacağınızı görün.',
+    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Örnek siteler</h1><p class="lead">Her paket için otel, restoran, diş hekimi, otomotiv ve güzellik merkezi örnekleri. Site yaptırdığınızda tam olarak neye sahip olacağınızı burada görün; örnekler yeni sekmede açılır.</p></div></section>'
       . $bolum . '<section class="blok"><div class="wrap"><p class="blok-alt"><a href="/fiyatlar">Paketleri ve ek hizmetleri karşılaştırın</a></p></div></section>' . cta_bant()]);
 }
 

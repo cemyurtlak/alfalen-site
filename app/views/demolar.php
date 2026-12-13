@@ -8,13 +8,13 @@ const DEMO_PAKETLER = [
   'kurumsal' => ['Kurumsal web sitesi', '20.000'],
   'dinamik' => ['Dinamik web sitesi', '30.000'],
 ];
-const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul'];
+const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul', 'guzellik' => 'Güzellik merkezi'];
 
 // Paket => sektör => adres. Restoran dinamik örneği ayrı dosyadadır (ornekler.php, /ornek/restoran).
 const DEMO_HARITA = [
-  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv'],
-  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv'],
-  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji'],
+  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'guzellik' => 'nar-cicegi-guzellik'],
+  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'guzellik' => 'selvi-guzellik'],
+  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji', 'guzellik' => 'lal-guzellik'],
 ];
 
 function demo_site(string $slug): ?array {

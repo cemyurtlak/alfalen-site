@@ -113,6 +113,32 @@
   const iso = d => d.toISOString().slice(0, 10);
   const gunAd = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
   const ayAd = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+
+  /* ---------- Kampanya geri sayımı (ay sonuna) ve panelden eklenen son kampanya ---------- */
+  const gs = $('[data-geri-sayim]');
+  if (gs) {
+    const son = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 0, 23, 59, 59); };
+    const ciz = () => { const k = Math.max(0, son() - new Date()); const g = Math.floor(k / 864e5), sa = Math.floor(k / 36e5) % 24, d = Math.floor(k / 6e4) % 60;
+      $('[data-gs=g]', gs).textContent = g; $('[data-gs=s]', gs).textContent = String(sa).padStart(2, '0'); $('[data-gs=d]', gs).textContent = String(d).padStart(2, '0'); };
+    ciz(); setInterval(ciz, 30000);
+    try { const ek = (V().ekDuyurular || [])[0];
+      const kb = gs.closest('.kampanya'); if (ek && kb) { $('h2', kb).textContent = ek.baslik; if (ek.metin) $('p', kb).textContent = ek.metin; } } catch (e) {}
+  }
+
+  /* ---------- Seans takibi (örnek veri) ---------- */
+  document.querySelectorAll('[data-seans]').forEach(sn => {
+    const f = $('[data-seans-form]', sn), out = $('[data-seans-sonuc]', sn);
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const tel = $('input', f).value.replace(/\D/g, '');
+      if (tel.length < 10) { toast('Telefon numaranızı 10 ya da 11 haneli yazın.'); return; }
+      const o = V().seansOrnek; if (!o) return;
+      const kalan = o.toplam - o.biten;
+      out.innerHTML = `<p class="sn-bas">Merhaba ${esc(o.ad)} Hanım</p><h3>${esc(o.paket)}</h3><div class="sn-cubuk" role="img" aria-label="${o.toplam} seanstan ${o.biten} tamamlandı">${Array.from({ length: o.toplam }, (_, i) => `<i class="${i < o.biten ? 'dolu' : ''}"></i>`).join('')}</div><p><b>${kalan} seansınız kaldı.</b> Sıradaki randevunuz: ${esc(o.sonraki)}</p><p class="sn-not">Örnek site: gerçek sitede bilgiler merkezin kayıtlarından gelir ve numaranıza gelen kodla doğrulanır.</p>`;
+      out.hidden = false;
+    });
+  });
+
   const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; };
 
   // --- Otel: müsaitlik ve fiyat ---
@@ -284,7 +310,7 @@
       pnl.innerHTML = yan('Randevu takvimi', v.panelMenu || ['Randevu takvimi', 'Çalışma saatleri', 'Duyurular', 'Tedaviler', 'Hastalardan gelen mesajlar'])
         + `<div class="panel-ic"><div><h3>Çalışma saatleri</h3><div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap"><input type="text" value="${v.calisma[0]}" data-p-bas style="max-width:90px" aria-label="Açılış"> – <input type="text" value="${v.calisma[1]}" data-p-bit style="max-width:90px" aria-label="Kapanış"></div></div>`
         + `<div><h3>Kapalı günler</h3><div style="display:flex;flex-wrap:wrap;gap:.8rem 1.2rem">${gunler.map((g, i) => `<label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" data-p-gun="${i}" ${v.kapaliGunler.includes(i) ? 'checked' : ''}> ${g}</label>`).join('')}</div></div>`
-        + `<div><h3>Yeni duyuru</h3><input type="text" placeholder="Başlık" data-p-db aria-label="Duyuru başlığı"><textarea rows="3" placeholder="Duyuru metni" data-p-dm style="margin-top:.6rem" aria-label="Duyuru metni"></textarea></div>`
+        + `<div><h3>${v.seansOrnek ? 'Yeni kampanya' : 'Yeni duyuru'}</h3><input type="text" placeholder="Başlık" data-p-db aria-label="Duyuru başlığı"><textarea rows="3" placeholder="Duyuru metni" data-p-dm style="margin-top:.6rem" aria-label="Duyuru metni"></textarea></div>`
         + `<button class="p-kaydet" type="button" data-p-kaydet>Kaydet ve sitede gör</button><p class="p-not">Kaydettiğinizde online randevu ekranı ve duyurular hemen güncellenir. Örnekte değişiklikler yalnız bu tarayıcıda saklanır.</p></div>`;
       $('[data-p-kaydet]', pnl).addEventListener('click', () => {
         const d = oku();
