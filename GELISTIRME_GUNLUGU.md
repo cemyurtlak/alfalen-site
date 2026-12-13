@@ -4,6 +4,18 @@
 
 ---
 
+## Aşama 14 – Dans okulu örnekleri (14.12.2026)
+**İstek:** Aşama 13'teki sektör listesinin ikincisi: dans okulu.
+
+**Yapılanlar:**
+- Tanıtım: Ritim Dans Okulu (tek sayfa; dersler, sekmeli ücretler, iletişim). Kurumsal: Sahne Dans Akademisi (branşlar, haftalık ders programı, ücretler, hakkımızda, deneme dersi formlu iletişim). Dinamik: Adım Dans Okulu (haftalık programdan kontenjanlı online rezervasyon, telefon numarasıyla kalan ders hakkı, panelden kontenjan/iptal, asistan seviyeye ve yaşa göre ders önerir).
+- Ders programı bileşeni telefonda ve tablette günler yana kayan sütunlar olarak görünür (alt alta uzun liste yerine).
+- "Dans okulu" etiketi 7 dilde; asistan bilgisi güncellendi. Görseller Gemini'de üretildi (insan yok).
+
+**Değişen dosyalar:** app/demolar/(ritim-dans, sahne-dans-akademisi, adim-dans).php, css/demo/(aynı adlar).css, css/demo/ortak.css, app/views/demolar.php, app/views/pages.php, app/lib/ornek.php, app/locales/*.json, images/demo/(dans-k1..3, dans-1..3, kart-*).webp, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Bilgisayarda üç site masaüstü ve telefon; rezervasyon ve iptal, panelden kontenjan/iptal → program, ders hakkı ekranı; çeviri denetimi 7 dilde 0 eksik.
+
 ## Aşama 13 – Emlak ofisi örnekleri (14.12.2026)
 **İstek:** Cem: emlak ofisi, dans okulu, spor salonu, pilates merkezi, hukuk ve muhasebe örneklerini kuralım; bu sektörlerden web sitesi arayanları siteye getirecek SEO ayarlarını da yapalım. Her sektör bitince yayına alınacak; bu aşama emlak.
 

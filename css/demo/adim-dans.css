@@ -1,0 +1,12 @@
+/* Adım: gece siyahı, mercan; Outfit tek aile */
+:root{--zemin:#ffffff;--zemin-2:#f6f3f1;--metin:#17141f;--soluk:#5f5a66;--cizgi:#e9e4e1;--vurgu:#17141f;--vurgu-metin:#fff;--koyu:#17141f;--koyu-metin:#f5f1ee;--koyu-soluk:#aaa3b3;
+--baslik:"Outfit",system-ui,sans-serif;--govde:"Outfit",system-ui,sans-serif;--baslik-agirlik:700;--baslik-izleme:-.035em;--r:16px;--r-dg:999px;--mercan:#ff6b57}
+.logo-yazi{font:800 1.7rem/1 var(--baslik);color:var(--metin);display:flex;flex-direction:column;letter-spacing:-.04em}
+.logo-yazi small{font:500 .64rem var(--govde);color:var(--soluk);letter-spacing:.12em;margin-top:.15rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.6vw,5.6rem);line-height:.98}
+.b-kahraman h1 em{font-style:normal;color:var(--mercan)}.b-kahraman .ust-yazi{color:var(--mercan)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(0deg,rgba(14,10,20,.9) 0%,rgba(14,10,20,.4) 60%,rgba(14,10,20,.15) 100%)}
+.ust-yazi{color:#d9432f}
+.dp-ders.benim{background:var(--mercan);border-color:var(--mercan);color:#fff}
+.b-cta .dg{background:var(--mercan);border-color:var(--mercan);color:#fff}.b-cta .dg-2{background:transparent;color:#fff;border-color:#fff}

@@ -1,0 +1,11 @@
+/* Sahne: koyu mor, altın; Fraunces + Inter Tight */
+:root{--zemin:#faf8fb;--zemin-2:#f0ebf2;--metin:#1e1226;--soluk:#655a6c;--cizgi:#e5dde9;--vurgu:#2d1838;--vurgu-metin:#fff;--koyu:#1f1027;--koyu-metin:#f4eef6;--koyu-soluk:#bfaec8;
+--baslik:"Fraunces",Georgia,serif;--govde:"Inter Tight",system-ui,sans-serif;--baslik-agirlik:500;--baslik-izleme:-.02em;--r:6px;--r-dg:6px;--altin:#d8b26a}
+.logo-yazi{font:600 1.6rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .62rem var(--govde);letter-spacing:.18em;color:#9a7a3c;text-transform:uppercase;margin-top:.2rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.9rem,6.6vw,5.6rem);line-height:1}
+.b-kahraman h1 em{color:var(--altin)}.b-kahraman .ust-yazi{color:var(--altin)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(24,10,32,.86) 0%,rgba(24,10,32,.45) 55%,rgba(24,10,32,.1) 90%)}
+.ust-yazi{color:#8a6a2e}
+.liste h3{color:var(--vurgu)}

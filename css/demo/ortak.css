@@ -424,5 +424,5 @@ p{margin:0 0 1em}
 .dp-ders.benim{background:var(--vurgu);color:var(--vurgu-metin);border-color:var(--vurgu)}.dp-ders.benim small,.dp-ders.benim em{color:inherit;opacity:.85}
 .dp-ders:disabled{cursor:default}
 .dp-yok{color:var(--soluk);font-size:.8rem;margin:0}
-@media (max-width:980px){.dp-izgara{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.dp-izgara{grid-template-columns:1fr}}
+@media (max-width:980px){.dp-izgara{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;scrollbar-width:thin}.dp-gun{flex:0 0 34%;scroll-snap-align:start}}
+@media (max-width:520px){.dp-gun{flex-basis:74%}}

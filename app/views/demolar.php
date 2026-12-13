@@ -8,13 +8,13 @@ const DEMO_PAKETLER = [
   'kurumsal' => ['Kurumsal web sitesi', '20.000'],
   'dinamik' => ['Dinamik web sitesi', '30.000'],
 ];
-const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul', 'guzellik' => 'Güzellik merkezi', 'emlak' => 'Emlak ofisi'];
+const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul', 'guzellik' => 'Güzellik merkezi', 'emlak' => 'Emlak ofisi', 'dans' => 'Dans okulu'];
 
 // Paket => sektör => adres. Restoran dinamik örneği ayrı dosyadadır (ornekler.php, /ornek/restoran).
 const DEMO_HARITA = [
-  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'guzellik' => 'nar-cicegi-guzellik', 'emlak' => 'kiyi-emlak'],
-  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'guzellik' => 'selvi-guzellik', 'emlak' => 'mavi-kapi-gayrimenkul'],
-  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji', 'guzellik' => 'lal-guzellik', 'emlak' => 'teras-gayrimenkul'],
+  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'guzellik' => 'nar-cicegi-guzellik', 'emlak' => 'kiyi-emlak', 'dans' => 'ritim-dans'],
+  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'guzellik' => 'selvi-guzellik', 'emlak' => 'mavi-kapi-gayrimenkul', 'dans' => 'sahne-dans-akademisi'],
+  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji', 'guzellik' => 'lal-guzellik', 'emlak' => 'teras-gayrimenkul', 'dans' => 'adim-dans'],
 ];
 
 function demo_site(string $slug): ?array {
