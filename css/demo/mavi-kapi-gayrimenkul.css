@@ -1,0 +1,19 @@
+/* Mavi Kapı: lacivert, krem, pirinç; Cormorant Garamond + Manrope */
+:root{--zemin:#f9f7f2;--zemin-2:#efece3;--metin:#141d2b;--soluk:#5b6270;--cizgi:#e2ddd0;--vurgu:#1d3557;--vurgu-metin:#fff;--koyu:#16263f;--koyu-metin:#f2eee5;--koyu-soluk:#b5bfd0;
+--baslik:"Cormorant Garamond",Georgia,serif;--govde:"Manrope",system-ui,sans-serif;--baslik-agirlik:600;--baslik-izleme:-.01em;--r:4px;--r-dg:4px;--pirinc:#b08d57}
+.logo{color:var(--vurgu)}.logo-kapi{width:18px;height:26px}
+.logo-yazi{font:600 1.55rem/1 var(--baslik);color:var(--metin);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .62rem var(--govde);letter-spacing:.22em;color:var(--pirinc);text-transform:uppercase;margin-top:.2rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(3rem,6.6vw,5.6rem);line-height:.98}
+.b-kahraman h1 em{color:#e4cfa4}
+.b-kahraman .ust-yazi{color:#e4cfa4}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(14,22,38,.84) 0%,rgba(14,22,38,.5) 50%,rgba(14,22,38,.1) 90%)}
+.ust-yazi{color:var(--pirinc)}
+.kt{background:#fff;border:1px solid var(--cizgi)}.kt-gorsel{aspect-ratio:3/2}
+.kt-etiket{background:var(--pirinc);color:#fff}.kt-fiyat{font-family:var(--baslik);font-size:1.45rem;color:var(--vurgu)!important}
+.liste h3{color:var(--vurgu)}
+.b-html .form{max-width:820px}
+.alt .logo{color:#e4cfa4}
+.kt .kt-fiyat{font-family:var(--govde);font-weight:700;font-size:1.15rem}
+.kt h3{font-variant-numeric:lining-nums}

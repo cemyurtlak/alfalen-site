@@ -134,7 +134,7 @@
       if (tel.length < 10) { toast('Telefon numaranızı 10 ya da 11 haneli yazın.'); return; }
       const o = V().seansOrnek; if (!o) return;
       const kalan = o.toplam - o.biten;
-      out.innerHTML = `<p class="sn-bas">Merhaba ${esc(o.ad)} Hanım</p><h3>${esc(o.paket)}</h3><div class="sn-cubuk" role="img" aria-label="${o.toplam} seanstan ${o.biten} tamamlandı">${Array.from({ length: o.toplam }, (_, i) => `<i class="${i < o.biten ? 'dolu' : ''}"></i>`).join('')}</div><p><b>${kalan} seansınız kaldı.</b> Sıradaki randevunuz: ${esc(o.sonraki)}</p><p class="sn-not">Örnek site: gerçek sitede bilgiler merkezin kayıtlarından gelir ve numaranıza gelen kodla doğrulanır.</p>`;
+      out.innerHTML = `<p class="sn-bas">Merhaba ${esc(o.ad)} ${esc(o.hitap || 'Hanım')}</p><h3>${esc(o.paket)}</h3><div class="sn-cubuk" role="img" aria-label="${o.toplam} seanstan ${o.biten} tamamlandı">${Array.from({ length: o.toplam }, (_, i) => `<i class="${i < o.biten ? 'dolu' : ''}"></i>`).join('')}</div><p><b>${kalan} ${esc(o.birim || 'seansınız')} kaldı.</b> ${esc(o.sonrakiEt || 'Sıradaki randevunuz')}: ${esc(o.sonraki)}</p><p class="sn-not">Örnek site: gerçek sitede bilgiler merkezin kayıtlarından gelir ve numaranıza gelen kodla doğrulanır.</p>`;
       out.hidden = false;
     });
   });
@@ -188,6 +188,57 @@
     $$('[data-f]', kap).forEach(s => s.addEventListener('change', ciz));
     ciz();
   });
+  // Haftalık ders programı ve rezervasyon (V().dersler: [{id,gun:1-7,saat,ad,egitmen,sure,kont,dolu,iptal}])
+  $$('[data-dersler]').forEach(kap => {
+    const gunler = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+    const sade = kap.hasAttribute('data-sade');
+    const ciz = () => {
+      const l = V().dersler, rez = oku().rez || [];
+      kap.innerHTML = `<div class="dp-izgara">${gunler.map((g, i) => `<div class="dp-gun"><h3>${g}</h3>${l.filter(d => d.gun === i + 1).sort((a, b) => a.saat.localeCompare(b.saat)).map(d => {
+        const bos = d.kont - d.dolu - (rez.includes(d.id) ? 1 : 0), benim = rez.includes(d.id);
+        return `<button type="button" class="dp-ders${d.iptal ? ' iptal' : bos <= 0 ? ' dolu' : ''}${benim ? ' benim' : ''}" data-ders="${d.id}" ${d.iptal || sade ? 'disabled' : ''}><b>${esc(d.saat)}</b><span>${esc(d.ad)}</span><small>${esc(d.egitmen)} · ${d.sure} dk</small><em>${d.iptal ? 'İptal' : benim ? 'Yeriniz ayrıldı' : bos <= 0 ? 'Dolu' : sade ? '' : bos + ' yer'}</em></button>`;
+      }).join('') || '<p class="dp-yok">Ders yok</p>'}</div>`).join('')}</div>`;
+      $$('[data-ders]', kap).forEach(b => b.addEventListener('click', () => {
+        const d = V().dersler.find(x => x.id === b.dataset.ders), o = oku(), r = o.rez || [];
+        if (r.includes(d.id)) { o.rez = r.filter(x => x !== d.id); yaz(o); toast('Rezervasyonunuz iptal edildi.'); ciz(); return; }
+        if (d.kont - d.dolu <= 0) { toast('Bu ders dolu. Bekleme listesi için bize yazın.'); return; }
+        o.rez = [...r, d.id]; yaz(o); ciz();
+        toast(`${gunler[d.gun - 1]} ${d.saat} ${d.ad} dersine yeriniz ayrıldı. Gerçek sitede onay SMS ve WhatsApp ile gelir.`);
+      }));
+    };
+    ciz();
+  });
+
+  // Emlak ilanları (V().evler): durum, tür, oda, bölge, fiyat filtresi + ayrıntı penceresi
+  const evF = e => e.fiyat.toLocaleString('tr-TR') + ' TL' + (e.durum === 'Kiralık' ? ' / ay' : '');
+  $$('[data-evler]').forEach(kap => {
+    const sinir = +kap.dataset.sinir || 0, tum = V().evler;
+    const sec = (ad, et, d, ilk = 'Tümü') => `<label><span>${et}</span><select data-f="${ad}"><option value="">${ilk}</option>${d.map(x => `<option${kap.dataset.durum === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`;
+    const uniq = k => [...new Set(tum.map(e => e[k]))].sort();
+    if (!sinir) kap.innerHTML = `<form class="ilan-filtre" data-filtre>${sec('durum', 'Satılık / kiralık', ['Satılık', 'Kiralık'])}${sec('tur', 'Tür', uniq('tur'))}${sec('oda', 'Oda sayısı', uniq('oda'))}${sec('bolge', 'Bölge', uniq('bolge'))}<label><span>Sırala</span><select data-f="sira"><option value="yeni">En yeni ilan</option><option value="ucuz">Fiyat: artan</option><option value="pahali">Fiyat: azalan</option><option value="m2">Metrekare: büyük</option></select></label></form><p class="ilan-sayi" data-sayi></p>`;
+    const iz = document.createElement('div'); iz.className = 'ilan-izgara'; kap.appendChild(iz);
+    const ciz = () => {
+      const f = {}; $$('[data-f]', kap).forEach(x => (f[x.dataset.f] = x.value));
+      let l = tum.filter(e => ['durum', 'tur', 'oda', 'bolge'].every(k => !f[k] || e[k] === f[k]));
+      if (f.sira === 'ucuz') l.sort((a, b) => a.fiyat - b.fiyat); else if (f.sira === 'pahali') l.sort((a, b) => b.fiyat - a.fiyat); else if (f.sira === 'm2') l.sort((a, b) => b.m2 - a.m2);
+      l.sort((a, b) => !!a.satildi - !!b.satildi);
+      if (sinir) l = l.filter(e => !e.satildi).slice(0, sinir);
+      const sy = $('[data-sayi]', kap); if (sy) sy.textContent = `${l.filter(e => !e.satildi).length} ilan listeleniyor`;
+      iz.innerHTML = l.length ? l.map((e, i) => `<article class="ilan-kart${e.satildi ? ' satildi' : ''}" style="animation-delay:${i * .04}s" tabindex="0" role="button" data-ev="${e.id}"><div class="ik-gorsel"><img src="/images/demo/${e.gorsel}.webp" alt="" loading="lazy">${e.satildi ? `<span class="ik-satildi">${e.durum === 'Kiralık' ? 'Kiralandı' : 'Satıldı'}</span>` : `<span class="ik-yil">${esc(e.durum)}</span>`}</div><div class="ik-ic"><h3>${esc(e.baslik)}</h3><ul><li>${esc(e.bolge)}</li><li>${esc(e.oda)}</li><li>${e.m2} m²</li></ul><p class="ik-fiyat">${evF(e)}</p></div></article>`).join('') : '<p class="m-bilgi">Bu filtrelere uyan ilan yok. Filtreleri değiştirin ya da aradığınız evi bize yazın.</p>';
+      $$('[data-ev]', iz).forEach(k => { const ac = () => evDetay(tum.find(e => e.id === k.dataset.ev)); k.addEventListener('click', ac); k.addEventListener('keydown', ev => { if (ev.key === 'Enter') ac(); }); });
+    };
+    $$('[data-f]', kap).forEach(x => x.addEventListener('change', ciz));
+    ciz();
+  });
+  function evDetay(e) {
+    const d = document.createElement('div'); d.className = 'arac-detay';
+    d.innerHTML = `<div class="ad-kutu" role="dialog" aria-modal="true" aria-label="${esc(e.baslik)}"><button class="ad-kapat" type="button" aria-label="Kapat">×</button><img src="/images/demo/${e.gorsel}.webp" alt=""><div class="ad-ic"><h3>${esc(e.baslik)}</h3><p class="ik-fiyat">${e.satildi ? (e.durum === 'Kiralık' ? 'Kiralandı' : 'Satıldı') : evF(e)}</p><dl>${[['Durum', e.durum], ['Tür', e.tur], ['Oda', e.oda], ['Alan', e.m2 + ' m²'], ['Bölge', e.bolge], ['Kat', e.kat]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="ad-not">${(e.ozellik || []).map(esc).join(' · ')}</p><div class="ad-dg"><button class="dg" type="button" data-ad-wa>Yerinde görmek istiyorum</button>${$('[data-asis]') ? '<button class="dg dg-2" type="button" data-ad-asis>Asistana sorun</button>' : ''}</div></div></div>`;
+    const kapat = () => d.remove();
+    d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('.ad-kapat')) kapat(); });
+    $('[data-ad-wa]', d).addEventListener('click', () => toast('Bu bir örnek site. Gerçek sitede bu düğme, ilan bilgisiyle birlikte ofisin WhatsApp’ını açar.'));
+    $('[data-ad-asis]', d)?.addEventListener('click', () => { kapat(); $('[data-asis-ac]').click(); const i = $('[data-asis-form] input'); i.value = `${e.baslik} (${e.bolge}) hakkında bilgi almak istiyorum`; i.focus(); });
+    document.body.appendChild(d);
+  }
   function detay(a) {
     const d = document.createElement('div'); d.className = 'arac-detay';
     d.innerHTML = `<div class="ad-kutu" role="dialog" aria-modal="true" aria-label="${esc(a.marka + ' ' + a.model)}"><button class="ad-kapat" type="button" aria-label="Kapat">×</button><img src="/images/demo/${a.gorsel}.webp" alt=""><div class="ad-ic"><h3>${esc(a.marka)} ${esc(a.model)}</h3><p class="ik-fiyat">${a.satildi ? 'Satıldı' : tl(a.fiyat)}</p><dl>${[['Yıl', a.yil], ['Kilometre', a.km.toLocaleString('tr-TR') + ' km'], ['Yakıt', a.yakit], ['Vites', a.vites], ['Kasa tipi', a.kasa], ['Renk', a.renk]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="ad-not">Ekspertiz raporu, tramer kaydı ve kredi seçenekleri için bize yazın.</p><div class="ad-dg"><button class="dg" type="button" data-ad-wa>WhatsApp’tan sorun</button>${$('[data-asis]') ? '<button class="dg dg-2" type="button" data-ad-asis>Asistana sorun</button>' : ''}</div></div></div>`;
@@ -267,7 +318,21 @@
   if (pnl) {
     const v = V();
     const yan = (aktif, ogeler) => `<aside><b>${esc(v.panelAd)}</b>${ogeler.map(o => `<span${o === aktif ? ' class="aktif"' : ''}>${o}</span>`).join('')}</aside>`;
-    if (v.araclar) {
+    if (v.dersler) {
+      const gk = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+      pnl.innerHTML = yan('Ders programı', v.panelMenu || ['Ders programı', 'Üyeler', 'Paketler', 'Asistan konuşmaları'])
+        + `<div class="panel-ic"><div><h3>Ders programı</h3><table><thead><tr><th>Ders</th><th>Kontenjan</th><th>Dolu</th><th>İptal</th></tr></thead><tbody>${v.dersler.map(d => `<tr><td>${gk[d.gun - 1]} ${esc(d.saat)} · ${esc(d.ad)}</td><td><input type="number" min="1" max="60" value="${d.kont}" data-p-dk="${d.id}" aria-label="${esc(d.ad)} kontenjan"></td><td>${d.dolu}</td><td><label class="anahtar"><input type="checkbox" ${d.iptal ? 'checked' : ''} data-p-di="${d.id}" aria-label="${esc(d.ad)} iptal"><i></i></label></td></tr>`).join('')}</tbody></table></div>`
+        + `<button class="p-kaydet" type="button" data-p-kaydet>Kaydet ve sitede gör</button><p class="p-not">Kaydettiğinizde ders programı, kontenjanlar ve asistanın bildiği bilgiler hemen güncellenir. Örnekte değişiklikler yalnız bu tarayıcıda saklanır.</p></div>`;
+      $('[data-p-kaydet]', pnl).addEventListener('click', () => { const o = oku(); o.dersler = v.dersler.map(d => ({ ...d, kont: +$(`[data-p-dk="${d.id}"]`, pnl).value || d.kont, iptal: $(`[data-p-di="${d.id}"]`, pnl).checked })); yaz(o); toast('Kaydedildi. Ders programında görebilirsiniz.'); });
+    } else if (v.evler) {
+      pnl.innerHTML = yan('İlanlar', v.panelMenu || ['İlanlar', 'Yeni ilan', 'Gelen talepler', 'Asistan konuşmaları'])
+        + `<div class="panel-ic"><div class="p-senkron"><div><b>sahibinden.com mağaza senkronu</b><span data-p-sk>Son eşitleme: 6 dakika önce · ${v.evler.length} ilan</span></div><button class="p-kaydet" type="button" data-p-esitle>Şimdi eşitle</button></div>`
+        + `<div><h3>İlanlar</h3><table><thead><tr><th>İlan</th><th>Fiyat (₺)</th><th>Satıldı / kiralandı</th></tr></thead><tbody>${v.evler.map(e => `<tr><td>${esc(e.baslik)} · ${esc(e.bolge)}</td><td><input type="number" min="0" step="1000" value="${e.fiyat}" data-p-ef="${e.id}" aria-label="${esc(e.baslik)} fiyatı"></td><td><label class="anahtar"><input type="checkbox" ${e.satildi ? 'checked' : ''} data-p-es="${e.id}" aria-label="${esc(e.baslik)} satıldı"><i></i></label></td></tr>`).join('')}</tbody></table></div>`
+        + `<button class="p-kaydet" type="button" data-p-kaydet>Kaydet ve sitede gör</button><p class="p-not">Kaydettiğinizde ilanlar sayfası ve asistanın bildiği fiyatlar hemen güncellenir. Örnekte değişiklikler yalnız bu tarayıcıda saklanır.</p></div>`;
+      $('[data-p-esitle]', pnl).addEventListener('click', ev => { ev.target.disabled = true; ev.target.textContent = 'Eşitleniyor…'; setTimeout(() => { ev.target.disabled = false; ev.target.textContent = 'Şimdi eşitle'; $('[data-p-sk]', pnl).textContent = `Son eşitleme: az önce · ${v.evler.length} ilan güncel`; toast('Eşitleme tamamlandı. Gerçek sitede bu işlemi Chrome eklentisi düzenli olarak yapar.'); }, 1600); });
+      $('[data-p-kaydet]', pnl).addEventListener('click', () => { yaz({ evler: v.evler.map(e => ({ ...e, fiyat: +$(`[data-p-ef="${e.id}"]`, pnl).value || e.fiyat, satildi: $(`[data-p-es="${e.id}"]`, pnl).checked })) }); toast('Kaydedildi. İlanlar sayfasında görebilirsiniz.'); });
+    } else if (v.araclar) {
+
       pnl.innerHTML = yan('İlanlar', ['İlanlar', 'Aracını satmak isteyenler', 'Asistan konuşmaları', 'sahibinden.com senkronu', 'Sayfa metinleri'])
         + `<div class="panel-ic"><div class="p-senkron"><div><b>sahibinden.com mağaza senkronu</b><span data-p-sk>Son eşitleme: 4 dakika önce · ${v.araclar.length} ilan</span></div><button class="p-kaydet" type="button" data-p-esitle>Şimdi eşitle</button></div><p class="p-not">Chrome eklentisi sahibinden.com’daki mağazanızdaki ilanları okur; yeni ilan, fiyat değişikliği ve satılan araçlar bu siteye kendiliğinden yansır. İsterseniz aşağıdan elle de düzenleyebilirsiniz.</p>`
         + `<div><h3>İlanlar</h3><table><thead><tr><th>Araç</th><th>Fiyat (₺)</th><th>Satıldı</th></tr></thead><tbody>${v.araclar.map(a => `<tr><td>${esc(a.marka + ' ' + a.model)} · ${a.yil}</td><td><input type="number" min="0" step="5000" value="${a.fiyat}" data-p-af="${a.id}" aria-label="${esc(a.marka)} fiyatı"></td><td><label class="anahtar"><input type="checkbox" ${a.satildi ? 'checked' : ''} data-p-as="${a.id}" aria-label="${esc(a.marka)} satıldı"><i></i></label></td></tr>`).join('')}</tbody></table></div>`

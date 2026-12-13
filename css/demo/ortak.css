@@ -410,3 +410,19 @@ p{margin:0 0 1em}
   .panel td{display:block;border:0;padding:.3rem 0}
   .panel tr{display:block;border-bottom:1px solid #eceef1;padding:.6rem 0}
 }
+
+/* Haftalık ders programı */
+.dp-izgara{display:grid;grid-template-columns:repeat(7,1fr);gap:.6rem}
+.dp-gun h3{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soluk);margin:0 0 .5rem;font-family:var(--govde);font-weight:600}
+.dp-gun{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.dp-ders{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;padding:.7rem .75rem;border-radius:calc(var(--r)*.7);border:1px solid var(--cizgi);background:var(--zemin);color:var(--metin);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.dp-ders:hover:not(:disabled){transform:translateY(-2px);border-color:var(--vurgu)}
+.dp-ders b{font-size:1rem}.dp-ders span{font-weight:600;font-size:.88rem;line-height:1.25}.dp-ders small{color:var(--soluk);font-size:.74rem}
+.dp-ders em{font-style:normal;font-size:.72rem;font-weight:600;color:var(--vurgu);margin-top:.15rem}
+.dp-ders.dolu{opacity:.55}.dp-ders.dolu em{color:var(--soluk)}
+.dp-ders.iptal{opacity:.45;text-decoration:line-through}
+.dp-ders.benim{background:var(--vurgu);color:var(--vurgu-metin);border-color:var(--vurgu)}.dp-ders.benim small,.dp-ders.benim em{color:inherit;opacity:.85}
+.dp-ders:disabled{cursor:default}
+.dp-yok{color:var(--soluk);font-size:.8rem;margin:0}
+@media (max-width:980px){.dp-izgara{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.dp-izgara{grid-template-columns:1fr}}

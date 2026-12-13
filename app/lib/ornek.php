@@ -157,7 +157,7 @@ $kamp";
   }
 
   /* ---------- Dinamik paket örneklerinin site içi asistanı (otel, diş, otomotiv) ---------- */
-  const GENEL = ['lavanta-koy-otel', 'lumen-dis', 'atlas-otomotiv', 'ladin-hastanesi', 'pruva-koleji', 'lal-guzellik'];
+  const GENEL = ['lavanta-koy-otel', 'lumen-dis', 'atlas-otomotiv', 'ladin-hastanesi', 'pruva-koleji', 'lal-guzellik', 'teras-gayrimenkul', 'adim-dans', 'kuvvet-spor', 'cekirdek-pilates'];
 
   // Sitenin bütün sayfalarındaki metin (asistanın bilgi kaynağı); dosyada önbelleklenir
   private static function siteMetni(string $slug): string {
@@ -212,12 +212,32 @@ $kamp";
       $k = (array)($v['kampanya'] ?? $s['veri']['kampanya']);
       $guncel = "GÜNCEL ODA FİYATLARI (panelden):\n" . implode("\n", $od) . "\nKAMPANYA: " . (!empty($k['aktif']) ? mb_substr((string)$k['baslik'], 0, 60) . ' — %' . (int)$k['indirim'] . ' indirim. ' . mb_substr((string)$k['metin'], 0, 120) : 'yok');
       $is = 'Görevin: oda, fiyat, olanak ve konum sorularını yanıtlamak; rezervasyon talebi için tarih, kişi sayısı, oda tercihi, ad ve telefon almak. Müsaitliği kesin söyleme; "Rezervasyon sayfasında tarih seçerek anında görebilirsiniz" de ve talebi al.';
+    } elseif ($slug === 'teras-gayrimenkul') {
+      $ist = [];
+      foreach ((array)($v['evler'] ?? []) as $x) if (is_array($x) && isset($x['id'])) $ist[(string)$x['id']] = $x;
+      $ev = [];
+      foreach ($s['veri']['evler'] as $e) {
+        $x = $ist[$e['id']] ?? []; $f = isset($x['fiyat']) && (int)$x['fiyat'] > 0 ? (int)$x['fiyat'] : (int)$e['fiyat'];
+        $ev[] = "{$e['baslik']} · {$e['durum']} · {$e['tur']} · {$e['oda']} · {$e['m2']} m² · {$e['bolge']} · {$e['kat']} · " . number_format($f, 0, ',', '.') . ' TL' . ($e['durum'] === 'Kiralık' ? '/ay' : '') . ' · ' . implode(', ', $e['ozellik']) . (!empty($x['satildi']) ? ' (SATILDI/KİRALANDI)' : '');
+      }
+      $guncel = "GÜNCEL İLANLAR (panelden):\n" . implode("\n", $ev);
+      $is = 'Görevin: ilan, bölge, fiyat, kredi ve kira sorularını ofisin ilanlarıyla yanıtlamak; uygun ilanları önermek; yerinde görme ya da evini satmak/kiraya vermek isteyenden ad, telefon ve kısa özet (ilan ya da ev bilgisi) alıp talep oluşturmak. Listede olmayan ilan, fiyat ya da tapu/imar bilgisi uydurma; vergi ve hukuki konularda kesin bilgi verme, ofisin arayacağını söyle. Yabancı müşteri hangi dilde yazarsa o dilde cevap ver.';
     } elseif ($slug === 'pruva-koleji') {
       $dy = [];
       foreach (array_slice((array)($v['ekDuyurular'] ?? []), 0, 5) as $d) if (is_array($d)) $dy[] = mb_substr(trim((string)($d['tarih'] ?? '')), 0, 20) . ': ' . mb_substr(trim((string)($d['baslik'] ?? '')), 0, 120) . ' — ' . mb_substr(trim((string)($d['metin'] ?? '')), 0, 300);
       foreach ($s['veri']['duyurular'] as $d) $dy[] = "{$d['tarih']}: {$d['baslik']} — {$d['metin']}";
       $guncel = "GÜNCEL DUYURULAR (panelden, en yenisi üstte):\n" . implode("\n", $dy);
       $is = 'Görevin: velilerin ve öğrencilerin okulla ilgili sorularını (kademeler, ders saatleri, kulüpler, servis, yemek, bursluluk sınavı, ön kayıt, kampüs ziyareti, duyurular) okulun kendi bilgileriyle yanıtlamak; kayıt ya da kampüs ziyareti isteyen veliden velinin adı, telefon ve öğrencinin gireceği sınıfı alıp talep oluşturmak. Ücret, indirim, burs oranı ya da sitede olmayan bir bilgiyi uydurma; kayıt ofisinin arayacağını söyle. Öğrenciler hakkında kişisel bilgi isteme ve verme.';
+    } elseif (!empty($s['veri']['dersler'])) {
+      $ist = [];
+      foreach ((array)($v['dersler'] ?? []) as $x) if (is_array($x) && isset($x['id'])) $ist[(string)$x['id']] = $x;
+      $gk = ['', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']; $sat = [];
+      foreach ($s['veri']['dersler'] as $d) {
+        $x = $ist[$d['id']] ?? []; $k = isset($x['kont']) ? max(1, min(60, (int)$x['kont'])) : $d['kont'];
+        $sat[] = "{$gk[$d['gun']]} {$d['saat']} {$d['ad']} ({$d['egitmen']}, {$d['sure']} dk) — " . (!empty($x['iptal']) ? 'BU HAFTA İPTAL' : (($k - $d['dolu']) > 0 ? ($k - $d['dolu']) . ' boş yer' : 'DOLU'));
+      }
+      $guncel = "GÜNCEL HAFTALIK DERS PROGRAMI (panelden):\n" . implode("\n", $sat);
+      $is = (string)$s['veri']['asistanGorev'];
     } elseif ($slug === 'lumen-dis' || $slug === 'ladin-hastanesi' || $slug === 'lal-guzellik') {
       $c = (array)($v['calisma'] ?? $s['veri']['calisma']); $kg = (array)($v['kapaliGunler'] ?? $s['veri']['kapaliGunler']);
       $gunler = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];

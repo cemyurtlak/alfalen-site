@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 13 – Emlak ofisi örnekleri (14.12.2026)
+**İstek:** Cem: emlak ofisi, dans okulu, spor salonu, pilates merkezi, hukuk ve muhasebe örneklerini kuralım; bu sektörlerden web sitesi arayanları siteye getirecek SEO ayarlarını da yapalım. Her sektör bitince yayına alınacak; bu aşama emlak.
+
+**Yapılanlar:**
+- Tanıtım: Kıyı Emlak (tek sayfa; öne çıkan ilanlar, hizmetler, iletişim). Kurumsal: Mavi Kapı Gayrimenkul (ilanlar, "evinizi satın/kiraya verin" değerleme formu, hizmetler, hakkımızda, iletişim). Dinamik: Teras Gayrimenkul (satılık/kiralık ilanlar tür, oda, bölge ve sıralama filtresiyle; ilan ayrıntı penceresi; sahibinden.com mağaza eşitlemesi ve fiyat/satıldı paneli; asistan ilan önerir, gezme ve değerleme talebi alır, yabancı müşteriye kendi dilinde cevap verir).
+- Ortak ilan verisi `app/demolar/_evler.php` (8 örnek ilan); yeni bölüm türü `evler`, yardımcılar `d_evler`, `d_ev_fiyat`, `d_ev_kartlari`.
+- Dans, spor ve pilates için hazırlık: haftalık ders programı ve kontenjanlı rezervasyon bileşeni (`dersler` bölümü, `d_program`, panelde kontenjan/iptal) ve asistan için ders programı bilgisi; seans takibi metni sektöre göre değiştirilebilir hale geldi (henüz bu bileşeni kullanan site yayında değil).
+- /ornek-siteler açıklaması sektör saymayan genel bir cümleye çevrildi (yeni sektörlerde yeniden çeviri gerekmesin); "Emlak ofisi" etiketi 7 dilde.
+- Görseller Gemini'de üretildi (insan yok).
+
+**Değişen dosyalar:** app/demolar/(_evler, kiyi-emlak, mavi-kapi-gayrimenkul, teras-gayrimenkul).php, css/demo/(aynı adlar).css, css/demo/ortak.css, app/views/demolar.php, app/views/ornekler.php, app/views/pages.php, app/lib/ornek.php, js/demo.js, app/locales/*.json, images/demo/(emlak-k1..3, ev-1..6, kart-*).webp, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Bilgisayarda üç site masaüstü ve telefon; ilan filtreleri, panelden fiyat/satıldı → ilanlar ve asistan bilgisi; asistan istem testi; çeviri denetimi 7 dilde 0 eksik.
+
 ## Aşama 12 – Güzellik merkezi örnekleri (14.12.2026)
 **İstek:** Cem: örnek sitelere güzellik merkezi ekle (epilasyon vb. her şey dahil).
 

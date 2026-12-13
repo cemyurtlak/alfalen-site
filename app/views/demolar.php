@@ -8,13 +8,13 @@ const DEMO_PAKETLER = [
   'kurumsal' => ['Kurumsal web sitesi', '20.000'],
   'dinamik' => ['Dinamik web sitesi', '30.000'],
 ];
-const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul', 'guzellik' => 'Güzellik merkezi'];
+const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul', 'guzellik' => 'Güzellik merkezi', 'emlak' => 'Emlak ofisi'];
 
 // Paket => sektör => adres. Restoran dinamik örneği ayrı dosyadadır (ornekler.php, /ornek/restoran).
 const DEMO_HARITA = [
-  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'guzellik' => 'nar-cicegi-guzellik'],
-  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'guzellik' => 'selvi-guzellik'],
-  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji', 'guzellik' => 'lal-guzellik'],
+  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'guzellik' => 'nar-cicegi-guzellik', 'emlak' => 'kiyi-emlak'],
+  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'guzellik' => 'selvi-guzellik', 'emlak' => 'mavi-kapi-gayrimenkul'],
+  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji', 'guzellik' => 'lal-guzellik', 'emlak' => 'teras-gayrimenkul'],
 ];
 
 function demo_site(string $slug): ?array {
@@ -163,6 +163,8 @@ function d_bolum(array $s, array $b): string {
       $ic = '<div class="yazilar" data-yazilar></div><noscript><p>Duyurular için JavaScript gerekir.</p></noscript>';
       break;
     case 'musaitlik': $ic = d_musaitlik($s); break;
+    case 'dersler': $ic = '<div class="dersler gor" data-dersler' . (!empty($b['sade']) ? ' data-sade' : '') . '></div>'; break;
+    case 'evler': $ic = '<div class="ilan gor" data-evler' . (!empty($b['sinir']) ? ' data-sinir="' . (int)$b['sinir'] . '"' : '') . (!empty($b['durum']) ? ' data-durum="' . esc($b['durum']) . '"' : '') . '></div>' . (!empty($b['dugme']) ? '<p class="ilan-tumu"><a class="dg dg-2" href="' . esc($b['dugme'][1]) . '">' . esc($b['dugme'][0]) . '</a></p>' : ''); break;
     case 'ilanlar': $ic = '<div class="ilan gor" data-ilanlar' . (!empty($b['sinir']) ? ' data-sinir="' . (int)$b['sinir'] . '"' : '') . '></div>' . (!empty($b['dugme']) ? '<p class="ilan-tumu"><a class="dg dg-2" href="' . esc($b['dugme'][1]) . '">' . esc($b['dugme'][0]) . '</a></p>' : ''); break;
     case 'randevu': $ic = d_randevu($s); break;
     case 'panel': $ic = '<div class="panel gor" data-panel-ui></div><p class="b-not">' . esc($b['not'] ?? '') . '</p>'; break;
@@ -319,4 +321,21 @@ function demo_liste(): array {
     if ($s) $out[$paket][] = [$sektor, $s['ad'], '/ornek/' . $slug, 'kart-' . $slug];
   }
   return $out;
+}
+
+// Emlak örnekleri: ortak ilan listesi ve kart yardımcıları
+function d_evler(): array { static $e; return $e ??= require APP_DIR . '/demolar/_evler.php'; }
+function d_ev_fiyat(array $e): string { return number_format($e['fiyat'], 0, ',', '.') . ' TL' . ($e['durum'] === 'Kiralık' ? ' / ay' : ''); }
+function d_ev_kartlari(array $idler, string $link): array {
+  $hepsi = array_column(d_evler(), null, 'id'); $out = [];
+  foreach ($idler as $id) { $e = $hepsi[$id]; $out[] = ['gorsel' => $e['gorsel'], 'etiket' => $e['durum'], 'ad' => $e['baslik'], 'metin' => "{$e['bolge']} · {$e['oda']} · {$e['m2']} m²", 'fiyat' => d_ev_fiyat($e), 'link' => ['Bilgi alın', $link]]; }
+  return $out;
+}
+
+
+// Haftalık ders programı: [gün 1-7, saat, ders, eğitmen, süre dk, kontenjan, dolu]
+function d_program(array $satirlar): array {
+  $o = [];
+  foreach ($satirlar as $i => [$g, $s, $a, $e, $su, $k, $d]) $o[] = ['id' => 'd' . ($i + 1), 'gun' => $g, 'saat' => $s, 'ad' => $a, 'egitmen' => $e, 'sure' => $su, 'kont' => $k, 'dolu' => $d, 'iptal' => false];
+  return $o;
 }
