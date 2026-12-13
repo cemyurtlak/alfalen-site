@@ -101,6 +101,13 @@ $kamp";
       $hist[] = ['role' => $role, 'content' => $t];
     }
     if (!$hist || end($hist)['role'] !== 'user') return ['ok' => false, 'cevap' => ''];
+    // Hastane örneği: acil belirtilerde yapay zekâya sormadan sabit ve güvenli cevap
+    $acil = "Anlattıklarınız acil bir durum olabilir. Lütfen hemen 112'yi arayın ya da en yakın acil servise gidin; randevu beklemeyin. Hastanemizin acil servisi 7/24 açık.";
+    if ($slug === 'ladin-hastanesi') {
+      $son = mb_strtolower((string)end($hist)['content']);
+      if (preg_match('/göğ(üs|s)\w*.{0,25}(ağrı|baskı|sıkış|yan)|nefes (darlığı|alamıyor|alamıyorum)|bayıl|bilinc|bilinç|felç|inme|yüz(üm|ü)?\w* (kay|uyuş)|konuşam|kol(um|u)?\w* (uyuş|tutmuyor)|şiddetli kanama|kan kus|zehirlen|intihar|kendimi öldür|nöbet geçir|havale geçir|ense sertli/u', $son))
+        return ['ok' => true, 'cevap' => $acil, 'secenekler' => [], 'durum' => 'sohbet', 'talep' => (object)[]];
+    }
     [$sepet, $top] = self::sepet((array)($b['sepet'] ?? []), $L);
     $temiz = fn($a) => array_filter(array_map(fn($v) => mb_substr(trim((string)$v), 0, 120), array_intersect_key((array)$a, array_flip(self::ALAN))), fn($v) => $v !== '');
     $mus = $temiz($b['musteri'] ?? []);
@@ -189,6 +196,13 @@ $kamp";
       $hist[] = ['role' => $role, 'content' => $t];
     }
     if (!$hist || end($hist)['role'] !== 'user') return ['ok' => false, 'cevap' => ''];
+    // Hastane örneği: acil belirtilerde yapay zekâya sormadan sabit ve güvenli cevap
+    $acil = "Anlattıklarınız acil bir durum olabilir. Lütfen hemen 112'yi arayın ya da en yakın acil servise gidin; randevu beklemeyin. Hastanemizin acil servisi 7/24 açık.";
+    if ($slug === 'ladin-hastanesi') {
+      $son = mb_strtolower((string)end($hist)['content']);
+      if (preg_match('/göğ(üs|s)\w*.{0,25}(ağrı|baskı|sıkış|yan)|nefes (darlığı|alamıyor|alamıyorum)|bayıl|bilinc|bilinç|felç|inme|yüz(üm|ü)?\w* (kay|uyuş)|konuşam|kol(um|u)?\w* (uyuş|tutmuyor)|şiddetli kanama|kan kus|zehirlen|intihar|kendimi öldür|nöbet geçir|havale geçir|ense sertli/u', $son))
+        return ['ok' => true, 'cevap' => $acil, 'secenekler' => [], 'durum' => 'sohbet', 'talep' => (object)[]];
+    }
     // Panelde güncellenen güncel veriler (ziyaretçinin tarayıcısından); yalnız beklenen alanlar, sayılar sayı olarak
     $guncel = '';
     $v = (array)($b['veri'] ?? []);
