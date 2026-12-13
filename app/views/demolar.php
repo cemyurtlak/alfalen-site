@@ -148,7 +148,10 @@ function d_bolum(array $s, array $b): string {
       foreach ($b['satirlar'] as [$ik, $k, $v]) $sat .= '<li>' . d_ikon($ik) . '<div><b>' . esc($k) . '</b><span>' . $v . '</span></div></li>';
       $dg = '<div class="il-dg"><a class="dg" href="#" data-demo-dugme="whatsapp">' . d_ikon('whatsapp') . 'WhatsApp</a><a class="dg dg-2" href="#" data-demo-dugme="ara">' . d_ikon('telefon') . 'Arayın</a></div>';
       $sag = !empty($b['form']) ? d_form($b['form']) : '<div class="harita">' . d_harita($b['harita']) . '</div>';
-      $ic = '<div class="il gor"><div class="il-sol"><ul class="il-satir">' . $sat . '</ul>' . $dg . '</div><div class="il-sag">' . $sag . '</div></div>'
+      // Formsuz iletişimde başlık sol sütuna alınır; harita sağda, ikisi dikeyde ortalı
+      $solBas = '';
+      if (empty($b['form']) && $bas !== '') { $solBas = str_replace('b-bas gor', 'b-bas', $bas); $bas = ''; }
+      $ic = '<div class="il gor' . (empty($b['form']) ? ' il-harita' : '') . '"><div class="il-sol">' . $solBas . '<ul class="il-satir">' . $sat . '</ul>' . $dg . '</div><div class="il-sag">' . $sag . '</div></div>'
         . (!empty($b['form']) && !empty($b['harita']) ? '<div class="harita harita-genis gor">' . d_harita($b['harita']) . '</div>' : '');
       break;
     case 'cta':

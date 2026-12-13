@@ -4,6 +4,15 @@
 
 ---
 
+## Aşama 9 – Örnek sitelerde iletişim bölümü: yazılar solda, harita sağda (13.12.2026)
+**İstek:** Cem: "Yer sorun", "Masa ayırtın" gibi iletişim bölümlerinde harita aşağı kaymış görünüyor; yazılar solda, harita sağda, dikeyde ortalı olsun.
+
+**Yapılanlar:** Formsuz iletişim bölümlerinde başlık ve açıklama sol sütuna alındı; sol sütun ve harita yan yana, dikeyde ortalı. Harita yüksekliği sabitlendi (masaüstü 320–440 px, mobil 300 px). Mobilde tek sütun: yazılar üstte, harita altta. Formlu iletişim sayfaları (kurumsal/dinamik) değişmedi.
+
+**Değişen dosyalar:** app/views/demolar.php, css/demo/ortak.css, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Sardunya ve Çınaraltı masaüstünde, Nane mobilde (390 px) kontrol edildi.
+
 ## Aşama 8 – Her paket için örnek siteler: otel, restoran, diş hekimi (13.12.2026)
 **İstek:** Cem: Fiyatlar sayfasında 10 bin, 20 bin ve 30 bin TL paketlerinin altında otel, restoran ve diş hekimi için örnekler olsun; tıklanınca yeni sekmede açılsın. Amatör demo değil, önceki müşteri siteleri kadar profesyonel olsun; "uydurma" gibi garip yazılar olmasın.
 
