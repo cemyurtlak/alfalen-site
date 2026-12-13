@@ -1,0 +1,30 @@
+/* Mavi Lale: güven veren lacivert, açık mavi zemin, lale pembesi vurgu; serif başlık + sans gövde */
+:root{
+  --zemin:#ffffff; --zemin-2:#eef3fb; --metin:#132446; --soluk:#55627c; --cizgi:#dbe2ee;
+  --vurgu:#1f3f78; --vurgu-metin:#fff; --koyu:#132446; --koyu-metin:#eef3fb; --koyu-soluk:#a9b6d1;
+  --baslik:"Newsreader",Georgia,serif; --govde:"Figtree",system-ui,sans-serif; --baslik-agirlik:500; --baslik-izleme:-.02em;
+  --r:16px; --r-dg:10px; --lale:#e0607a;
+}
+.logo{color:var(--lale)}
+.logo-lale{width:28px;height:28px}
+.logo-yazi{font:600 1.35rem/1 var(--govde);letter-spacing:-.02em;color:var(--metin);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .66rem var(--govde);color:var(--soluk);margin-top:.25rem}
+.alt .logo-yazi{color:var(--koyu-metin)}.alt .logo-yazi small{color:var(--koyu-soluk)}
+.b-kahraman.v-mavi .k-gorsel::after{background:linear-gradient(90deg,rgba(19,36,70,.88) 0%,rgba(19,36,70,.6) 42%,rgba(19,36,70,0) 75%)}
+.v-mavi h1{font-size:clamp(2.8rem,6vw,5.2rem)}
+.v-mavi h1 em{color:#ffc2cd}
+.v-mavi .k-dg .dg{background:var(--lale);border-color:var(--lale)}
+.ust-yazi{color:var(--lale)}
+.kt{border:1px solid var(--cizgi);padding-top:.4rem}
+.kt-ic>.ikon{width:44px;height:44px;padding:9px;border-radius:12px;background:var(--zemin-2);color:var(--vurgu)}
+.kt h3{font-family:var(--govde);font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+.kt-link{color:var(--vurgu)}
+.mg-gorsel>img:first-child{border-radius:24px}
+.sb-ic{background:var(--zemin-2);max-width:none;padding-left:max(var(--pad),calc((100vw - var(--gen))/2));padding-right:max(var(--pad),calc((100vw - var(--gen))/2))}
+.b-sayfa-bas .sb-gorsel{height:clamp(200px,30vw,380px)}
+.liste h3{font-family:var(--govde);font-weight:700;font-size:1.15rem;color:var(--vurgu)}
+.sss summary{font-family:var(--govde)}
+.b-cta{background:var(--vurgu)}
+.b-cta .dg{background:var(--lale);border-color:var(--lale)}
+.b-cta .dg-2{background:transparent;border-color:#fff;color:#fff}
+.form h3{font-family:var(--govde);font-weight:700;font-size:1.25rem}

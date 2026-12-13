@@ -1,0 +1,38 @@
+/* Lumen Diş: kırık beyaz, meşe tonları, koyu petrol; yüksek kontrastlı Bodoni başlıklar */
+:root{
+  --zemin:#faf8f4; --zemin-2:#f0ebe3; --metin:#14272b; --soluk:#5d6a6b; --cizgi:#e2dcd2;
+  --vurgu:#0e3b43; --vurgu-metin:#faf8f4; --koyu:#0e3b43; --koyu-metin:#f3efe8; --koyu-soluk:#a8bcbd;
+  --baslik:"Bodoni Moda",Georgia,serif; --govde:"Outfit",system-ui,sans-serif; --baslik-agirlik:500; --baslik-izleme:-.02em;
+  --r:2px; --r-dg:999px; --mese:#b08d57;
+}
+.logo-yazi{font:500 1.5rem/1 var(--baslik);letter-spacing:.18em;color:var(--metin);display:flex;flex-direction:column}
+.logo-yazi small{font:400 .72rem var(--govde);letter-spacing:.06em;color:var(--mese);margin-top:.3rem}
+.alt .logo-yazi{color:var(--koyu-metin)}
+/* Çerçeveli kahraman: görsel kenarlardan içeride, metin altta çerçevenin üstüne biner */
+.b-kahraman.v-cerceve{padding:0 var(--pad);min-height:auto;color:var(--metin);display:block}
+.v-cerceve .k-gorsel{position:relative;inset:auto;height:min(72vh,680px);overflow:hidden;z-index:0}
+.v-cerceve .k-gorsel::after{display:none}
+.v-cerceve .k-ic{position:relative;margin-top:clamp(-9rem,-12vw,-5rem);padding:0;max-width:var(--gen)}
+.v-cerceve .k-metin{background:var(--zemin);padding:clamp(1.5rem,3.5vw,2.8rem) clamp(1.5rem,3.5vw,2.8rem) 1.4rem 0;max-width:44rem}
+.v-cerceve h1{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1}
+.v-cerceve h1 em{color:var(--mese)}
+.v-cerceve .ust-yazi{color:var(--mese)}
+.v-cerceve .k-alt{color:var(--soluk);opacity:1}
+.v-cerceve .dg-2{color:var(--metin)}
+.v-cerceve .k-bilgi{border-top-color:var(--cizgi);padding-bottom:1rem}
+.v-cerceve .k-bilgi span{color:var(--soluk)}
+.ust-yazi{color:var(--mese);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.b-bas h2,.mg-metin h2,.cta-ic h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.sb-ic h1{font-size:clamp(3rem,7vw,5.6rem)}
+.liste h3{font-size:1.6rem}
+.kt{border:1px solid var(--cizgi)}
+.kt-ic>.ikon{color:var(--mese)}
+.kt h3{font-size:1.5rem}
+.mg-gorsel>img:first-child{aspect-ratio:4/4.6}
+.mg-ikinci{border-color:var(--zemin-2)!important}
+.yz{border-top-color:var(--mese)}
+.yz h3{font-size:1.5rem}
+.r-secim [aria-pressed=true],.r-gunler [aria-pressed=true],.r-saatler [aria-pressed=true]{background:var(--vurgu)}
+.b-cta .dg{background:var(--zemin);color:var(--vurgu);border-color:var(--zemin)}
+.b-cta .dg-2{background:transparent;border-color:var(--zemin);color:var(--zemin)}
+.ozellikler .ikon,.il-satir .ikon{color:var(--mese)}

@@ -1,0 +1,37 @@
+/* Sardunya Pansiyon: badanalı taş, sardunya kırmızısı, zeytin yeşili; kemerli pencereler */
+:root{
+  --zemin:#f6f5f1; --zemin-2:#ebe8e0; --metin:#232a22; --soluk:#5f665c; --cizgi:#d9d5ca;
+  --vurgu:#b5303a; --vurgu-metin:#fff; --koyu:#2e3b2c; --koyu-metin:#f1efe8; --koyu-soluk:#b9bfb2;
+  --baslik:"Fraunces",Georgia,serif; --govde:"Manrope",system-ui,sans-serif; --baslik-agirlik:400; --baslik-izleme:-.02em;
+  --r:6px; --r-dg:4px;
+}
+h1,h2,h3{font-variation-settings:"SOFT" 100,"WONK" 0}
+.logo{color:var(--vurgu)}
+.logo-cicek{width:30px;height:30px}
+.logo-yazi{font-family:var(--baslik);font-size:1.55rem;color:var(--metin);display:flex;flex-direction:column;line-height:1}
+.logo-yazi small{font:600 .68rem var(--govde);letter-spacing:.08em;color:var(--soluk);margin-top:.25rem}
+.alt .logo-yazi{color:var(--koyu-metin)}.alt .logo-yazi small{color:var(--koyu-soluk)}.alt .logo{color:#e8a7a7}
+
+/* Kahraman: metin solda kemerli bir pano içinde */
+.b-kahraman{min-height:min(92vh,860px)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(20,26,19,.62) 0%,rgba(20,26,19,.25) 45%,rgba(0,0,0,0) 70%),linear-gradient(0deg,rgba(20,26,19,.45),transparent 40%)}
+.b-kahraman h1{font-size:clamp(2.7rem,6vw,5rem);max-width:13ch}
+.b-kahraman h1 em{color:#f2c4b8}
+.k-dg .dg{background:var(--vurgu);border-color:var(--vurgu)}
+.k-dg .dg-2{background:transparent;border-color:rgba(255,255,255,.7)}
+
+/* Kemerli görseller */
+.mg-gorsel>img:first-child{border-radius:999px 999px var(--r) var(--r);aspect-ratio:4/4.6}
+.mg-ikinci{border-radius:50%!important;border-color:var(--zemin)!important}
+.kt{background:transparent!important;border-radius:0}
+.kt:hover{box-shadow:none}
+.kt-gorsel{border-radius:200px 200px 4px 4px;aspect-ratio:4/4.4}
+.kt-ic{padding:1.2rem .2rem 0}
+.kt h3{font-size:1.7rem}
+.kt-oz li{border-color:#cfc9bb}
+
+.ust-yazi{letter-spacing:.02em}
+.b-ozellikler{border-top:1px solid var(--cizgi)}
+.b-galeri .gl{border-radius:4px}
+.galeri .gl:nth-child(1){border-radius:200px 200px 4px 4px}
+.alt{background:var(--koyu)}

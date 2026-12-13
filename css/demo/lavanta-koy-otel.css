@@ -1,0 +1,33 @@
+/* Lavanta Koy: beyaz, çam yeşili, lavanta; ince geometrik sans + zarif serif */
+:root{
+  --zemin:#fcfcfa; --zemin-2:#f1f0f5; --metin:#26301f; --soluk:#5e6658; --cizgi:#e0dfe6;
+  --vurgu:#6d5ba3; --vurgu-metin:#fff; --koyu:#2b3526; --koyu-metin:#f3f2f7; --koyu-soluk:#b8bdb1;
+  --baslik:"Instrument Serif",Georgia,serif; --govde:"Jost",system-ui,sans-serif; --baslik-agirlik:400; --baslik-izleme:-.01em;
+  --r:4px; --r-dg:999px;
+}
+.logo-yazi{font:400 1.9rem/1 var(--baslik);color:var(--metin);display:flex;align-items:baseline;gap:.35rem}
+.logo-yazi i{font:500 .72rem var(--govde);letter-spacing:.3em;text-transform:uppercase;color:var(--vurgu);font-style:normal}
+.alt .logo-yazi{color:var(--koyu-metin)}.alt .logo-yazi i{color:#c3b8e6}
+.b-kahraman{min-height:min(94vh,900px)}
+.b-kahraman h1{font-size:clamp(3.2rem,8vw,7rem);line-height:.95}
+.b-kahraman h1 em{color:#d9cff7}
+.b-kahraman .k-gorsel::after{background:linear-gradient(0deg,rgba(25,32,22,.75) 0%,rgba(25,32,22,.1) 60%),linear-gradient(90deg,rgba(25,32,22,.55),rgba(25,32,22,0) 60%)}
+.k-dg .dg{background:#fff;color:var(--metin);border-color:#fff}
+.b-bas h2,.mg-metin h2,.cta-ic h2{font-size:clamp(2.4rem,5vw,4rem)}
+.sb-ic h1{font-size:clamp(3rem,7vw,5.8rem)}
+.ust-yazi{color:var(--vurgu);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem}
+.kampanya-serit{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--vurgu);color:#fff;border-radius:999px;padding:.8rem 1.2rem .8rem .8rem;margin-top:calc(var(--bosluk) * -1 + 1.5rem)}
+.kampanya-serit .etiket-kamp{background:#fff;color:var(--vurgu);margin:0;font-size:.9rem;padding:.35rem .8rem}
+.kampanya-serit span:last-child{opacity:.85}
+.b-html{padding-bottom:0}
+.kt{border:1px solid var(--cizgi)}
+.kt-gorsel{aspect-ratio:4/3.3}
+.kt h3{font-size:1.9rem}
+.kt-fiyat{font-family:var(--govde);color:var(--vurgu)!important;font-size:1.05rem}
+.mg-gorsel>img:first-child{border-radius:4px}
+.ozellikler .ikon{color:var(--vurgu)}
+.m-ara{border-radius:16px}
+.m-oda{border-radius:16px}
+.m-fiyat b{font-size:1.9rem}
+.b-cta .dg{background:#fff;color:var(--metin);border-color:#fff}
+.b-cta .dg-2{background:transparent;border-color:#fff;color:#fff}

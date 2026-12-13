@@ -56,6 +56,8 @@ switch (true) {
   // Demo siteler kendi tasarımında, Türkçe + İngilizce; Alfalen çeviri sözlüğünden geçmez
   case $route === 'GET /ornek/restoran':
     header('Content-Type: text/html; charset=utf-8'); header('X-Robots-Tag: noindex'); echo page_ornek_restoran(I18n::lang()); break;
+  case $method === 'GET' && str_starts_with($path, '/ornek/') && ($demo = demo_yonlendir($path)) !== null:
+    header('Content-Type: text/html; charset=utf-8'); header('X-Robots-Tag: noindex'); echo $demo; break;
   case $route === 'POST /api/ornek-sohbet':
     if (Spam::engelli()) { json_out(['ok' => true, 'cevap' => '…', 'secenekler' => []]); break; }
     json_out(Ornek::restoran(body(), (string)($_SERVER['REMOTE_ADDR'] ?? ''))); break;

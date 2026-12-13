@@ -4,6 +4,25 @@
 
 ---
 
+## Aşama 8 – Her paket için örnek siteler: otel, restoran, diş hekimi (13.12.2026)
+**İstek:** Cem: Fiyatlar sayfasında 10 bin, 20 bin ve 30 bin TL paketlerinin altında otel, restoran ve diş hekimi için örnekler olsun; tıklanınca yeni sekmede açılsın. Amatör demo değil, önceki müşteri siteleri kadar profesyonel olsun; "uydurma" gibi garip yazılar olmasın.
+
+**Yapılanlar:**
+- 8 yeni örnek site (restoran dinamik örneği mevcut Pupa):
+  - Tanıtım sayfası (tek sayfa): Sardunya Pansiyon (Kaleiçi), Çınaraltı Ocakbaşı (Muratpaşa), Nane Diş Muayenehanesi (Konyaaltı).
+  - Kurumsal web sitesi (5–6 sayfa, formlu): Kordon Butik Otel (Konyaaltı), Fesleğen Bistro (Lara; menü, özel günler formu), Mavi Lale Ağız ve Diş Sağlığı Polikliniği (tedaviler, hasta rehberi, randevu talebi).
+  - Dinamik web sitesi: Lavanta Koy Otel (Kemer; tarih seçip müsaitlik ve toplam fiyat, kampanya, yönetim paneli), Lumen Diş Kliniği (Lara; online randevu: işlem–gün–saat, duyurular, yönetim paneli).
+- Her sitenin kendi renkleri, yazı tipleri (yerel woff2) ve imza ayrıntıları var; ortak iskelet: menü, mobil menü, kaydırınca beliren bölümler, galeri büyütme, formlar, Google harita.
+- Fotoğraflar Cem’in Gemini hesabıyla üretildi (her site için bir kapak + dört fotoğraf).
+- Dinamik örneklerde panelde yapılan değişiklik (fiyat, satışta, kampanya; çalışma saati, kapalı gün, duyuru) siteye anında yansır; örnekte yalnız ziyaretçinin tarayıcısında saklanır.
+- Fiyatlar sayfası (ve ana sayfadaki fiyat bölümü): her paketin altında "Örnek tasarımlar: Otel · Restoran · Diş hekimi" bağlantıları, yeni sekmede.
+- `/ornek-siteler` yeniden düzenlendi: paket paket 9 örnek, yeni sekmede açılır (7 dil).
+- Asistanın bilgi kaynağına (bilgi_body) örnek sitelerin listesi eklendi.
+
+**Değişen dosyalar:** app/views/demolar.php (yeni), app/demolar/*.php + _fontlar.json (yeni), css/demo/*.css (yeni), js/demo.js (yeni), fonts/demo/* (yeni), images/demo/* (yeni), app/views/ornekler.php, app/views/pages.php, app/router.php, app/bootstrap.php, css/site.css, app/locales/{en,ru,de,es,fr,ar}.json, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Çeviri denetimi 6 dilde 0 eksik. 9 örneğin bütün sayfaları 200; olmayan sayfa 404. Masaüstü (1366) ve mobil (390) ekran görüntüleri kontrol edildi; Lavanta müsaitlik/fiyat ve panel, Lumen online randevu çalışıyor, konsolda hata yok. Fiyatlar sayfası TR masaüstü ve AR mobilde kontrol edildi.
+
 ## Aşama 7 – Restoran demosu: masadan sipariş + rezervasyon, daha hareketli tasarım, demo harcama tavanı (11.12.2026)
 **İstek:** Cem: hazır cevap düğmelerinin bir kısmı görünmüyor; balık restoranları genelde kurye hizmeti vermez, sipariş restoran içi gibi olsun; site daha hareketli olsun, gereksiz boşluklar kalksın; çok mesajla Claude bütçesi bitebilir mi; şeritteki "Bu, Alfalen’in hazırladığı uydurma bir restoranın sitesidir." yazısı kalksın; örnek siteler yeni sekmede açılsın.
 

@@ -52,20 +52,23 @@ const RESTORAN = [
 ];
 
 /* ---------- Örnek siteler listesi (Alfalen sitesinde, 7 dil) ---------- */
-const ORNEKLER = [
-  ['/ornek/restoran', 'Restoran', 'Pupa Balık & Meze', 'Menü, kampanyalar, masadan sipariş ve rezervasyon. Yapay zekâ asistanına yazıp kendiniz deneyin.', 'Dinamik web sitesi + Site içi yapay zekâ asistanı', 'ornek-restoran'],
-];
-
+// Paket örnekleri app/views/demolar.php içindedir (DEMO_HARITA); restoran dinamik örneği bu dosyadaki /ornek/restoran'dır.
 function page_ornek_siteler(): string {
-  $kart = '';
-  foreach (ORNEKLER as [$href, $tur, $ad, $acik, $paket, $img]) {
-    $kart .= '<article class="vitrin"><a class="vitrin-gorsel" href="' . $href . '" target="_blank" rel="noopener" aria-label="' . esc($ad) . '"><div class="tarayici"><div class="tarayici-bar"><i></i><i></i><i></i><span>' . esc($tur) . '</span></div><img src="/images/ornek/' . $img . (I18n::lang() === 'tr' ? '' : '-en') . '-kart.webp" width="1200" height="750" alt="" loading="lazy"></div></a>'
-      . '<div class="vitrin-metin"><p class="alan">' . esc($tur) . '</p><h2><!--i18n-off-->' . esc($ad) . '<!--i18n-on--></h2><p>' . esc($acik) . '</p>'
-      . '<p class="ornek-paket">' . esc($paket) . '</p><p><a class="btn" href="' . $href . '" target="_blank" rel="noopener">Örneği açın</a></p></div></article>';
+  $bolum = ''; $i = 0;
+  $ozet = ['tanitim' => 'Tek sayfada işletmenizi, hizmetlerinizi ve iletişim bilgilerinizi anlatan site.', 'kurumsal' => 'Hizmetler, hakkımızda, galeri ve iletişim gibi bölümleri olan çok sayfalı site.', 'dinamik' => 'Fiyat, müsaitlik, randevu ya da menü gibi bilgilerin panelden güncellendiği site.'];
+  foreach (demo_liste() as $paket => $liste) {
+    [$pAd, $pTl] = DEMO_PAKETLER[$paket];
+    $kart = '';
+    foreach ($liste as [$sektor, $ad, $url, $img]) {
+      $src = $img === 'ornek-restoran' ? '/images/ornek/ornek-restoran' . (I18n::lang() === 'tr' ? '' : '-en') . '-kart.webp' : '/images/demo/' . $img . '.webp';
+      $kart .= '<a class="ors-kart" href="@@' . $url . '" target="_blank" rel="noopener"><div class="tarayici"><div class="tarayici-bar"><i></i><i></i><i></i></div><img src="' . $src . '" width="1200" height="750" alt="" loading="lazy"></div>'
+        . '<span class="ors-sektor">' . esc(DEMO_SEKTORLER[$sektor]) . '</span><b><!--i18n-off-->' . esc($ad) . '<!--i18n-on--></b><span class="ors-ac">Örneği açın</span></a>';
+    }
+    $bolum .= '<section class="ors-paket' . ($i++ % 2 ? ' ors-acik' : '') . '"><div class="wrap"><header class="ors-bas"><div><h2>' . esc($pAd) . '</h2><p>' . esc($ozet[$paket]) . '</p></div><p class="ors-fiyat"><b>' . esc($pTl) . ' TL + KDV</b><span>başlangıç fiyatı</span></p></header><div class="ors-kartlar">' . $kart . '</div></div></section>';
   }
-  return layout(['path' => '/ornek-siteler', 'title' => 'Örnek Siteler', 'description' => 'Alfalen ile site yaptırdığınızda neye sahip olacağınızı görün: çalışan örnek siteler ve yapay zekâ asistanları. Restoran örneğinde siparişi kendiniz deneyin.',
-    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Örnek siteler</h1><p class="lead">Site yaptırdığınızda tam olarak neye sahip olacağınızı burada görün. Örnek işletmeler için hazırlandı ama her şey çalışıyor: menüyü gezin, asistana yazın, sipariş verin, rezervasyon yapın.</p></div></section>'
-      . '<section class="blok"><div class="wrap vitrinler">' . $kart . '<p class="ornek-yakinda">Otel, okul ve şirket örnekleri de yakında burada.</p></div></section>' . cta_bant()]);
+  return layout(['path' => '/ornek-siteler', 'title' => 'Örnek Siteler', 'description' => 'Her paket için otel, restoran ve diş hekimi örnek siteleri: site yaptırdığınızda neye sahip olacağınızı görün.',
+    'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Örnek siteler</h1><p class="lead">Her paket için otel, restoran ve diş hekimi örnekleri. Site yaptırdığınızda tam olarak neye sahip olacağınızı burada görün; örnekler yeni sekmede açılır.</p></div></section>'
+      . $bolum . '<section class="blok"><div class="wrap"><p class="blok-alt"><a href="/fiyatlar">Paketleri ve ek hizmetleri karşılaştırın</a></p></div></section>' . cta_bant()]);
 }
 
 /* ---------- Restoran demosu sayfası (kendi tasarımı; Alfalen çevirisinden geçmez) ---------- */

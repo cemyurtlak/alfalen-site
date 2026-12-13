@@ -1,0 +1,47 @@
+/* Kordon Butik Otel: gece mavisi, pirinç; ince serif başlıklar, ince çizgiler */
+:root{
+  --zemin:#fbfaf7; --zemin-2:#f0ede6; --metin:#14232f; --soluk:#5b6873; --cizgi:#dcd6cb;
+  --vurgu:#14232f; --vurgu-metin:#fbfaf7; --koyu:#14232f; --koyu-metin:#f1ece2; --koyu-soluk:#a9b3bb;
+  --baslik:"Cormorant Garamond",Georgia,serif; --govde:"Inter Tight",system-ui,sans-serif; --baslik-agirlik:500; --baslik-izleme:-.01em;
+  --r:0px; --r-dg:0px; --pirinc:#a8814f;
+}
+body{font-size:1rem}
+.logo-yazi{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.logo-yazi b{font:500 1.9rem/1 var(--baslik);letter-spacing:.01em;color:var(--metin)}
+.logo-yazi small{font:500 .66rem var(--govde);letter-spacing:.16em;text-transform:uppercase;color:var(--pirinc);margin-top:.2rem}
+.alt .logo-yazi b{color:var(--koyu-metin)}
+.dg{letter-spacing:.04em;font-weight:500}
+.b-kahraman h1{font-size:clamp(3rem,7vw,6.2rem);font-weight:400;line-height:1}
+.b-kahraman h1 em{color:#e9d3ad}
+.b-kahraman .k-ic{justify-content:center;text-align:center;align-items:center}
+.b-kahraman .k-metin{margin:0 auto}
+.b-kahraman .k-alt{margin-left:auto;margin-right:auto}
+.b-kahraman .k-dg{justify-content:center}
+.b-kahraman .k-bilgi{justify-content:center}
+.b-kahraman .k-gorsel::after{background:linear-gradient(180deg,rgba(10,20,30,.35),rgba(10,20,30,.2) 40%,rgba(10,20,30,.55))}
+.k-dg .dg{background:#fbfaf7;color:var(--metin);border-color:#fbfaf7}
+.ust-yazi{color:var(--pirinc);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.b-bas h2,.mg-metin h2,.cta-ic h2{font-weight:400;font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.sb-ic h1{font-weight:400;font-size:clamp(3rem,7vw,5.6rem)}
+.sb-ic{border-bottom:1px solid var(--cizgi);text-align:center}
+.sb-ic p{margin-left:auto;margin-right:auto}
+.kt{border:1px solid var(--cizgi);background:var(--zemin)}
+.kt h3{font-size:1.75rem;font-weight:500}
+.kt-link{color:var(--pirinc)}
+.kt-oz li{border-radius:0}
+.mg-gorsel img{border-radius:0}
+.mg-gorsel{padding:0 0 1.2rem 1.2rem}
+.mg-gorsel::before{content:"";position:absolute;inset:1.2rem 1.2rem 0 0;border:1px solid var(--pirinc);z-index:-1}
+.mg{isolation:isolate}
+.ozellikler .ikon,.il-satir .ikon{color:var(--pirinc)}
+.tikli li::before{border-color:var(--pirinc)}
+.b-alinti p{font-style:italic;font-size:clamp(2rem,4vw,3.2rem)}
+.b-cta{text-align:center}
+.cta-ic{justify-items:center}
+.cta-ic h2{max-width:22ch}
+.cta-dg .dg{background:#fbfaf7;color:var(--metin);border-color:#fbfaf7}
+.cta-dg .dg-2{background:transparent;color:#fbfaf7;border-color:#fbfaf7}
+.form{border-radius:0}
+.form input,.form select,.form textarea{border-radius:0}
+.galeri .gl{border-radius:0}
+.ust-nav a{font-size:.9rem;letter-spacing:.02em}

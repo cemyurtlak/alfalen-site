@@ -127,10 +127,13 @@ const FIYAT_NOT = 'Fiyatlar başlangıç fiyatıdır. Kesin fiyat, ön görüşm
 
 function fiyat_bolum(bool $sayfa = false): string {
   $kart = '';
+  $ornek = demo_liste(); $paketAnahtar = array_keys(DEMO_PAKETLER);
   foreach (FIYATLAR as $i => [$ad, $tl, $ozet, $madde]) {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $madde));
+    $orn = '';
+    foreach ($ornek[$paketAnahtar[$i]] ?? [] as [$sektor, $sAd, $url]) $orn .= '<a href="@@' . $url . '" target="_blank" rel="noopener">' . esc(DEMO_SEKTORLER[$sektor]) . '</a>';
     $kart .= '<article class="paket' . ($i === 2 ? ' paket-one' : '') . '">' . ($i === 2 ? '<span class="paket-rozet">En çok tercih edilen</span>' : '')
-      . '<h3>' . esc($ad) . '</h3><p class="paket-fiyat"><b>' . esc($tl) . ' TL + KDV</b><span>başlangıç fiyatı</span></p><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul></article>';
+      . '<h3>' . esc($ad) . '</h3><p class="paket-fiyat"><b>' . esc($tl) . ' TL + KDV</b><span>başlangıç fiyatı</span></p><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul>' . ($orn ? '<div class="paket-ornek"><span>Örnek tasarımlar</span><div>' . $orn . '</div></div>' : '') . '</article>';
   }
   $ek = '';
   foreach (FIYAT_EK as [$ad, $tl, $not]) $ek .= '<li><div><b>' . esc($ad) . '</b><span>' . esc($not) . '</span></div><strong>' . esc($tl) . '</strong></li>';
@@ -407,7 +410,7 @@ function bilgi_body(): string {
   foreach (HIZMETLER as [$k, $ad, $ozet, $m]) $h .= '<h3>' . esc($ad) . '</h3><p>' . esc($ozet) . '</p><ul>' . implode('', array_map(fn($x) => '<li>' . esc($x) . '</li>', $m)) . '</ul>';
   $h .= '<h2>Referanslar</h2>';
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
-  $h .= '<h2>Örnek siteler</h2><p>Alfalen, yaptırılacak sitenin nasıl olacağını göstermek için uydurma işletmelerle çalışan örnek siteler hazırladı (gerçek müşteri değildir, referans olarak sunma): alfalen.com/ornek-siteler. Şu an hazır olan: Pupa Balık &amp; Meze adlı örnek restoran sitesi (alfalen.com/ornek/restoran) — menü, kampanyalar ve yapay zekâ asistanı: masadaki QR kodla masadan sipariş ve rezervasyon (kişi adı/telefonu isterse yalnız kendi cihazında hatırlanır); paket: Dinamik web sitesi + site içi yapay zekâ asistanı. Otel, okul ve şirket örnekleri yakında eklenecek.</p>';
+  $h .= '<h2>Örnek siteler</h2><p>Alfalen her fiyat paketi için otel, restoran ve diş hekimi örnek siteleri hazırladı (örnek işletmelerdir, gerçek müşteri değildir; referans olarak sunma). Hepsi alfalen.com/ornek-siteler sayfasında ve Fiyatlar sayfasında her paketin altında “Örnek tasarımlar” olarak yer alır. Tanıtım sayfası (10.000 TL + KDV): Sardunya Pansiyon, Çınaraltı Ocakbaşı, Nane Diş Muayenehanesi. Kurumsal web sitesi (20.000 TL + KDV): Kordon Butik Otel, Fesleğen Bistro, Mavi Lale Ağız ve Diş Sağlığı Polikliniği. Dinamik web sitesi (30.000 TL + KDV): Lavanta Koy Otel (online müsaitlik ve fiyat, yönetim paneli), Pupa Balık &amp; Meze (yapay zekâ asistanıyla masadan sipariş ve rezervasyon), Lumen Diş Kliniği (online randevu, duyurular, yönetim paneli).</p>';
   $h .= '<h2>Çalışma süreci</h2><ol>' . implode('', array_map(fn($x) => '<li>' . esc($x[0]) . ': ' . esc($x[1]) . '</li>', SURECLER)) . '</ol>';
   $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, SOSYAL_SSS, OYUN_SSS, DANIS_SSS)));
   $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Sosyal medya danışmanlığı: alfalen.com/sosyal-medya-danismanligi · Eğitici oyun tasarımı: alfalen.com/egitici-oyun-tasarimi · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';

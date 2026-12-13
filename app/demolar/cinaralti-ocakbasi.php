@@ -1,0 +1,35 @@
+<?php
+// Tanıtım sayfası (10.000 TL) · Restoran örneği: tek sayfa
+return [
+  'paket' => 'tanitim', 'sektor' => 'restoran',
+  'ad' => 'Çınaraltı Ocakbaşı', 'slogan' => 'Kömür ateşinde kebap',
+  'aciklama' => 'Muratpaşa’da asırlık bir çınarın altında ocakbaşı: kömür ateşinde Adana, şiş ve mevsim mezeleri.',
+  'renk' => '#16120f', 'fontlar' => ['Bricolage Grotesque'], 'on_yukle' => ['bricolage-grotesque-latin-wght-normal.woff2'],
+  'logo' => '<span class="logo-yazi">ÇINARALTI<small>ocakbaşı · 1 çınar, 1 ocak</small></span>',
+  'menu' => [['Ocak', 'ocak'], ['Menü', 'menu'], ['Avlu', 'avlu'], ['Ulaşım', 'iletisim']],
+  'ust_dugme' => ['Masa ayırtın', 'iletisim'],
+  'alt_yazi' => 'Kömür ateşi, zırhla çekilmiş kıyma ve çınarın gölgesi.',
+  'alt_bilgi' => [['Adres', 'Muratpaşa / Antalya'], ['Açık', 'Her gün 12:00–24:00'], ['Rezervasyon', 'WhatsApp ya da telefon']],
+  'sayfalar' => ['' => ['bolumler' => [
+    ['tip' => 'kahraman', 'gorsel' => 'cinaralti-kahraman', 'alt' => 'Kömür ateşinde Adana kebap şişleri', 'ust' => 'Muratpaşa · Antalya',
+      'baslik' => 'Ateş yanıyor.<br>Şişler hazır.',
+      'metin' => 'Asırlık bir çınarın altında, meşe kömürü ateşinde pişen kebaplar ve her gün hazırlanan mezeler.',
+      'dugmeler' => [['Masa ayırtın', '#iletisim'], ['Menüye bakın', '#menu']],
+      'bilgi' => [['Her gün', '12:00–24:00'], ['Avlu', '80 kişilik'], ['Ocak', 'Meşe kömürü']]],
+    ['tip' => 'metin-gorsel', 'id' => 'ocak', 'tema' => 'koyu', 'ust' => 'Ocak', 'h' => 'Kıymayı zırhla çekiyor, şişi elde açıyoruz',
+      'metin' => "Etimizi her sabah kasaptan parça alıyor, kıymayı zırhla kendimiz çekiyoruz. Şişler elde açılıyor, ocağa meşe kömürü dışında bir şey girmiyor.\n\nUstamız masanızın önündeki ocakta pişirir; isterseniz ocağın başına oturup izleyebilirsiniz.",
+      'liste' => ['Zırh kıyması, günlük et', 'Meşe kömürü, açık ocak', 'Lavaş fırından sıcak'],
+      'gorsel' => 'cinaralti-2', 'alt' => 'Ustanın şişleri çevirdiği ocak', 'gorsel2' => 'cinaralti-1'],
+    ['tip' => 'menu', 'id' => 'menu', 'tema' => 'koyu', 'baslik' => 'Menü', 'ozet' => 'Kısa bir menü; çünkü her şey ocaktan geçiyor.',
+      'kategoriler' => [
+        ['Ocaktan', [['Adana kebap', '540 ₺', 'Zırh kıyması, lavaş, közlenmiş domates ve biber'], ['Urfa kebap', '540 ₺', 'Acısız, sumaklı soğan ile'], ['Kuzu şiş', '620 ₺', 'Kuzu but, ocakta közlenmiş sebze'], ['Tavuk kanat', '420 ₺', 'Yoğurtlu, pul biberli marine'], ['Ciğer şiş', '480 ₺', 'Kuyruk yağıyla, sumak ve maydanoz']]],
+        ['Mezeler', [['Ezme', '140 ₺', 'Elde kıyılmış, nar ekşili'], ['Cacık', '120 ₺', 'Süzme yoğurt, salatalık, nane'], ['Haydari', '140 ₺', 'Dereotu ve sarımsakla'], ['Közlenmiş patlıcan', '160 ₺', 'Yoğurtlu ya da zeytinyağlı'], ['Gavurdağı', '170 ₺', 'Ceviz ve nar ekşisiyle']]],
+        ['İçecekler', [['Yayık ayranı', '70 ₺', 'Bakır tasta, köpüklü'], ['Şalgam', '70 ₺', 'Acılı ya da acısız'], ['Ev yapımı limonata', '90 ₺', ''], ['Türk kahvesi', '80 ₺', 'Közde pişer']]],
+      ], 'not' => 'Fiyatlara KDV dahildir.'],
+    ['tip' => 'galeri', 'id' => 'avlu', 'tema' => 'koyu', 'baslik' => 'Çınarın altında',
+      'gorseller' => [['cinaralti-3', 'Çınar ağacının altında akşam avlusu'], ['cinaralti-1', 'Adana kebap'], ['cinaralti-4', 'Mezeler ve ayran'], ['cinaralti-kahraman', 'Ocak']]],
+    ['tip' => 'iletisim', 'id' => 'iletisim', 'tema' => 'koyu', 'baslik' => 'Masanızı ayırtın', 'ozet' => 'Hafta sonu akşamları avlu dolu oluyor; önceden yazmanızı öneririz.',
+      'satirlar' => [['konum', 'Adres', 'Muratpaşa / Antalya'], ['saat', 'Çalışma saatleri', 'Her gün 12:00–24:00'], ['whatsapp', 'Rezervasyon', 'WhatsApp’tan masa ayırtın']],
+      'harita' => 'Muratpaşa, Antalya'],
+  ]]],
+];

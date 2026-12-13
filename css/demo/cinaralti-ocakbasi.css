@@ -1,0 +1,30 @@
+/* Çınaraltı Ocakbaşı: kömür siyahı, köz turuncusu; iri, sıkışık grotesk yazı */
+:root{
+  --zemin:#16120f; --zemin-2:#1f1a16; --metin:#f2ebe3; --soluk:#a99d91; --cizgi:#3a312a;
+  --vurgu:#ef6a2d; --vurgu-metin:#16120f; --koyu:#16120f; --koyu-metin:#f2ebe3; --koyu-soluk:#a99d91;
+  --baslik:"Bricolage Grotesque",system-ui,sans-serif; --govde:"Bricolage Grotesque",system-ui,sans-serif; --baslik-agirlik:800; --baslik-izleme:-.035em;
+  --r:2px; --r-dg:2px;
+}
+body{font-variation-settings:"wdth" 100}
+h1,h2,h3{font-variation-settings:"wdth" 75,"opsz" 96;text-transform:none}
+.logo-yazi{font:800 1.45rem/1 var(--baslik);font-variation-settings:"wdth" 75;letter-spacing:.02em;display:flex;flex-direction:column;color:var(--metin)}
+.logo-yazi small{font:500 .7rem var(--govde);letter-spacing:.02em;color:var(--vurgu);margin-top:.3rem}
+.ust{background:color-mix(in srgb,#16120f 88%,transparent)}
+.b-kahraman h1{font-size:clamp(3.4rem,10vw,8.5rem);line-height:.9;text-transform:uppercase;font-variation-settings:"wdth" 75}
+.b-kahraman .k-gorsel::after{background:linear-gradient(0deg,rgba(22,18,15,.95) 0%,rgba(22,18,15,.35) 50%,rgba(22,18,15,.2) 100%)}
+.k-dg .dg{background:var(--vurgu);border-color:var(--vurgu);color:#16120f}
+.b-bas h2,.mg-metin h2{font-size:clamp(2.4rem,6vw,4.6rem);text-transform:uppercase;line-height:.95}
+.ust-yazi{color:var(--vurgu);text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+.mg-gorsel>img:first-child{aspect-ratio:4/5;filter:saturate(1.05) contrast(1.05)}
+.mg-ikinci{border-color:var(--zemin)!important;border-radius:2px!important}
+.tikli li::before{border-color:var(--vurgu)}
+.sekmeler button{border-color:var(--cizgi);text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:.85rem}
+.mn-ad{font-family:var(--govde);font-weight:700;font-size:1.3rem;font-variation-settings:"wdth" 85}
+.mn-fiyat{color:var(--vurgu);font-size:1.15rem}
+.mn-cizgi{border-bottom-color:#4a3e35}
+.b-menu{background:#1c1713}
+.b-galeri .gl{border-radius:2px}
+.form,.harita{border-color:var(--cizgi)}
+.alt{border-top:1px solid var(--cizgi)}
+.dg-2{color:var(--metin)}
+.kt-oz li{border-color:var(--cizgi)}
