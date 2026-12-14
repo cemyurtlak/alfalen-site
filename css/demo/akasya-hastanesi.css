@@ -1,0 +1,10 @@
+/* Akasya: hastane laciverti, gök; Newsreader + Manrope */
+:root{--zemin:#fafbfd;--zemin-2:#edf2f8;--metin:#13223a;--soluk:#55627a;--cizgi:#dce3ee;--vurgu:#1b3f6b;--vurgu-metin:#fff;--koyu:#152f52;--koyu-metin:#eef3fa;--koyu-soluk:#a4b6d0;
+--baslik:"Newsreader",Georgia,serif;--govde:"Manrope",system-ui,sans-serif;--baslik-agirlik:500;--baslik-izleme:-.02em;--r:8px;--r-dg:8px;--gok:#a9d2ff}
+.logo-yazi{font:600 1.7rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:600 .6rem var(--govde);color:var(--soluk);letter-spacing:.2em;text-transform:uppercase;margin-top:.2rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:1}
+.b-kahraman h1 em{color:var(--gok)}.b-kahraman .ust-yazi{color:var(--gok)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(10,24,44,.86) 0%,rgba(10,24,44,.48) 55%,rgba(10,24,44,.1) 90%)}
+.ust-yazi{color:#2e6bb5}.liste h3{color:var(--vurgu)}

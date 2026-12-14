@@ -1,0 +1,10 @@
+/* Defne: petrol yeşili, nane; Figtree */
+:root{--zemin:#fbfdfd;--zemin-2:#eaf4f4;--metin:#102b30;--soluk:#53686c;--cizgi:#d7e6e7;--vurgu:#11545e;--vurgu-metin:#fff;--koyu:#0e3b42;--koyu-metin:#eef7f7;--koyu-soluk:#9fc2c6;
+--baslik:"Figtree",system-ui,sans-serif;--govde:"Figtree",system-ui,sans-serif;--baslik-agirlik:700;--baslik-izleme:-.03em;--r:14px;--r-dg:999px;--nane:#9ee6da}
+.logo-yazi{font:800 1.5rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .64rem var(--govde);color:var(--soluk);letter-spacing:.12em;margin-top:.15rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.7rem,6.2vw,5.2rem);line-height:1}
+.b-kahraman h1 em{font-style:normal;color:var(--nane)}.b-kahraman .ust-yazi{color:var(--nane)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(8,36,40,.86) 0%,rgba(8,36,40,.46) 55%,rgba(8,36,40,.1) 90%)}
+.ust-yazi{color:#14808c}.ozellikler .ikon{color:#14808c}

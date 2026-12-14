@@ -351,7 +351,8 @@ html.menu-acik .chat-fab,html.menu-acik .wa-fab{display:none}
 .paket-fiyat b{font-size:clamp(1.9rem,3.2vw,2.4rem);font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1.1}
 .paket-fiyat span{color:var(--muted);font-size:.92rem}
 .paket > p{color:var(--muted);font-size:.95rem}
-.paket .tik{margin-top:auto}
+.paket .tik{margin-top:1.2rem;margin-bottom:1.3rem}
+.paket .paket-ornek{margin-top:auto}
 .paket-ornek{margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid var(--line)}
 .paket-ornek>span{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:.6rem}
 .paket-ornek div{display:flex;flex-wrap:wrap;gap:.45rem}

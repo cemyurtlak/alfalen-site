@@ -1,0 +1,10 @@
+/* Yelken: lacivert, deniz turkuazı; Fraunces + Figtree */
+:root{--zemin:#fafbfc;--zemin-2:#ebf2f6;--metin:#12213a;--soluk:#566277;--cizgi:#dae3ec;--vurgu:#173b6c;--vurgu-metin:#fff;--koyu:#122d53;--koyu-metin:#eef3f9;--koyu-soluk:#a3b5cf;
+--baslik:"Fraunces",Georgia,serif;--govde:"Figtree",system-ui,sans-serif;--baslik-agirlik:600;--baslik-izleme:-.02em;--r:10px;--r-dg:999px;--turkuaz:#7fd6d0}
+.logo-yazi{font:700 1.7rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:600 .6rem var(--govde);color:var(--soluk);letter-spacing:.22em;text-transform:uppercase;margin-top:.2rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:1}
+.b-kahraman h1 em{color:var(--turkuaz)}.b-kahraman .ust-yazi{color:var(--turkuaz)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(10,22,42,.86) 0%,rgba(10,22,42,.46) 55%,rgba(10,22,42,.1) 90%)}
+.ust-yazi{color:#1d8a84}.liste h3{color:var(--vurgu)}

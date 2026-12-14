@@ -12,8 +12,8 @@ const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Di
 
 // Paket => sektör => adres. Restoran dinamik örneği ayrı dosyadadır (ornekler.php, /ornek/restoran).
 const DEMO_HARITA = [
-  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'guzellik' => 'nar-cicegi-guzellik', 'emlak' => 'kiyi-emlak', 'dans' => 'ritim-dans', 'spor' => 'demir-spor', 'pilates' => 'denge-pilates', 'hukuk' => 'terazi-hukuk', 'muhasebe' => 'bilanco-muhasebe'],
-  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'guzellik' => 'selvi-guzellik', 'emlak' => 'mavi-kapi-gayrimenkul', 'dans' => 'sahne-dans-akademisi', 'spor' => 'form-atolyesi-spor', 'pilates' => 'nefes-pilates-merkezi', 'hukuk' => 'kale-hukuk', 'muhasebe' => 'defter-mali-musavirlik'],
+  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'hastane' => 'defne-tip-merkezi', 'okul' => 'papatya-anaokulu', 'guzellik' => 'nar-cicegi-guzellik', 'emlak' => 'kiyi-emlak', 'dans' => 'ritim-dans', 'spor' => 'demir-spor', 'pilates' => 'denge-pilates', 'hukuk' => 'terazi-hukuk', 'muhasebe' => 'bilanco-muhasebe'],
+  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'hastane' => 'akasya-hastanesi', 'okul' => 'yelken-koleji', 'guzellik' => 'selvi-guzellik', 'emlak' => 'mavi-kapi-gayrimenkul', 'dans' => 'sahne-dans-akademisi', 'spor' => 'form-atolyesi-spor', 'pilates' => 'nefes-pilates-merkezi', 'hukuk' => 'kale-hukuk', 'muhasebe' => 'defter-mali-musavirlik'],
   'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji', 'guzellik' => 'kamelya-guzellik', 'emlak' => 'teras-gayrimenkul', 'dans' => 'adim-dans', 'spor' => 'kuvvet-spor', 'pilates' => 'cekirdek-pilates', 'hukuk' => 'mizan-hukuk', 'muhasebe' => 'hesap-mali-musavirlik'],
 ];
 

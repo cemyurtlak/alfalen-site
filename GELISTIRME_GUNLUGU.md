@@ -4,6 +4,18 @@
 
 ---
 
+## Aşama 18 – Fiyat kartlarındaki boşluk ve eşit örnek sayısı (14.12.2026)
+**İstek:** Cem: fiyat kartlarında açıklamayla madde listesi arasında boşluk kalmış; dinamik pakette örnek sayısı tanıtım ve kurumsaldan farklı, neden?
+
+**Yapılanlar:**
+- Boşluk: madde listesi artık açıklamanın hemen altında; kartlar arasındaki boy farkı "Örnek tasarımlar" bölümünün üstünde kapanıyor.
+- Hastane ve okul örnekleri yalnız dinamik pakette vardı; dört yeni site eklendi, her pakette 13 sektör oldu: Defne Tıp Merkezi (tanıtım), Akasya Hastanesi (kurumsal; bölümler, hasta rehberi, anlaşmalı kurumlar, randevu formu), Papatya Anaokulu (tanıtım), Yelken Koleji (kurumsal; kademeler, kampüs, kulüpler, kayıt formu). Sağlık örneklerinde fiyat, "en iyi" ve başarı iddiası yok; acil durumlar için 112 notu var.
+- Görseller Gemini'de üretildi (insan yok).
+
+**Değişen dosyalar:** css/site.css, app/views/demolar.php, app/views/pages.php, app/demolar/(defne-tip-merkezi, akasya-hastanesi, papatya-anaokulu, yelken-koleji).php, css/demo/(aynı adlar).css, images/demo/(tip-k1, tip-k2, tip-1..3, okul-k5, okul-k6, okul-5..7, kart-*).webp, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Fiyatlar sayfasında üç kartta 13'er örnek ve hizalı listeler; dört site masaüstü ve telefonda; /web-sitesi/okul ve /web-sitesi/hastane sayfalarında üçer örnek; çeviri denetimi 7 dilde 0 eksik.
+
 ## Aşama 17 – Sektör sayfaları (SEO) ve Kamelya adı (14.12.2026)
 **İstek:** Cem: bu tarz web tasarımına ihtiyacı olanları siteye yönlendirecek SEO ayarları; ayrıca "Lal güzellik merkezinde Lal ismini değiştir, başka bir isim kullan".
 
