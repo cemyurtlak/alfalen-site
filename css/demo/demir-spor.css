@@ -1,0 +1,11 @@
+/* Demir: kömür, turuncu; Inter Tight tek aile */
+:root{--zemin:#f7f6f4;--zemin-2:#ecebe8;--metin:#161616;--soluk:#5c5b58;--cizgi:#dddbd6;--vurgu:#1c1c1c;--vurgu-metin:#fff;--koyu:#141414;--koyu-metin:#f3f2ef;--koyu-soluk:#a9a7a2;
+--baslik:"Inter Tight",system-ui,sans-serif;--govde:"Inter Tight",system-ui,sans-serif;--baslik-agirlik:800;--baslik-izleme:-.04em;--r:4px;--r-dg:4px;--turuncu:#ff5a1f}
+.logo-yazi{font:900 1.5rem/1 var(--baslik);color:var(--metin);display:flex;flex-direction:column;letter-spacing:.02em}
+.logo-yazi small{font:600 .6rem var(--govde);color:var(--turuncu);letter-spacing:.16em;margin-top:.2rem;text-transform:uppercase}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(3rem,7vw,6rem);line-height:.92;text-transform:uppercase}
+.b-kahraman h1 em{font-style:normal;color:var(--turuncu)}.b-kahraman .ust-yazi{color:var(--turuncu)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.5) 55%,rgba(10,10,10,.15) 90%)}
+.b-kahraman .dg:first-of-type{background:var(--turuncu);border-color:var(--turuncu)}
+.ust-yazi{color:#d9461a}

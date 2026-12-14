@@ -1,0 +1,11 @@
+/* Terazi: gece mavisi, pirinç; Newsreader + Inter Tight */
+:root{--zemin:#f8f8f6;--zemin-2:#eceeef;--metin:#18202b;--soluk:#5a6370;--cizgi:#dcdfe3;--vurgu:#1f2a3a;--vurgu-metin:#fff;--koyu:#151d29;--koyu-metin:#eef1f5;--koyu-soluk:#a7b1c0;
+--baslik:"Newsreader",Georgia,serif;--govde:"Inter Tight",system-ui,sans-serif;--baslik-agirlik:500;--baslik-izleme:-.015em;--r:3px;--r-dg:3px;--pirinc:#c9a66b}
+.logo-yazi{font:500 1.75rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .6rem var(--govde);letter-spacing:.22em;color:#8f7343;text-transform:uppercase;margin-top:.2rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.2vw,5.2rem);line-height:1}
+.b-kahraman h1 em{color:var(--pirinc)}.b-kahraman .ust-yazi{color:var(--pirinc)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(14,20,30,.88) 0%,rgba(14,20,30,.5) 55%,rgba(14,20,30,.12) 90%)}
+.ust-yazi{color:#8f7343}
+.ozellikler .ikon{color:#8f7343}

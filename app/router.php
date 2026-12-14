@@ -53,9 +53,12 @@ switch (true) {
   case $route === 'GET /sosyal-medya-danismanligi': html(page_sosyal()); break;
   case $route === 'GET /egitici-oyun-tasarimi': html(page_oyun()); break;
   case $route === 'GET /ornek-siteler': html(page_ornek_siteler()); break;
+  case preg_match('#^GET /web-sitesi/([a-z-]+)$#', $route, $wm) === 1: $h = page_sektor($wm[1]); $h === null ? html(page_404(), 404) : html($h); break;
   // Demo siteler kendi tasarımında, Türkçe + İngilizce; Alfalen çeviri sözlüğünden geçmez
   case $route === 'GET /ornek/restoran':
     header('Content-Type: text/html; charset=utf-8'); header('X-Robots-Tag: noindex'); echo page_ornek_restoran(I18n::lang()); break;
+  case $method === 'GET' && preg_match('#^/ornek/lal-guzellik(/[a-z0-9-]+)?$#', $path, $lm) === 1:
+    header('Location: ' . I18n::prefix('/ornek/kamelya-guzellik' . ($lm[1] ?? ''), $lang), true, 301); break;
   case $method === 'GET' && str_starts_with($path, '/ornek/') && ($demo = demo_yonlendir($path)) !== null:
     header('Content-Type: text/html; charset=utf-8'); header('X-Robots-Tag: noindex'); echo $demo; break;
   case $route === 'POST /api/ornek-asistan':

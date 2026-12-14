@@ -8,13 +8,13 @@ const DEMO_PAKETLER = [
   'kurumsal' => ['Kurumsal web sitesi', '20.000'],
   'dinamik' => ['Dinamik web sitesi', '30.000'],
 ];
-const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul', 'guzellik' => 'Güzellik merkezi', 'emlak' => 'Emlak ofisi', 'dans' => 'Dans okulu'];
+const DEMO_SEKTORLER = ['otel' => 'Otel', 'restoran' => 'Restoran', 'dis' => 'Diş hekimi', 'otomotiv' => 'Otomotiv', 'hastane' => 'Hastane', 'okul' => 'Okul', 'guzellik' => 'Güzellik merkezi', 'emlak' => 'Emlak ofisi', 'dans' => 'Dans okulu', 'spor' => 'Spor salonu', 'pilates' => 'Pilates merkezi', 'hukuk' => 'Hukuk bürosu', 'muhasebe' => 'Mali müşavirlik'];
 
 // Paket => sektör => adres. Restoran dinamik örneği ayrı dosyadadır (ornekler.php, /ornek/restoran).
 const DEMO_HARITA = [
-  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'guzellik' => 'nar-cicegi-guzellik', 'emlak' => 'kiyi-emlak', 'dans' => 'ritim-dans'],
-  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'guzellik' => 'selvi-guzellik', 'emlak' => 'mavi-kapi-gayrimenkul', 'dans' => 'sahne-dans-akademisi'],
-  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji', 'guzellik' => 'lal-guzellik', 'emlak' => 'teras-gayrimenkul', 'dans' => 'adim-dans'],
+  'tanitim' => ['otel' => 'sardunya-pansiyon', 'restoran' => 'cinaralti-ocakbasi', 'dis' => 'nane-dis', 'otomotiv' => 'liman-otomotiv', 'guzellik' => 'nar-cicegi-guzellik', 'emlak' => 'kiyi-emlak', 'dans' => 'ritim-dans', 'spor' => 'demir-spor', 'pilates' => 'denge-pilates', 'hukuk' => 'terazi-hukuk', 'muhasebe' => 'bilanco-muhasebe'],
+  'kurumsal' => ['otel' => 'kordon-butik-otel', 'restoran' => 'feslegen-bistro', 'dis' => 'mavi-lale-dis', 'otomotiv' => 'toros-otomotiv', 'guzellik' => 'selvi-guzellik', 'emlak' => 'mavi-kapi-gayrimenkul', 'dans' => 'sahne-dans-akademisi', 'spor' => 'form-atolyesi-spor', 'pilates' => 'nefes-pilates-merkezi', 'hukuk' => 'kale-hukuk', 'muhasebe' => 'defter-mali-musavirlik'],
+  'dinamik' => ['otel' => 'lavanta-koy-otel', 'restoran' => 'restoran', 'dis' => 'lumen-dis', 'otomotiv' => 'atlas-otomotiv', 'hastane' => 'ladin-hastanesi', 'okul' => 'pruva-koleji', 'guzellik' => 'kamelya-guzellik', 'emlak' => 'teras-gayrimenkul', 'dans' => 'adim-dans', 'spor' => 'kuvvet-spor', 'pilates' => 'cekirdek-pilates', 'hukuk' => 'mizan-hukuk', 'muhasebe' => 'hesap-mali-musavirlik'],
 ];
 
 function demo_site(string $slug): ?array {

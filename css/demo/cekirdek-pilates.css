@@ -1,0 +1,13 @@
+/* Çekirdek: sıcak antrasit, kil; Plus Jakarta Sans tek aile */
+:root{--zemin:#ffffff;--zemin-2:#f6f1ed;--metin:#2a2522;--soluk:#6b625c;--cizgi:#ebe3dc;--vurgu:#3f3a36;--vurgu-metin:#fff;--koyu:#2e2925;--koyu-metin:#f7f2ee;--koyu-soluk:#c2b5aa;
+--baslik:"Plus Jakarta Sans",system-ui,sans-serif;--govde:"Plus Jakarta Sans",system-ui,sans-serif;--baslik-agirlik:700;--baslik-izleme:-.035em;--r:20px;--r-dg:999px;--kil:#c08a6e}
+.logo-yazi{font:800 1.45rem/1 var(--baslik);color:var(--metin);display:flex;flex-direction:column;letter-spacing:-.03em}
+.logo-yazi small{font:500 .66rem var(--govde);color:var(--kil);letter-spacing:.14em;margin-top:.15rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:1}
+.b-kahraman h1 em{font-style:normal;color:#f0c7ae}.b-kahraman .ust-yazi{color:#f0c7ae}
+.b-kahraman .k-gorsel::after{background:linear-gradient(0deg,rgba(30,24,20,.88) 0%,rgba(30,24,20,.4) 60%,rgba(30,24,20,.12) 100%)}
+.ust-yazi{color:#a5664a}
+.dp-ders.benim{background:var(--kil);border-color:var(--kil);color:#fff}
+.sn-cubuk i.dolu{background:var(--kil)}
+.b-cta .dg{background:var(--kil);border-color:var(--kil);color:#fff}.b-cta .dg-2{background:transparent;color:#fff;border-color:#fff}

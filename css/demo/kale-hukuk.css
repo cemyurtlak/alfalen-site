@@ -1,0 +1,11 @@
+/* Kale: koyu kahve-siyah, taş; DM Serif Display + Figtree */
+:root{--zemin:#faf9f7;--zemin-2:#efece8;--metin:#221e1b;--soluk:#625b55;--cizgi:#e2ddd7;--vurgu:#2b2724;--vurgu-metin:#fff;--koyu:#211d1a;--koyu-metin:#f4f1ed;--koyu-soluk:#b9b0a6;
+--baslik:"DM Serif Display",Georgia,serif;--govde:"Figtree",system-ui,sans-serif;--baslik-agirlik:400;--baslik-izleme:-.01em;--r:0px;--r-dg:0px;--tas:#d9cbb8}
+.logo-yazi{font:400 1.6rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column;letter-spacing:.08em}
+.logo-yazi small{font:500 .6rem var(--govde);letter-spacing:.16em;color:var(--soluk);text-transform:uppercase;margin-top:.25rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:1}
+.b-kahraman h1 em{color:var(--tas)}.b-kahraman .ust-yazi{color:var(--tas)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(20,17,15,.86) 0%,rgba(20,17,15,.48) 55%,rgba(20,17,15,.1) 90%)}
+.ust-yazi{color:#7d6a52}
+.kt{background:#fff;border:1px solid var(--cizgi)}.liste h3{color:var(--vurgu)}

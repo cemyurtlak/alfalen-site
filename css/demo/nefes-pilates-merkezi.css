@@ -1,0 +1,11 @@
+/* Nefes: toprak kahve, kum; Cormorant Garamond + Figtree */
+:root{--zemin:#fbf8f4;--zemin-2:#f2ece4;--metin:#2b221c;--soluk:#6c6058;--cizgi:#e7ddd2;--vurgu:#5c4a3d;--vurgu-metin:#fff;--koyu:#3a2e26;--koyu-metin:#f6f0ea;--koyu-soluk:#cbb9a9;
+--baslik:"Cormorant Garamond",Georgia,serif;--govde:"Figtree",system-ui,sans-serif;--baslik-agirlik:500;--baslik-izleme:-.01em;--r:2px;--r-dg:2px;--kum:#e7cfae}
+.logo-yazi{font:500 1.8rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .6rem var(--govde);letter-spacing:.22em;color:var(--soluk);text-transform:uppercase;margin-top:.2rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(3rem,7vw,6rem);line-height:.95}
+.b-kahraman h1 em{color:var(--kum)}.b-kahraman .ust-yazi{color:var(--kum)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(40,30,22,.82) 0%,rgba(40,30,22,.42) 55%,rgba(40,30,22,.08) 90%)}
+.ust-yazi{color:#8a6a4f}
+.liste h3{color:var(--vurgu)}

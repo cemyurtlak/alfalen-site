@@ -4,6 +4,43 @@
 
 ---
 
+## Aşama 17 – Sektör sayfaları (SEO) ve Kamelya adı (14.12.2026)
+**İstek:** Cem: bu tarz web tasarımına ihtiyacı olanları siteye yönlendirecek SEO ayarları; ayrıca "Lal güzellik merkezinde Lal ismini değiştir, başka bir isim kullan".
+
+**Yapılanlar:**
+- 13 sektör sayfası, 7 dilde: /web-sitesi/otel, restoran, dis-klinigi, oto-galeri, hastane, okul, guzellik-merkezi, emlak, dans-okulu, spor-salonu, pilates, hukuk-burosu, mali-musavir. Her sayfada sektöre özel başlık ve açıklama, "sitenizde neler olur" maddeleri, o sektörün üç örnek sitesi, sık sorulanlar, bütün sektörlere bağlantılar.
+- Yapılandırılmış veri: Service (fiyat aralığı 10.000–30.000 TRY, KDV hariç notu), FAQPage, BreadcrumbList. Sayfalar site haritasında (hreflang ile) ve /ornek-siteler sayfasının altında "Sektöre göre web sitesi" bağlantılarıyla.
+- Lal Güzellik Merkezi → Kamelya Güzellik Merkezi (adres /ornek/kamelya-guzellik; eski /ornek/lal-guzellik adresleri 301 ile yeni adrese gider). Logo, asistan, panel adı, görseller ve asistan bilgisi güncellendi.
+
+**Değişen dosyalar:** app/views/sektor.php (yeni), app/bootstrap.php, app/router.php, app/views/pages.php, app/views/ornekler.php, app/views/demolar.php, app/lib/ornek.php, css/site.css, app/demolar/kamelya-guzellik.php (eski lal-guzellik.php), css/demo/kamelya-guzellik.css, images/demo/(kamelya-kahraman, kart-kamelya-guzellik).webp, app/locales/*.json, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** 13 sayfa 7 dilde açılıyor, yanlış sektör 404; İngilizce/Arapça sayfada çevrilmemiş metin yok; site haritasında 91 sektör adresi; eski Lal adresi 301; çeviri denetimi 7 dilde 0 eksik.
+
+## Aşama 16 – Pilates, hukuk bürosu ve mali müşavirlik örnekleri (14.12.2026)
+**İstek:** Aşama 13'teki sektör listesinin kalanı: pilates merkezi, hukuk, muhasebe.
+
+**Yapılanlar:**
+- Pilates ("stüdyo" kelimesi kullanılmadı): Denge Pilates (tanıtım), Nefes Pilates Merkezi (kurumsal; dersler, program, ücretler), Çekirdek Pilates (dinamik; reformer rezervasyonu, ders hakkı, panel, asistan sağlık durumlarında doktor onayı önerir, tedavi/kilo sözü vermez).
+- Hukuk (avukatlık meslek kuralları gereği fiyat, referans, başarı iddiası ve övücü ifade yok; ücret için asgari ücret tarifesi ve yazılı sözleşme notu): Terazi Hukuk Bürosu (tanıtım), Kale Hukuk & Danışmanlık (kurumsal; ekip yalnız unvanlarla, makaleler "hukuki görüş değildir" notuyla), Mizan Hukuk Bürosu (dinamik; online görüşme randevusu, panelden duyurular; asistan hukuki görüş, sonuç, tutar ya da süre hesabı vermez, randevuya yönlendirir, dosya ayrıntısı ve kimlik numarası istemez).
+- Mali müşavirlik (fiyat ve referans yok): Bilanço Muhasebe (tanıtım; vergi takvimi), Defter Mali Müşavirlik (kurumsal; yeni iş kuracaklara rehber, vergi takvimi), Hesap Mali Müşavirlik (dinamik; online randevu, beyanname duyuruları; asistan kişiye özel vergi hesabı yapmaz). Vergi takvimi: muhtasar izleyen ayın 26'sı, KDV 28'i, yıllık gelir mart, kurumlar nisan; tatile denk gelme notu.
+- Asistan: randevu tabanlı yeni siteler için ortak görev metni ve duyurular asistana aktarılıyor.
+
+**Değişen dosyalar:** app/demolar/(denge-pilates, nefes-pilates-merkezi, cekirdek-pilates, terazi-hukuk, kale-hukuk, mizan-hukuk, bilanco-muhasebe, defter-mali-musavirlik, hesap-mali-musavirlik).php, css/demo/(aynı adlar).css, app/views/demolar.php, app/views/pages.php, app/lib/ornek.php, app/locales/*.json, images/demo/(pilates-*, hukuk-*, muhasebe-*, kart-*).webp
+
+**Test durumu:** Bilgisayarda dokuz site masaüstü ve telefon; randevu, ders programı, panel; asistan istemleri; çeviri denetimi 7 dilde 0 eksik.
+
+## Aşama 15 – Spor salonu örnekleri (14.12.2026)
+**İstek:** Aşama 13'teki sektör listesinin üçüncüsü: spor salonu.
+
+**Yapılanlar:**
+- Tanıtım: Demir Spor Salonu (tek sayfa; salon, sekmeli üyelik ücretleri, ücretsiz deneme). Kurumsal: Form Atölyesi Spor Kulübü (programlar, grup dersi saatleri, üyelik, tesis ve galeri, deneme günü formu). Dinamik: Kuvvet Spor Kulübü (grup dersi rezervasyonu, kişisel antrenman seans takibi, panelden kontenjan/iptal, asistan sakatlık ve takviye sorularında tavsiye vermez, hekime/diyetisyene yönlendirir).
+- Düzeltme: seans/ders hakkı kutusunun biçimi yalnız güzellik sitesinin CSS'indeydi; ortak CSS'e taşındı (Adım Dans'taki kutu da artık biçimli). Ders hakkı ekranında hitap boşsa "Hanım" eklenmesi düzeltildi; not metni sektörden bağımsız oldu.
+- "Spor salonu" etiketi 7 dilde. Görseller Gemini'de üretildi (insan yok).
+
+**Değişen dosyalar:** app/demolar/(demir-spor, form-atolyesi-spor, kuvvet-spor).php, css/demo/(aynı adlar).css, css/demo/(ortak, adim-dans).css, js/demo.js, app/views/demolar.php, app/views/pages.php, app/locales/*.json, images/demo/(spor-k1..3, spor-1, spor-2, kart-*).webp, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Bilgisayarda üç site masaüstü ve telefon; ders rezervasyonu, panel, seans ekranı, asistan istemi; çeviri denetimi 7 dilde 0 eksik.
+
 ## Aşama 14 – Dans okulu örnekleri (14.12.2026)
 **İstek:** Aşama 13'teki sektör listesinin ikincisi: dans okulu.
 

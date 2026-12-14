@@ -1,0 +1,45 @@
+/* Kamelya: koyu erik, pudra pembesi, şampanya altını; Bodoni Moda başlık, Jost metin */
+:root{
+  --zemin:#fdf8f6; --zemin-2:#f6ece9; --metin:#2a1720; --soluk:#6e5960; --cizgi:#eedfdb;
+  --vurgu:#3b1f2b; --vurgu-metin:#fff; --koyu:#2a1720; --koyu-metin:#fbefeb; --koyu-soluk:#d3b8bf;
+  --baslik:"Bodoni Moda",Georgia,serif; --govde:"Jost",system-ui,sans-serif; --baslik-agirlik:500; --baslik-izleme:-.02em;
+  --r:20px; --r-dg:999px; --altin:#b8925a; --pudra:#e9c4c0;
+}
+.logo-yazi{font:500 1.6rem/1 var(--baslik);color:var(--metin);letter-spacing:.14em;display:flex;flex-direction:column}
+.logo-yazi small{font:400 .64rem var(--govde);color:var(--altin);letter-spacing:.2em;margin-top:.3rem;text-transform:uppercase}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02}
+.b-kahraman h1 em{color:var(--pudra)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(42,23,32,.85) 0%,rgba(42,23,32,.5) 50%,rgba(42,23,32,.12) 90%)}
+.ust-yazi{color:var(--altin)}
+.kt{background:#fff;border:1px solid var(--cizgi)}
+.kt-fiyat{color:var(--altin)!important;font-family:var(--baslik)}
+.mn-fiyat{color:var(--altin)}
+.liste h3{color:var(--vurgu)}
+.b-cta .dg{background:var(--pudra);color:var(--metin);border-color:var(--pudra)}
+.b-cta .dg-2{background:transparent;color:#fff;border-color:#fff}
+.asis-ac{background:var(--vurgu)}
+/* Kampanya ve geri sayım */
+.kampanya{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1.2rem,3vw,2.5rem);align-items:center;background:linear-gradient(120deg,#3b1f2b,#5a2d3d 60%,#7a4150);color:#fbefeb;border-radius:var(--r);padding:clamp(1.6rem,4vw,3rem)}
+.kampanya h2{color:#fff;font-size:clamp(1.7rem,3.4vw,2.6rem);margin:.4rem 0 .6rem}
+.kampanya p{color:#ead5d8;margin:0 0 1.2rem;max-width:46ch}
+.kampanya .dg{background:var(--pudra);color:var(--metin);border-color:var(--pudra)}
+.kmp-etiket{display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--altin);font-weight:600}
+.geri-sayim{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.geri-sayim div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:1rem .5rem;text-align:center}
+.geri-sayim b{display:block;font:500 clamp(2rem,4.5vw,3.2rem)/1 var(--baslik);color:#fff;font-variant-numeric:tabular-nums}
+.geri-sayim small{color:#d9bfc4;font-size:.8rem}
+/* Seans takibi */
+.seans{background:#fff;border:1px solid var(--cizgi);border-radius:var(--r);padding:clamp(1.6rem,4vw,2.6rem);max-width:760px;margin:0 auto}
+.seans h2{margin:0 0 .5rem;font-size:clamp(1.6rem,3vw,2.2rem)}
+.seans>div>p{color:var(--soluk);margin:0 0 1.1rem}
+.seans form{display:flex;gap:.6rem;flex-wrap:wrap}
+.seans input{flex:1;min-width:200px;padding:.85rem 1rem;border:1px solid var(--cizgi);border-radius:999px;font:inherit;background:var(--zemin)}
+.seans-sonuc{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--cizgi)}
+.seans-sonuc h3{margin:.2rem 0 .8rem;font-size:1.35rem}
+.sn-bas{color:var(--altin);font-weight:600;margin:0}
+.sn-cubuk{display:grid;grid-auto-flow:column;gap:6px;margin:0 0 .9rem}
+.sn-cubuk i{height:12px;border-radius:999px;background:var(--zemin-2);border:1px solid var(--cizgi)}
+.sn-cubuk i.dolu{background:linear-gradient(90deg,var(--altin),#d2b07c);border-color:transparent}
+.sn-not{font-size:.85rem;color:var(--soluk)}
+@media (max-width:760px){.kampanya{grid-template-columns:1fr}}

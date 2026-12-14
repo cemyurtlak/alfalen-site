@@ -1,0 +1,11 @@
+/* Denge: adaçayı yeşili, keten; Newsreader + Manrope */
+:root{--zemin:#fafaf6;--zemin-2:#eef1ea;--metin:#1f2a22;--soluk:#5f6b61;--cizgi:#dfe4da;--vurgu:#4f6b58;--vurgu-metin:#fff;--koyu:#26362b;--koyu-metin:#f1f4ee;--koyu-soluk:#b3c2b6;
+--baslik:"Newsreader",Georgia,serif;--govde:"Manrope",system-ui,sans-serif;--baslik-agirlik:500;--baslik-izleme:-.02em;--r:14px;--r-dg:999px;--acik:#d6e6c9}
+.logo-yazi{font:500 1.75rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column;font-style:italic}
+.logo-yazi small{font:600 .6rem var(--govde);font-style:normal;letter-spacing:.24em;color:var(--soluk);text-transform:uppercase;margin-top:.15rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:1}
+.b-kahraman h1 em{color:var(--acik)}.b-kahraman .ust-yazi{color:var(--acik)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(22,34,26,.8) 0%,rgba(22,34,26,.42) 55%,rgba(22,34,26,.08) 90%)}
+.ust-yazi{color:#4f7a5c}
+.kt{background:#fff;border:1px solid var(--cizgi)}

@@ -134,7 +134,7 @@
       if (tel.length < 10) { toast('Telefon numaranızı 10 ya da 11 haneli yazın.'); return; }
       const o = V().seansOrnek; if (!o) return;
       const kalan = o.toplam - o.biten;
-      out.innerHTML = `<p class="sn-bas">Merhaba ${esc(o.ad)} ${esc(o.hitap || 'Hanım')}</p><h3>${esc(o.paket)}</h3><div class="sn-cubuk" role="img" aria-label="${o.toplam} seanstan ${o.biten} tamamlandı">${Array.from({ length: o.toplam }, (_, i) => `<i class="${i < o.biten ? 'dolu' : ''}"></i>`).join('')}</div><p><b>${kalan} ${esc(o.birim || 'seansınız')} kaldı.</b> ${esc(o.sonrakiEt || 'Sıradaki randevunuz')}: ${esc(o.sonraki)}</p><p class="sn-not">Örnek site: gerçek sitede bilgiler merkezin kayıtlarından gelir ve numaranıza gelen kodla doğrulanır.</p>`;
+      out.innerHTML = `<p class="sn-bas">Merhaba ${esc(o.ad)} ${esc(o.hitap ?? 'Hanım')}</p><h3>${esc(o.paket)}</h3><div class="sn-cubuk" role="img" aria-label="${o.toplam} seanstan ${o.biten} tamamlandı">${Array.from({ length: o.toplam }, (_, i) => `<i class="${i < o.biten ? 'dolu' : ''}"></i>`).join('')}</div><p><b>${kalan} ${esc(o.birim || 'seansınız')} kaldı.</b> ${esc(o.sonrakiEt || 'Sıradaki randevunuz')}: ${esc(o.sonraki)}</p><p class="sn-not">Örnek site: gerçek sitede bilgiler işletmenin kayıtlarından gelir ve numaranıza gelen kodla doğrulanır.</p>`;
       out.hidden = false;
     });
   });

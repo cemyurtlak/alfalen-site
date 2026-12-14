@@ -426,3 +426,17 @@ p{margin:0 0 1em}
 .dp-yok{color:var(--soluk);font-size:.8rem;margin:0}
 @media (max-width:980px){.dp-izgara{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;scrollbar-width:thin}.dp-gun{flex:0 0 34%;scroll-snap-align:start}}
 @media (max-width:520px){.dp-gun{flex-basis:74%}}
+
+/* Seans / ders hakkı takibi (ortak; site CSS'i renkleri ezebilir) */
+.seans{background:#fff;border:1px solid var(--cizgi);border-radius:var(--r);padding:clamp(1.6rem,4vw,2.6rem);max-width:760px;margin:0 auto}
+.seans h2{margin:0 0 .5rem;font-size:clamp(1.6rem,3vw,2.2rem)}
+.seans>div>p{color:var(--soluk);margin:0 0 1.1rem}
+.seans form{display:flex;gap:.6rem;flex-wrap:wrap}
+.seans input{flex:1;min-width:200px;padding:.85rem 1rem;border:1px solid var(--cizgi);border-radius:var(--r-dg);font:inherit;background:var(--zemin)}
+.seans-sonuc{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--cizgi)}
+.seans-sonuc h3{margin:.2rem 0 .8rem;font-size:1.35rem}
+.sn-bas{color:var(--vurgu);font-weight:600;margin:0}
+.sn-cubuk{display:grid;grid-auto-flow:column;gap:6px;margin:0 0 .9rem}
+.sn-cubuk i{height:12px;border-radius:999px;background:var(--zemin-2);border:1px solid var(--cizgi)}
+.sn-cubuk i.dolu{background:var(--vurgu);border-color:transparent}
+.sn-not{font-size:.85rem;color:var(--soluk)}

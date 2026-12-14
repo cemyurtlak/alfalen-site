@@ -157,7 +157,7 @@ $kamp";
   }
 
   /* ---------- Dinamik paket örneklerinin site içi asistanı (otel, diş, otomotiv) ---------- */
-  const GENEL = ['lavanta-koy-otel', 'lumen-dis', 'atlas-otomotiv', 'ladin-hastanesi', 'pruva-koleji', 'lal-guzellik', 'teras-gayrimenkul', 'adim-dans', 'kuvvet-spor', 'cekirdek-pilates'];
+  const GENEL = ['lavanta-koy-otel', 'lumen-dis', 'atlas-otomotiv', 'ladin-hastanesi', 'pruva-koleji', 'kamelya-guzellik', 'teras-gayrimenkul', 'adim-dans', 'kuvvet-spor', 'cekirdek-pilates', 'mizan-hukuk', 'hesap-mali-musavirlik'];
 
   // Sitenin bütün sayfalarındaki metin (asistanın bilgi kaynağı); dosyada önbelleklenir
   private static function siteMetni(string $slug): string {
@@ -238,17 +238,24 @@ $kamp";
       }
       $guncel = "GÜNCEL HAFTALIK DERS PROGRAMI (panelden):\n" . implode("\n", $sat);
       $is = (string)$s['veri']['asistanGorev'];
-    } elseif ($slug === 'lumen-dis' || $slug === 'ladin-hastanesi' || $slug === 'lal-guzellik') {
+    } elseif ($slug === 'lumen-dis' || $slug === 'ladin-hastanesi' || $slug === 'kamelya-guzellik' || $slug === 'mizan-hukuk' || $slug === 'hesap-mali-musavirlik') {
       $c = (array)($v['calisma'] ?? $s['veri']['calisma']); $kg = (array)($v['kapaliGunler'] ?? $s['veri']['kapaliGunler']);
       $gunler = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
       $guncel = 'GÜNCEL ÇALIŞMA SAATLERİ (panelden): ' . mb_substr((string)($c[0] ?? ''), 0, 5) . '–' . mb_substr((string)($c[1] ?? ''), 0, 5) . '; kapalı günler: ' . (implode(', ', array_map(fn($g) => $gunler[(int)$g] ?? '', $kg)) ?: 'yok');
       $is = 'Görevin: tedavi, randevu, çalışma saati ve klinik sorularını yanıtlamak; randevu isteyene Online randevu sayfasını önermek ya da işlem, gün/saat tercihi, ad ve telefonu alıp talep oluşturmak. Teşhis koyma, ilaç önerme, tedavi ücreti söyleme; acil ağrı ve şişlikte kliniği aramasını öner.';
-      if ($slug === 'lal-guzellik') {
+      if ($slug === 'kamelya-guzellik') {
         $kmp = [];
         foreach (array_slice((array)($v['ekDuyurular'] ?? []), 0, 3) as $d) if (is_array($d)) $kmp[] = mb_substr(trim((string)($d['baslik'] ?? '')), 0, 120) . ' — ' . mb_substr(trim((string)($d['metin'] ?? '')), 0, 240);
         foreach ($s['veri']['duyurular'] as $d) $kmp[] = "{$d['baslik']} — {$d['metin']}";
         $guncel .= "\nGÜNCEL KAMPANYALAR (panelden, en yenisi üstte):\n" . implode("\n", $kmp);
         $is = 'Görevin: hizmet, fiyat, paket, kampanya, çalışma saati ve randevu sorularını merkezin kendi bilgileriyle yanıtlamak; randevu isteyene Online randevu sayfasını önermek ya da hizmet, gün/saat tercihi, ad ve telefonu alıp talep oluşturmak. Paketteki kalan seansları Seans takibi sayfasından görebileceğini söyle. Lazer epilasyon ya da tıbbi işlem (dolgu, botoks gibi) sorulursa merkezde yapılmadığını, bunun için bir hekime başvurulması gerektiğini söyle. Cilt hastalığı, alerji ya da ilaç konusunda tavsiye verme; uzmana ya da hekime yönlendir. Fiyat listesinde olmayan bir fiyat uydurma.';
+      }
+      if (!empty($s['veri']['asistanGorev'])) {
+        $dy = [];
+        foreach (array_slice((array)($v['ekDuyurular'] ?? []), 0, 3) as $d) if (is_array($d)) $dy[] = mb_substr(trim((string)($d['baslik'] ?? '')), 0, 120) . ' — ' . mb_substr(trim((string)($d['metin'] ?? '')), 0, 240);
+        foreach ((array)($s['veri']['duyurular'] ?? []) as $d) $dy[] = "{$d['tarih']}: {$d['baslik']} — {$d['metin']}";
+        $guncel .= "\nGÖRÜŞME KONULARI: " . implode(', ', array_column($s['veri']['islemler'], 0)) . "\nGÜNCEL DUYURULAR (panelden, en yenisi üstte):\n" . implode("\n", $dy);
+        $is = (string)$s['veri']['asistanGorev'];
       }
       if ($slug === 'ladin-hastanesi') {
         $guncel = str_replace('ÇALIŞMA SAATLERİ', 'POLİKLİNİK SAATLERİ', $guncel) . "\nPOLİKLİNİKLER: " . implode(', ', array_column($s['veri']['islemler'], 0)) . '. Acil servis 7/24 açık.';

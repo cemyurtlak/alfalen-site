@@ -1,0 +1,11 @@
+/* Form Atölyesi: petrol, nane; Bricolage Grotesque */
+:root{--zemin:#fbfcfc;--zemin-2:#eaf2f2;--metin:#0c2530;--soluk:#526a72;--cizgi:#d8e6e6;--vurgu:#0d3b4f;--vurgu-metin:#fff;--koyu:#0a2d3c;--koyu-metin:#eaf5f5;--koyu-soluk:#9dbdc4;
+--baslik:"Bricolage Grotesque",system-ui,sans-serif;--govde:"Bricolage Grotesque",system-ui,sans-serif;--baslik-agirlik:700;--baslik-izleme:-.03em;--r:12px;--r-dg:999px;--nane:#7fe0c3}
+.logo-yazi{font:800 1.35rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .64rem var(--govde);color:var(--soluk);letter-spacing:.1em;margin-top:.2rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:1}
+.b-kahraman h1 em{font-style:normal;color:var(--nane)}.b-kahraman .ust-yazi{color:var(--nane)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(6,28,38,.86) 0%,rgba(6,28,38,.45) 55%,rgba(6,28,38,.1) 90%)}
+.ust-yazi{color:#16806a}
+.liste h3{color:var(--vurgu)}

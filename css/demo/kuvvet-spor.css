@@ -1,0 +1,13 @@
+/* Kuvvet: lacivert, elektrik sarısı; Jost tek aile */
+:root{--zemin:#ffffff;--zemin-2:#eef1f6;--metin:#0b1f3a;--soluk:#55627a;--cizgi:#dbe1ea;--vurgu:#0b1f3a;--vurgu-metin:#fff;--koyu:#0b1f3a;--koyu-metin:#eef2f8;--koyu-soluk:#9fb0c9;
+--baslik:"Jost",system-ui,sans-serif;--govde:"Jost",system-ui,sans-serif;--baslik-agirlik:700;--baslik-izleme:-.02em;--r:10px;--r-dg:10px;--sari:#e8ff3a}
+.logo-yazi{font:800 1.5rem/1 var(--baslik);color:var(--metin);display:flex;flex-direction:column;letter-spacing:.06em}
+.logo-yazi small{font:500 .66rem var(--govde);color:var(--soluk);letter-spacing:.14em;margin-top:.15rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.6vw,5.6rem);line-height:.98}
+.b-kahraman h1 em{font-style:normal;color:var(--sari)}.b-kahraman .ust-yazi{color:var(--sari)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(0deg,rgba(6,16,32,.92) 0%,rgba(6,16,32,.45) 60%,rgba(6,16,32,.15) 100%)}
+.ust-yazi{color:#2c5bd6}
+.dp-ders.benim{background:var(--sari);border-color:var(--sari);color:var(--metin)}
+.b-cta .dg{background:var(--sari);border-color:var(--sari);color:var(--metin)}.b-cta .dg-2{background:transparent;color:#fff;border-color:#fff}
+.sn-cubuk i.dolu{background:#2c5bd6}

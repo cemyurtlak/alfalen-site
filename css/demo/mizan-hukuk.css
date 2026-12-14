@@ -1,0 +1,11 @@
+/* Mizan: derin petrol, buğday; Fraunces + Manrope */
+:root{--zemin:#fbfbf9;--zemin-2:#edf2f1;--metin:#13262d;--soluk:#566a70;--cizgi:#dbe4e3;--vurgu:#14303a;--vurgu-metin:#fff;--koyu:#102830;--koyu-metin:#edf4f4;--koyu-soluk:#9fb8bc;
+--baslik:"Fraunces",Georgia,serif;--govde:"Manrope",system-ui,sans-serif;--baslik-agirlik:500;--baslik-izleme:-.02em;--r:8px;--r-dg:8px;--bugday:#e8cf9c}
+.logo-yazi{font:600 1.65rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:600 .6rem var(--govde);letter-spacing:.2em;color:var(--soluk);text-transform:uppercase;margin-top:.2rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.8rem,6.2vw,5.2rem);line-height:1}
+.b-kahraman h1 em{color:var(--bugday)}.b-kahraman .ust-yazi{color:var(--bugday)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(8,24,30,.88) 0%,rgba(8,24,30,.5) 55%,rgba(8,24,30,.12) 90%)}
+.ust-yazi{color:#2c7a80}.ozellikler .ikon{color:#2c7a80}
+.b-cta .dg{background:var(--bugday);border-color:var(--bugday);color:var(--metin)}.b-cta .dg-2{background:transparent;color:#fff;border-color:#fff}

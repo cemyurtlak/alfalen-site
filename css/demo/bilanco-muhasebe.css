@@ -1,0 +1,10 @@
+/* Bilanço: lacivert, açık gök; Plus Jakarta Sans */
+:root{--zemin:#f9fbfd;--zemin-2:#ebf1f7;--metin:#13243a;--soluk:#56657a;--cizgi:#dbe3ec;--vurgu:#1e3a5f;--vurgu-metin:#fff;--koyu:#14283f;--koyu-metin:#eef3f9;--koyu-soluk:#a6b6cb;
+--baslik:"Plus Jakarta Sans",system-ui,sans-serif;--govde:"Plus Jakarta Sans",system-ui,sans-serif;--baslik-agirlik:700;--baslik-izleme:-.035em;--r:12px;--r-dg:999px;--gok:#9cc9f0}
+.logo-yazi{font:800 1.4rem/1 var(--baslik);color:var(--vurgu);display:flex;flex-direction:column}
+.logo-yazi small{font:500 .64rem var(--govde);color:var(--soluk);letter-spacing:.12em;margin-top:.15rem}
+.alt .logo-yazi{color:#fff}
+.b-kahraman h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02}
+.b-kahraman h1 em{font-style:normal;color:var(--gok)}.b-kahraman .ust-yazi{color:var(--gok)}
+.b-kahraman .k-gorsel::after{background:linear-gradient(90deg,rgba(12,26,44,.88) 0%,rgba(12,26,44,.5) 55%,rgba(12,26,44,.12) 90%)}
+.ust-yazi{color:#2f6fae}.ozellikler .ikon{color:#2f6fae}
