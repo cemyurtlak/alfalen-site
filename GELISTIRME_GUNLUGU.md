@@ -4,6 +4,16 @@
 
 ---
 
+## Aşama 20 – Lavanta Koy kampanya şeridi telefonda okunuyor (14.12.2026)
+**İstek:** Cem: Lavanta Koy Otel örneğinde telefonda "Erken rezervasyon" şeridinin yazısı kesiliyor.
+
+**Yapılanlar:**
+- Şerit telefonda (640 px altı) yuvarlak hap yerine köşeleri yumuşak bir kutu oluyor; açıklama ayrı satıra iniyor, altındaki başlıkla arasına boşluk girdi. Masaüstünde görünüm aynı, yalnız alt boşluk eklendi.
+
+**Değişen dosyalar:** css/demo/lavanta-koy-otel.css, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** 390 px ve 1280 px genişlikte şerit tam okunuyor, başlığa değmiyor. Yalnız bir örnek sitenin görünümü değişti; metin ve çeviri değişmedi.
+
 ## Aşama 19 – Tecrübe yılı kendiliğinden güncellenir (14.12.2026)
 **İstek:** Cem: sitede birkaç yerde "21 yıllık yazılım geliştirme" yazıyor; her yıl elle güncellemek istemiyor.
 

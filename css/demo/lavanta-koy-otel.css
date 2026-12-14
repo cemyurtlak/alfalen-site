@@ -16,9 +16,10 @@
 .b-bas h2,.mg-metin h2,.cta-ic h2{font-size:clamp(2.4rem,5vw,4rem)}
 .sb-ic h1{font-size:clamp(3rem,7vw,5.8rem)}
 .ust-yazi{color:var(--vurgu);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem}
-.kampanya-serit{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--vurgu);color:#fff;border-radius:999px;padding:.8rem 1.2rem .8rem .8rem;margin-top:calc(var(--bosluk) * -1 + 1.5rem)}
+.kampanya-serit{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:var(--vurgu);color:#fff;border-radius:999px;padding:.8rem 1.2rem .8rem .8rem;margin-top:calc(var(--bosluk) * -1 + 1.5rem);margin-bottom:1rem}
 .kampanya-serit .etiket-kamp{background:#fff;color:var(--vurgu);margin:0;font-size:.9rem;padding:.35rem .8rem}
 .kampanya-serit span:last-child{opacity:.85}
+@media (max-width:640px){.kampanya-serit{border-radius:22px;padding:1rem 1.1rem;gap:.5rem .8rem;margin-bottom:1.6rem;line-height:1.45}.kampanya-serit span:last-child{flex-basis:100%}}
 .b-html{padding-bottom:0}
 .kt{border:1px solid var(--cizgi)}
 .kt-gorsel{aspect-ratio:4/3.3}
