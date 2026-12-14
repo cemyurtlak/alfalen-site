@@ -4,6 +4,17 @@
 
 ---
 
+## Aşama 19 – Tecrübe yılı kendiliğinden güncellenir (14.12.2026)
+**İstek:** Cem: sitede birkaç yerde "21 yıllık yazılım geliştirme" yazıyor; her yıl elle güncellemek istemiyor.
+
+**Yapılanlar:**
+- `tecrube_yili()` (app/views/helpers.php): 2005'ten bu yana geçen yıl; 2026'da 21, 2027'de 22 olur.
+- Metinlerde sayı yerine `{YIL}` yazılıyor; sayfa çıktısı (7 dil) ve /bilgi, llms.txt, site asistanının bilgisi aynı sayıyı kullanır. Hakkımızda sayfası, ana sayfa ve Hakkımızda açıklamaları, kurucu bölümü kapsandı.
+
+**Değişen dosyalar:** app/views/helpers.php, app/router.php, app/views/pages.php, app/locales/*.json, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Türkçe, İngilizce, Arapça Hakkımızda sayfasında ve /bilgi, llms.txt'te 21 görünüyor, `{YIL}` hiçbir yerde kalmıyor; çeviri denetimi 7 dilde 0 eksik.
+
 ## Aşama 18 – Fiyat kartlarındaki boşluk ve eşit örnek sayısı (14.12.2026)
 **İstek:** Cem: fiyat kartlarında açıklamayla madde listesi arasında boşluk kalmış; dinamik pakette örnek sayısı tanıtım ve kurumsaldan farklı, neden?
 

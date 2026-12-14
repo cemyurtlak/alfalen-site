@@ -18,7 +18,7 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'HEAD') $method = 'GET';
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 
-function html(string $s, int $code = 200): void { http_response_code($code); header('Content-Type: text/html; charset=utf-8'); header('Content-Language: ' . I18n::lang()); echo I18n::translateHtml($s); }
+function html(string $s, int $code = 200): void { http_response_code($code); header('Content-Type: text/html; charset=utf-8'); header('Content-Language: ' . I18n::lang()); echo str_replace('{YIL}', (string)tecrube_yili(), I18n::translateHtml($s)); }
 function redirect(string $to, int $code = 302): void { http_response_code($code); header('Location: ' . $to); }
 function json_out($v, int $code = 200): void { http_response_code($code); header('Content-Type: application/json; charset=utf-8'); echo js_json($v); }
 function body(): array {

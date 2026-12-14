@@ -164,11 +164,11 @@ function kurucu_bolum(bool $sayfa = false): string {
   </figure>
   <div class="kurucu-metin">
     <$h>Alfalen’in arkasında kim var?</$h>
-    <p class="lead">Alfalen’i, 21 yıllık yazılım tecrübesini işletmelerin gerçekten işine yarayan sitelere ve yazılımlara dönüştürmek için kurdum.</p>
+    <p class="lead">Alfalen’i, {YIL} yıllık yazılım tecrübesini işletmelerin gerçekten işine yarayan sitelere ve yazılımlara dönüştürmek için kurdum.</p>
     <p>Aynı zamanda STEM ve proje koordinatörüyüm. TÜBİTAK ve TEKNOFEST başta olmak üzere ulusal ve uluslararası proje ve robotik yarışmalarında, tüm branşlarda okullara, öğretmenlere ve öğrenci takımlarına danışmanlık veriyorum. Yapay zekâyı her gün kullanıyor ve öğretiyorum; size sunduğumuz asistanlar da bu deneyimden geliyor.</p>
     $ek
     <ul class="kurucu-rakam">
-      <li><b>21 yıl</b><span>yazılım geliştirme tecrübesi</span></li>
+      <li><b>{YIL} yıl</b><span>yazılım geliştirme tecrübesi</span></li>
       <li><b>Tek muhatap</b><span>projenizi baştan sona aynı kişiyle konuşursunuz</span></li>
       <li><b>Antalya</b><span>yüz yüze görüşüyoruz; dilerseniz online</span></li>
     </ul>
@@ -180,7 +180,7 @@ HTML;
 }
 
 function page_hakkimizda(): string {
-  return layout(['path' => '/hakkimizda', 'title' => 'Hakkımızda: Kurucumuz Cem Yurtlak', 'description' => 'Alfalen: 21 yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım çözümleri. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.',
+  return layout(['path' => '/hakkimizda', 'title' => 'Hakkımızda: Kurucumuz Cem Yurtlak', 'description' => 'Alfalen: {YIL} yıllık yazılım tecrübesiyle Antalya merkezli web tasarım ve özel yazılım çözümleri. Kurucu: yazılım geliştirici, STEM ve proje koordinatörü Cem Yurtlak.',
     'body' => '<section class="sayfa-bas"><div class="wrap"><h1>Hakkımızda</h1><p class="lead">Antalya merkezli bir yazılım firmasıyız. Yaptığımız işin arkasında duruyor, sizinle yüz yüze görüşüyoruz.</p></div></section>'
       . '<section class="blok"><div class="wrap">' . kurucu_bolum(true) . '</div></section>' . cta_bant('Tanışalım, işinizi dinleyelim')]);
 }
@@ -409,7 +409,7 @@ HTML]);
 // Asistanın bilgi kaynağı (arama motorlarına kapalı). Hizmetler ya da süreç değişince asistan da kendiliğinden güncellenir.
 function bilgi_body(): string {
   $s = settings();
-  $h = '<h2>Alfalen hakkında</h2><p>Alfalen; şirketlere web sitesi yapar. Bunun yanında şirketlerin yazılımla ilgili her türlü ihtiyacı için talep alır, iletişime geçer ve size özel yazılım geliştirir (randevu/sipariş/stok takibi, paneller, entegrasyonlar, WhatsApp yapay zekâ asistanı, otomasyon). Barındırma ve bakım da verir. Kurucusu Cem Yurtlak: 21 yıllık yazılım tecrübesi var; aynı zamanda STEM ve proje koordinatörü, robotik ve yapay zekâ alanında öğrencilerle TÜBİTAK, TEKNOFEST ve NASA Space Apps projeleri geliştiriyor. Projeyi baştan sona aynı kişiyle konuşursunuz. Antalya merkezli; Antalya’da yüz yüze görüşülebilir, isteyen online çalışabilir. Telefon ve WhatsApp: ' . esc($s['phoneDisplay'] ?? '') . '. Web: alfalen.com</p><h2>Hizmetler</h2>';
+  $h = '<h2>Alfalen hakkında</h2><p>Alfalen; şirketlere web sitesi yapar. Bunun yanında şirketlerin yazılımla ilgili her türlü ihtiyacı için talep alır, iletişime geçer ve size özel yazılım geliştirir (randevu/sipariş/stok takibi, paneller, entegrasyonlar, WhatsApp yapay zekâ asistanı, otomasyon). Barındırma ve bakım da verir. Kurucusu Cem Yurtlak: ' . tecrube_yili() . ' yıllık yazılım tecrübesi var; aynı zamanda STEM ve proje koordinatörü, robotik ve yapay zekâ alanında öğrencilerle TÜBİTAK, TEKNOFEST ve NASA Space Apps projeleri geliştiriyor. Projeyi baştan sona aynı kişiyle konuşursunuz. Antalya merkezli; Antalya’da yüz yüze görüşülebilir, isteyen online çalışabilir. Telefon ve WhatsApp: ' . esc($s['phoneDisplay'] ?? '') . '. Web: alfalen.com</p><h2>Hizmetler</h2>';
   foreach (HIZMETLER as [$k, $ad, $ozet, $m]) $h .= '<h3>' . esc($ad) . '</h3><p>' . esc($ozet) . '</p><ul>' . implode('', array_map(fn($x) => '<li>' . esc($x) . '</li>', $m)) . '</ul>';
   $h .= '<h2>Referanslar</h2>';
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
@@ -572,7 +572,7 @@ function page_danis(): string {
 <section class="blok blok-beyaz"><div class="wrap"><div class="blok-bas"><h2>Nasıl çalışıyoruz?</h2></div>$adim</div></section>
 <section class="blok"><div class="wrap konu-fiyat">
   <h2>Danışmanınız</h2>
-  <p>Cem Yurtlak; STEM ve proje koordinatörü, robotik uzmanı ve 21 yıllık yazılım geliştirici. Her yıl öğretmenlere öğrenci projesi yürütme ve proje yazma eğitimleri veriyor; öğrenci takımlarıyla TÜBİTAK, TEKNOFEST ve NASA Space Apps projeleri geliştiriyor.</p>
+  <p>Cem Yurtlak; STEM ve proje koordinatörü, robotik uzmanı ve {YIL} yıllık yazılım geliştirici. Her yıl öğretmenlere öğrenci projesi yürütme ve proje yazma eğitimleri veriyor; öğrenci takımlarıyla TÜBİTAK, TEKNOFEST ve NASA Space Apps projeleri geliştiriyor.</p>
   <p><a href="/hakkimizda">Hakkımızda</a></p>
 </div></section>
 <section class="blok blok-beyaz"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(DANIS_SSS))}</div></div></section>
