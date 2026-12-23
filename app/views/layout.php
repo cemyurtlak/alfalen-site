@@ -64,7 +64,11 @@ function layout(array $o): string {
     . '<p class="chat-note"><a href="/kvkk">KVKK</a></p>'
     . '<span hidden data-chat-err>Bağlantı kurulamadı. Lütfen biraz sonra tekrar deneyin ya da WhatsApp’tan yazın.</span>'
     . '</section></div>'
-    : '<a class="wa-fab" href="' . $waHref . '" target="_blank" rel="noopener" aria-label="WhatsApp’tan yazın">' . WA_ICON . '<span>WhatsApp</span></a>';
+    : '';
+  // Aşama 22: sol altta WhatsApp ve (ayarlıysa) Instagram düğmeleri; sağ alttaki sohbet düğmesiyle aynı yapıda
+  $ig = trim($s['social']['instagram'] ?? '');
+  $chat .= empty($o['noChat']) ? '<div class="sosyal-fab"><a class="sf-wa" href="' . $waHref . '" target="_blank" rel="noopener" aria-label="WhatsApp’tan yazın">' . WA_ICON . '<span>WhatsApp’tan yazın</span></a>'
+    . ($ig !== '' ? '<a class="sf-ig" href="' . esc($ig) . '" target="_blank" rel="noopener" aria-label="Instagram’da takip edin">' . IG_ICON . '<span>Instagram</span></a>' : '') . '</div>' : '';
   $chatJs = chat_on() && empty($o['noChat']) ? '<script src="/js/sohbet.js?v=' . $V . '" defer></script>' : '';
   // Yapılandırılmış veri: işletme bilgisi (her sayfada) + sayfaya özel ek (ör. sık sorulanlar)
   $org = ['@type' => 'ProfessionalService', '@id' => "$site/#alfalen", 'name' => 'Alfalen', 'url' => "$site/", 'logo' => "$site/images/icon-512.png", 'image' => "$site/images/og.png",

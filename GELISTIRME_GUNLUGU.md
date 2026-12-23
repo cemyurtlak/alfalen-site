@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 22 – Sol altta WhatsApp ve Instagram düğmeleri (23.12.2026)
+**İstek:** Cem: Sitenin sol alt tarafında "Bizimle iletişime geçin" düğmesine benzer bir WhatsApp düğmesi olsun; yanına basınca Instagram'a giden bir Instagram düğmesi de eklensin.
+
+**Yapılanlar:**
+- `layout.php`: her sayfada (noChat olmayan) sol altta `.sosyal-fab`: yeşil "WhatsApp’tan yazın" (Cem'in numarası, hazır mesajlı `wa()` bağlantısı) ve altında Instagram renkli "Instagram" düğmesi. Instagram düğmesi yalnız `settings.json` → `social.instagram` doluysa görünür (adres yazılınca kendiliğinden çıkar). Sohbet kapalıyken sağ alta gelen eski `wa-fab` kaldırıldı (WhatsApp artık hep solda).
+- `helpers.php`: `IG_ICON`. `site.css`: düğme stilleri; telefonda (≤640 px) yalnız simge, menü ya da sohbet açıkken gizli.
+- 6 dilde "Instagram’da takip edin" (aria-label) çevirisi.
+
+**Değişen dosyalar:** app/views/layout.php, app/views/helpers.php, css/site.css, app/locales/{en,ru,de,es,fr,ar}.json, GELISTIRME_GUNLUGU.md, CLAUDE.md
+
+**Test durumu:** Çeviri denetimi 0 eksik; yerelde geçici Instagram adresiyle masaüstü, 390 px ve Arapça ekran görüntüsü kontrol edildi. Instagram hesap adresi Cem'den bekleniyor.
+
+---
+
 ## Aşama 21 – Referanslara Yükseliş Koleji Antalya (23.12.2026)
 **İstek:** Cem: alfalen.com/referanslar'a Yükseliş Koleji'nin web sitesini de diğerleri gibi ekleyelim, en başta olsun.
 
