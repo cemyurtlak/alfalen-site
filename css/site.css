@@ -334,9 +334,9 @@ html.menu-acik .chat-fab,html.menu-acik .wa-fab,html.menu-acik .sosyal-fab,html.
 .chat-note{margin:0;padding:.45rem .9rem .7rem;font-size:.75rem;color:var(--muted);background:#fff}
 @media (max-width:640px){
   .chat-fab{right:1rem;bottom:1.2rem;padding:.75rem}
-  .chat-fab span,.wa-fab span,.sosyal-fab span{display:none}
+  .chat-fab span,.wa-fab span{display:none}
   .sosyal-fab{left:1rem;bottom:1.2rem}
-  .sosyal-fab a{padding:.75rem}
+  .sosyal-fab a{width:52px;height:52px}
   .wa-fab{right:1rem;bottom:1.2rem;padding:.8rem}
   .chat-panel{right:0;left:0;bottom:0;width:100%;height:100dvh;max-height:none;border-radius:0}
   html.chat-open,html.chat-open body{overflow:hidden}
@@ -595,9 +595,10 @@ html,body{overflow-x:clip}
 @media (max-width:900px){.sektor-kartlar{grid-template-columns:1fr}}
 
 /* Aşama 22: sol alt WhatsApp + Instagram düğmeleri (sağdaki sohbet düğmesiyle aynı yapı) */
-.sosyal-fab{position:fixed;left:1.25rem;bottom:1.5rem;z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
-.sosyal-fab a{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.15rem .75rem .9rem;border-radius:999px;color:#fff;font:600 .95rem/1 var(--sans);text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.2);transition:transform .25s var(--ease)}
+.sosyal-fab{position:fixed;left:1.25rem;bottom:1.5rem;z-index:60;display:flex;flex-direction:row;align-items:center;gap:.6rem}
+.sosyal-fab a{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;border-radius:50%;color:#fff;font:600 .95rem/1 var(--sans);text-decoration:none;box-shadow:0 14px 30px -12px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.2);transition:transform .25s var(--ease)}
 .sosyal-fab a:hover{color:#fff;transform:translateY(-2px)}
-.sosyal-fab .ico{width:24px;height:24px}
+.sosyal-fab .ico{width:28px;height:28px}
+.sosyal-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sf-wa{background:#128C4A}
 .sf-ig{background:linear-gradient(45deg,#F58529 0%,#DD2A7B 45%,#8134AF 75%,#515BD4 100%)}

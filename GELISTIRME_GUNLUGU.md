@@ -4,6 +4,17 @@
 
 ---
 
+## Aşama 23 – WhatsApp ve Instagram düğmeleri yan yana, yalnız simge (23.12.2026)
+**İstek:** Cem: Sol alttaki iki düğme yan yana ve yalnız logo olsun (yazısız).
+
+**Yapılanlar:** `.sosyal-fab` yatay sıra; düğmeler 56 px yuvarlak, yalnız simge (28 px). Metin yalnız ekran okuyucular için gizli duruyor (aria-label da var).
+
+**Değişen dosyalar:** css/site.css, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Masaüstü ve 390 px ekran görüntüsü kontrol edildi.
+
+---
+
 ## Aşama 22 – Sol altta WhatsApp ve Instagram düğmeleri (23.12.2026)
 **İstek:** Cem: Sitenin sol alt tarafında "Bizimle iletişime geçin" düğmesine benzer bir WhatsApp düğmesi olsun; yanına basınca Instagram'a giden bir Instagram düğmesi de eklensin.
 
