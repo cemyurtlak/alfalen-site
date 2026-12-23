@@ -14,7 +14,7 @@
 
 **Değişen dosyalar:** app/views/layout.php, app/views/helpers.php, css/site.css, app/locales/{en,ru,de,es,fr,ar}.json, GELISTIRME_GUNLUGU.md, CLAUDE.md
 
-**Test durumu:** Çeviri denetimi 0 eksik; yerelde geçici Instagram adresiyle masaüstü, 390 px ve Arapça ekran görüntüsü kontrol edildi. Instagram hesap adresi Cem'den bekleniyor.
+**Test durumu:** Çeviri denetimi 0 eksik; yerelde geçici Instagram adresiyle masaüstü, 390 px ve Arapça ekran görüntüsü kontrol edildi. Instagram hesabı: https://www.instagram.com/alfalen.web/ (`settings.json` → `social.instagram`).
 
 ---
 
