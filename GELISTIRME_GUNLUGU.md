@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 21 – Referanslara Yükseliş Koleji Antalya (23.12.2026)
+**İstek:** Cem: alfalen.com/referanslar'a Yükseliş Koleji'nin web sitesini de diğerleri gibi ekleyelim, en başta olsun.
+
+**Yapılanlar:**
+- `REFERANSLAR` listesinin başına Yükseliş Koleji Antalya (Özel okul · Antalya, yukselisokullariantalya.com.tr): WordPress'ten kendi altyapıya taşınan okul sitesi; okulun bilgileriyle cevap veren yapay zekâ asistanı, bursluluk/ön kayıt/kış akademisi başvuru formları, akademik takvim, haber ve etkinlik sayfaları, yönetim paneli. Ana sayfadaki referans vitrini ve asistanın bilgi kaynağı (`bilgi_body`, llms.txt) da aynı listeden güncellenir.
+- `images/ref-yukselis.webp` (1200×549): canlı ana sayfanın ekran görüntüsü (açılır pencere, duyuru şeridi ve yüzen düğmeler gizli).
+- 6 dilde çeviri (en/ru/de/es/fr/ar); `tools/ceviri-denetim.php` AYNI listesine okul adı ve alan adı.
+
+**Değişen dosyalar:** app/views/pages.php, app/locales/{en,ru,de,es,fr,ar}.json, tools/ceviri-denetim.php, images/ref-yukselis.webp, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Çeviri denetimi 6 dilde 0 eksik; /referanslar, /en/referanslar, /ar/referanslar, / 200; masaüstü, 390 px ve Arapça ekran görüntüleri kontrol edildi.
+
+---
+
 ## Aşama 20 – Lavanta Koy kampanya şeridi telefonda okunuyor (14.12.2026)
 **İstek:** Cem: Lavanta Koy Otel örneğinde telefonda "Erken rezervasyon" şeridinin yazısı kesiliyor.
 

@@ -43,6 +43,8 @@ const SITE_HARITASI = [
 const FORM_KONULAR = ['Web sitesi', 'SEO kurulumu', 'Özel yazılım talebi', 'WhatsApp asistanı', 'Site sohbet asistanı', 'Otomasyon / panel', 'Sosyal medya danışmanlığı', 'Eğitici oyun tasarımı', 'Proje ve yarışma danışmanlığı', 'Diğer'];
 
 const REFERANSLAR = [
+  ['Yükseliş Koleji Antalya', 'Özel okul · Antalya', 'https://yukselisokullariantalya.com.tr', 'yukselisokullariantalya.com.tr',
+    'WordPress’ten kendi altyapımıza taşınan okul sitesi; okulun bilgileriyle cevap veren yapay zekâ asistanı, bursluluk, ön kayıt ve kış akademisi başvuru formları, akademik takvim, haber ve etkinlik sayfaları, yönetim paneli.'],
   ['Aynur Tümen', 'Aile dizimi ve konstelasyon', 'https://www.aynurtumen.com.tr', 'aynurtumen.com.tr',
     'Dört dilli (Türkçe, İngilizce, Rusça, Almanca) site; WhatsApp yapay zekâ asistanı, site içi sohbet, randevu akışı ve WhatsApp mesajıyla güncellenen etkinlik takvimi.'],
   ['Balkar Otomotiv', 'İkinci el araç galerisi · Antalya', 'https://balkarotomotiv.com', 'balkarotomotiv.com',
@@ -309,7 +311,7 @@ HTML]);
 }
 
 function ref_vitrin(bool $buyuk = false): string {
-  $img = ['Aynur Tümen' => 'ref-aynur', 'Balkar Otomotiv' => 'ref-balkar', 'Hedef Danışmanlık' => 'ref-hedef'];
+  $img = ['Yükseliş Koleji Antalya' => 'ref-yukselis', 'Aynur Tümen' => 'ref-aynur', 'Balkar Otomotiv' => 'ref-balkar', 'Hedef Danışmanlık' => 'ref-hedef'];
   $out = '';
   foreach (REFERANSLAR as $i => [$ad, $alan, $url, $etiket, $not]) {
     $out .= '<article class="vitrin' . ($i % 2 ? ' ters' : '') . '"><a class="vitrin-gorsel" href="' . esc($url) . '" target="_blank" rel="noopener" aria-label="' . esc($ad) . ' sitesini açın">'

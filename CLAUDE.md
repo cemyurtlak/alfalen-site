@@ -13,7 +13,7 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - Referans sitelerini (Aynur Tümen, Balkar Otomotiv) göstermek için müşterilerin onayı alınmalı.
 - Fiyat, rakam, müşteri adı uydurulmaz.
 - **Kayıt:** her değişiklik `GELISTIRME_GUNLUGU.md`'ye yeni aşama olarak (en yeni en üstte) yazılır. Kök .md dosyaları sunucuya gitmez (guncelle.php atlar, .htaccess engeller).
-- **Referanslar** (`REFERANSLAR` + `ref_vitrin()` görsel eşlemesi + `images/ref-*.webp` 1200×549 + 6 dil çevirisi + `tools/ceviri-denetim.php` AYNI listesi): Aynur Tümen, Balkar Otomotiv, Hedef Danışmanlık. Yükseliş Koleji yeni sitesi canlıya geçince eklenecek.
+- **Referanslar** (`REFERANSLAR` + `ref_vitrin()` görsel eşlemesi + `images/ref-*.webp` 1200×549 + 6 dil çevirisi + `tools/ceviri-denetim.php` AYNI listesi): Yükseliş Koleji Antalya (en başta, Aşama 21), Aynur Tümen, Balkar Otomotiv, Hedef Danışmanlık. Görseller canlı ana sayfanın 1200×549 ekran görüntüsü (açılır pencere, duyuru şeridi ve yüzen düğmeler gizlenerek).
 - **Spam kalkanı** (`app/lib/spam.php`, diğer sitelerle aynı dosya; değişirse hepsine kopyalanır): iletişim formunda kural + Claude sınıflandırması; spam WhatsApp bildirimi göndermez, cemyurtlak@gmail.com'a e-posta gider; IP özeti 30 gün engellenir, /yonetim'de "Spam değil" (engel kalkar, metin yapay zekâya gerçek-mesaj örneği olur).
 - Tanıtım metinlerinde **"stüdyo" kelimesi kullanılmaz** (Cem'in stüdyosu yok); "yazılım çözümleri", "yazılım firması" denir.
 - Cem'in yaptığı müşteri sitelerinin alt bilgisinde "Web tasarım: Alfalen" imzası var (`?utm_source=<site>&utm_medium=footer`); bağlantı metni yalnız marka adı.
