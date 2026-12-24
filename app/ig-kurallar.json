@@ -5,25 +5,25 @@
       "ad": "GOOGLE",
       "kelimeler": ["GOOGLE"],
       "dm": "Merhaba {kullanici} 👋\nİstediğin rehber burada: Google'da \"yakınımdaki\" aramalarında öne çıkmanın 7 adımı 👇\n{site}/rehber/google?utm_source=instagram&utm_medium=dm&utm_campaign=google\n\nTakılırsan buradan yazman yeterli, birlikte bakarız. 🙌",
-      "yorum_cevaplari": ["DM'den gönderdim 📩", "Gelen kutuna bak, rehber orada 📩", "Gönderildi! İstek klasörünü de kontrol et 📩"]
+      "yorum_cevaplari": ["DM'den gönderdim 📩", "Rehber DM’de 📩", "Mesajlara bak 📩"]
     },
     {
       "ad": "ASİSTAN",
       "kelimeler": ["ASISTAN", "ASİSTAN"],
       "dm": "Merhaba {kullanici} 👋\nGece 03:00'te bile müşteriye cevap veren yapay zekâ asistanını kendin dene: örnek sitedeki asistana bir soru yaz, nasıl cevap verdiğini gör 👇\n{site}/rehber/asistan?utm_source=instagram&utm_medium=dm&utm_campaign=asistan\n\nKendi işletmen için nasıl çalışacağını merak edersen buradan yazabilirsin. 🙌",
-      "yorum_cevaplari": ["DM'den gönderdim, hemen deneyebilirsin 📩", "Gelen kutuna bak 📩", "Gönderildi! İstek klasörünü de kontrol et 📩"]
+      "yorum_cevaplari": ["DM'den gönderdim, hemen deneyebilirsin 📩", "Mesajlara bak 📩", "Bağlantı DM’de 📩"]
     },
     {
       "ad": "LİSTE",
       "kelimeler": ["LISTE", "LİSTE"],
       "dm": "Merhaba {kullanici} 👋\nİşte 25 maddelik web sitesi kontrol listesi: müşteri kaçıran hataları 5 dakikada kendin bul 👇\n{site}/rehber/kontrol-listesi?utm_source=instagram&utm_medium=dm&utm_campaign=liste\n\nSonucunu merak edersen sitenin adresini buraya yaz, bakalım. 🙌",
-      "yorum_cevaplari": ["DM'den gönderdim 📩", "Liste gelen kutunda 📩", "Gönderildi! İstek klasörünü de kontrol et 📩"]
+      "yorum_cevaplari": ["DM'den gönderdim 📩", "Liste DM’de 📩", "Mesajlara bak 📩"]
     },
     {
       "ad": "SİTEM",
       "kelimeler": ["SITEM", "SİTEM"],
       "dm": "Merhaba {kullanici} 👋\nSitenin adresini buraya yazar mısın? İnceleyip gözüme çarpanları sana kısaca yazacağım. Uygun bulursak bir sonraki videoda (ismini vermeden) birlikte de inceleyebiliriz. 🙌",
-      "yorum_cevaplari": ["DM'den yazdım, adresi bekliyorum 📩", "Gelen kutuna bak 📩"],
+      "yorum_cevaplari": ["DM'den yazdım, adresi bekliyorum 📩", "Mesajlara bak 📩"],
       "bildir": true,
       "bildirim_notu": "Sitesini incelememizi istiyor. Instagram gelen kutusunda adresi yazınca cevap ver."
     },
@@ -31,7 +31,7 @@
       "ad": "GÜNCELLE",
       "kelimeler": ["GUNCELLE", "GÜNCELLE"],
       "dm": "Merhaba {kullanici} 👋\nWhatsApp'tan tek mesajla siteni güncellemenin nasıl çalıştığını burada anlattık 👇\n{site}/rehber/whatsapp-ile-guncelle?utm_source=instagram&utm_medium=dm&utm_campaign=guncelle\n\nKendi siten için kurulum düşünürsen buradan yazabilirsin. 🙌",
-      "yorum_cevaplari": ["DM'den gönderdim 📩", "Gelen kutuna bak 📩"]
+      "yorum_cevaplari": ["DM'den gönderdim 📩", "Mesajlara bak 📩"]
     }
   ]
 }

@@ -40,7 +40,7 @@ Instagram::tick(); // Instagram yorum → DM taraması (en çok 2 dakikada bir, 
 
 $route = "$method $path";
 // Yalnız Türkçe olan iç adresler (asistan bilgisi, yönetim, API, arama motoru dosyaları) dil önekiyle açılmaz
-if ($lang !== 'tr' && preg_match('#^/(bilgi|yonetim|api|rehber|robots\.txt|sitemap\.xml|llms\.txt)(/|$)#', $path)) $route = 'GET /404';
+if ($lang !== 'tr' && preg_match('#^/(bilgi|yonetim|api|robots\.txt|sitemap\.xml|llms\.txt)(/|$)#', $path)) $route = 'GET /404';
 switch (true) {
   case $route === 'GET /': html(page_home()); break;
   case $route === 'GET /hizmetler': html(page_hizmetler()); break;
@@ -54,7 +54,7 @@ switch (true) {
   case $route === 'GET /sosyal-medya-danismanligi': html(page_sosyal()); break;
   case $route === 'GET /egitici-oyun-tasarimi': html(page_oyun()); break;
   case $route === 'GET /ornek-siteler': html(page_ornek_siteler()); break;
-  // Instagram rehberleri (yalnız Türkçe): DM'de gönderilen sayfalar
+  // Rehberler (7 dilli; Instagram DM'lerinde de gönderilir)
   case $route === 'GET /rehber': html(rehber_liste()); break;
   case preg_match('#^GET /rehber/([a-z-]+)$#', $route, $rm) === 1: $h = rehber_sayfa($rm[1]); $h === null ? html(page_404(), 404) : html($h); break;
   case preg_match('#^GET /web-sitesi/([a-z-]+)$#', $route, $wm) === 1: $h = page_sektor($wm[1]); $h === null ? html(page_404(), 404) : html($h); break;
@@ -214,9 +214,6 @@ switch (true) {
       $alts .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . esc(lurl($p, 'tr')) . '"/>';
       foreach (I18n::LANGS as $l) echo '<url><loc>' . esc(lurl($p, $l)) . '</loc><lastmod>' . date('Y-m-d', $mod ?: time()) . '</lastmod><priority>' . ($l === 'tr' ? $pri : number_format(max(0.3, (float)$pri - 0.2), 1)) . '</priority>' . $alts . "</url>\n";
     }
-    // Instagram rehberleri yalnız Türkçe
-    $rmod = date('Y-m-d', (int)@filemtime(APP_DIR . '/views/rehber.php') ?: time());
-    foreach (array_merge([''], array_map(fn($x) => '/' . $x, array_keys(REHBERLER))) as $rp) echo '<url><loc>' . esc(site_url() . '/rehber' . $rp) . '</loc><lastmod>' . $rmod . '</lastmod><priority>0.6</priority></url>' . "\n";
     echo '</urlset>'; break;
 
   default: html(page_404(), 404);

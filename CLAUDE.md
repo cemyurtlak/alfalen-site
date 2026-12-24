@@ -49,7 +49,7 @@ GitHub Desktop → Commit → Push (depo: cemyurtlak/alfalen-site, dal: main) �
 
 ## Instagram yorum → DM (@alfalen.web, Aşama 24)
 - `app/lib/instagram.php` + kurallar `app/ig-kurallar.json` (kelime → DM metni + yorum cevapları; `bildir` → Cem'e WhatsApp). Yorumlar taranır (ziyaretlerde en çok 2 dk'da bir, cron.php, `/api/ig-tara?k=`), webhook `/api/instagram` hazır. Meta kuralı: yorum başına tek özel yanıt, yorumdan sonra 7 gün içinde. Yönetim: `/yonetim/instagram`.
-- DM'lerdeki bağlantılar `/rehber/<slug>` sayfalarına gider (`app/views/rehber.php`, `REHBERLER`). Rehberler **yalnız Türkçe** (bilinçli istisna: Instagram kitlesi Türkçe) → `tek_dil`, hreflang yok, dil öneki 404, site haritasında yalnız Türkçe. Yeni gönderide yeni kelime kullanılacaksa önce kural + rehber eklenir.
+- DM'lerdeki bağlantılar `/rehber/<slug>` sayfalarına gider (`app/views/rehber.php`, `REHBERLER`). **Rehberler kalıcı bölüm ve 7 dilli** (Aşama 25): alt bilgide "Rehberler" bağlantısı, `SITE_HARITASI`'nda her dilde, metinler `app/locales/*.json`'da (denetim aracı rehberleri de tarar). Yeni rehber eklenince: REHBERLER + `rehber_<slug>()` + SITE_HARITASI + 6 dil çevirisi + Instagram kuralı + Search Console'da site haritası gönderimi ve yeni adres için dizine ekleme isteği. Paragraf içinde `<b>` gibi satır içi etiket kullanılmaz (çeviri parçalara bölünür).
 - Ayarlar ayarlar.env'de: IG_TOKEN, IG_USER_ID, IG_TARAMA_ANAHTARI (token ve anahtar sohbete/GitHub'a yazılmaz).
 
 ## İşletme bulucu (/yonetim/isletmeler)

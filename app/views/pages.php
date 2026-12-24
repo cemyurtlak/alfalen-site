@@ -37,6 +37,7 @@ const SITE_HARITASI = [
   '/ornek-siteler' => [['views/ornekler.php'], '0.7'],
   '/web-sitesi/otel' => [['views/sektor.php'], '0.7'], '/web-sitesi/restoran' => [['views/sektor.php'], '0.7'], '/web-sitesi/dis-klinigi' => [['views/sektor.php'], '0.7'], '/web-sitesi/oto-galeri' => [['views/sektor.php'], '0.7'], '/web-sitesi/hastane' => [['views/sektor.php'], '0.7'], '/web-sitesi/okul' => [['views/sektor.php'], '0.7'], '/web-sitesi/guzellik-merkezi' => [['views/sektor.php'], '0.7'],
   '/web-sitesi/emlak' => [['views/sektor.php'], '0.7'], '/web-sitesi/dans-okulu' => [['views/sektor.php'], '0.7'], '/web-sitesi/spor-salonu' => [['views/sektor.php'], '0.7'], '/web-sitesi/pilates' => [['views/sektor.php'], '0.7'], '/web-sitesi/hukuk-burosu' => [['views/sektor.php'], '0.7'], '/web-sitesi/mali-musavir' => [['views/sektor.php'], '0.7'],
+  '/rehber' => [['views/rehber.php'], '0.7'], '/rehber/google' => [['views/rehber.php'], '0.7'], '/rehber/asistan' => [['views/rehber.php'], '0.6'], '/rehber/kontrol-listesi' => [['views/rehber.php'], '0.7'], '/rehber/whatsapp-ile-guncelle' => [['views/rehber.php'], '0.6'],
   '/hakkimizda' => [['views/pages.php'], '0.7'],
   '/iletisim' => [['views/pages.php'], '0.7'],
 ];

@@ -4,6 +4,22 @@
 
 ---
 
+## Aşama 25 – Rehberler kalıcı ve 7 dilli; Instagram yorum cevapları sadeleşti (24.12.2026)
+**İstek:** Cem: Rehberler sitede kalıcı olsun (Google aramalarından gelsin), çok dilli olsun, Search Console'a her seferinde eklensin. "Gönderildi, istek klasörünü kontrol et" yazısı garip.
+
+**Yapılanlar:**
+- `/rehber` ve 4 rehber artık 7 dilli: `tek_dil` kaldırıldı, hreflang + dil seçici var, `/en/rehber/...` vb. açılıyor, `SITE_HARITASI`'na 5 adres eklendi (×7 dil = 35 adres). JSON-LD Article başlığı ve dili sayfanın diline göre.
+- 105 yeni metin 6 dile çevrildi (en, ru, de, es, fr, ar); paragraf içindeki `<b>` etiketleri kaldırıldı (çeviri cümle bütünlüğü için). Kontrol listesi puan metinleri çevrilebilir gizli span'lerden okunuyor. Arapça için mantıksal CSS (inset-inline-start, padding-inline-start).
+- Alt bilgi "Sayfalar" listesine "Rehberler" bağlantısı (her sayfada iç bağlantı).
+- `tools/ceviri-denetim.php` rehber sayfalarını da tarıyor.
+- `app/ig-kurallar.json`: "İstek klasörünü de kontrol et" cevabı kaldırıldı; cevaplar "DM'den gönderdim 📩", "Mesajlara bak 📩", "Rehber DM'de 📩" gibi.
+
+**Değişen dosyalar:** app/views/rehber.php, app/router.php, app/views/pages.php, app/views/layout.php, app/locales/{en,ru,de,es,fr,ar}.json, tools/ceviri-denetim.php, app/ig-kurallar.json, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Çeviri denetimi 6 dilde 0 eksik; yerelde /rehber ve 4 rehber 7 dilde 200; site haritasında 35 rehber adresi; Arapça, Rusça, Almanca 390 px görünüm kontrol edildi.
+
+---
+
 ## Aşama 24 – Instagram yorum → DM otomasyonu ve /rehber sayfaları (24.12.2026)
 **İstek:** Cem: @alfalen.web'i büyütmek için "yorumlara X yaz, DM'den göndereyim" yöntemi kurulsun; önerilen içeriklerin hepsi uygulansın.
 
@@ -17,7 +33,7 @@
 
 **Değişen dosyalar:** app/lib/instagram.php, app/ig-kurallar.json, app/views/rehber.php, app/router.php, app/bootstrap.php, app/cron.php, app/views/admin.php, app/views/layout.php, .gitignore, CLAUDE.md, GELISTIRME_GUNLUGU.md
 
-**Test durumu:** Yerelde 5 rehber sayfası 200, bilinmeyen rehber ve /en/rehber 404, site haritasında 5 Türkçe adres, rehberlerde hreflang yok; masaüstü ve 390 px görünüm kontrol edildi. Anahtar kelime eşleşmesi 11 örnekle denendi. Instagram bağlantısı token girilince canlıda denenecek.
+**Test durumu:** Yerelde 5 rehber sayfası 200, bilinmeyen rehber ve /en/rehber 404, site haritasında 5 Türkçe adres, rehberlerde hreflang yok; masaüstü ve 390 px görünüm kontrol edildi. Anahtar kelime eşleşmesi 11 örnekle denendi. Canlı kurulum (24.12): Meta "İletişim" uygulamasına Instagram kullanım durumu eklendi (Instagram ile giriş, uygulama adı İletişim-IG; izinler instagram_business_basic / manage_comments / manage_messages), alfalen.web test kullanıcısı olarak eklendi (Cem kabul etti), token Cem'in izniyle üretildi ve sunucudaki ayarlar.env'e yazıldı (IG_TOKEN, IG_USER_ID, IG_KULLANICI_ADI, IG_TARAMA_ANAHTARI). Hostinger'a */2 dakikalık cron eklendi (app/cron.php; eski */15 olan da duruyor, kilit sayesinde çakışmaz). Canlı deneme: cemyurtlak hesabından Yükseliş gönderisine "GOOGLE" yorumu → /api/ig-tara {"yorum":1,"yanit":1}; DM cemyurtlak'a geldi, yorumun altına cevap yazıldı; deneme yorumu silindi.
 
 ---
 
