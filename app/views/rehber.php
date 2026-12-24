@@ -9,6 +9,14 @@ const REHBERLER = [
   'asistan' => ['Yapay zekâ asistanını kendiniz deneyin', 'Gece 03:00’te bile müşteriye cevap veren yapay zekâ asistanını örnek sitelerde kendiniz deneyin: otel, restoran, diş kliniği ve oto galeri.'],
   'kontrol-listesi' => ['Web sitesi kontrol listesi: müşteri kaçıran 25 nokta', 'Sitenizi 5 dakikada kendiniz kontrol edin: hız, telefon görünümü, güven, iletişim ve Google için 25 maddelik kontrol listesi.'],
   'whatsapp-ile-guncelle' => ['WhatsApp’tan tek mesajla web sitesini güncellemek', 'Panel açmadan, WhatsApp’a yazdığınız bir mesajla sitenizdeki etkinlik, fiyat, kampanya ya da çalışma saatini güncellemenin nasıl çalıştığı.'],
+  'google-yorumlari' => ['Google yorumlarını artırmanın 7 yolu', 'Memnun müşterilerin çoğu yorum yazmaz, çünkü kimse istemez. Google’da daha çok ve güncel yorum almak için kısa bağlantı, doğru zaman, QR kod ve cevaplama düzeni.'],
+  'web-sitesi-fiyatlari' => ['Web sitesi fiyatları neye göre değişir?', 'Web sitesi teklifi alırken neye para ödediğinizi bilin: fiyatı belirleyen 6 kalem, yıllık giderler ve teklif alırken sorulacak 5 soru.'],
+  'whatsapp-business' => ['WhatsApp Business’ta mutlaka açmanız gereken 7 ayar', 'Cevapsız mesajları ve tekrar eden soruları azaltan WhatsApp Business ayarları: işletme profili, karşılama ve uzakta mesajı, hızlı yanıtlar, katalog ve etiketler.'],
+  'alan-adi' => ['Alan adınız gerçekten sizin mi?', 'Alan adı (domain) işletmenizin dijital tapusudur. Kimin adına kayıtlı olduğunu kontrol etmek, süresini kaçırmamak ve doğru adı seçmek için 6 adım.'],
+  'yasal-metinler' => ['Web sitenizde olması gereken yasal metinler', 'KVKK aydınlatma metni, form onayları, çerez tercihi, mesafeli satış metinleri, ticari ileti onayı ve iletişim bilgileri için kısa kontrol listesi.'],
+  'google-da-cikmiyor' => ['Siteniz Google’da neden çıkmıyor? 8 sebep', 'Web siteniz var ama Google’da bulunmuyor mu? 1 dakikalık test ve sitenin aramalarda görünmemesinin en sık 8 sebebi.'],
+  'yapay-zeka-komutlari' => ['İşletmeler için 10 hazır yapay zekâ komutu', 'Yorum cevabı, hizmet açıklaması, menü çevirisi, hızlı yanıtlar, teklif e-postası ve daha fazlası için kopyalayıp kullanabileceğiniz 10 komut.'],
+  'direkt-rezervasyon' => ['Otelde komisyonsuz doğrudan rezervasyonu artırmanın 6 yolu', 'Sizi zaten bulan misafirin rezervasyonu platform yerine doğrudan sizden yapması için web sitesi, Google, dil ve gece gelen sorular üzerine 6 adım.'],
 ];
 
 function rehber_sayfa(string $slug): ?string {
@@ -31,7 +39,7 @@ function rehber_sayfa(string $slug): ?string {
 function rehber_liste(): string {
   $k = '';
   foreach (REHBERLER as $s => [$b, $a]) $k .= '<a class="rehber-kart" href="/rehber/' . $s . '"><b>' . esc($b) . '</b><span>' . esc($a) . '</span></a>';
-  return layout(['path' => '/rehber', 'title' => 'Rehberler', 'description' => 'İşletmeler için kısa ve uygulanabilir rehberler: Google’da görünmek, web sitesi kontrol listesi, yapay zekâ asistanı ve WhatsApp ile site güncelleme.',
+  return layout(['path' => '/rehber', 'title' => 'Rehberler', 'description' => 'İşletmeler için kısa ve uygulanabilir rehberler: Google’da görünmek ve yorum almak, web sitesi fiyatları, kontrol listesi, yasal metinler, WhatsApp Business ve yapay zekâ.',
     'body' => rehber_stil() . '<section class="sayfa-bas"><div class="wrap dar"><h1>Rehberler</h1><p class="lead">İşletmeler için kısa, hemen uygulanabilir rehberler. Instagram’da paylaştıklarımızın hepsi burada.</p></div></section>'
       . '<section class="blok"><div class="wrap dar"><div class="rehber-grid">' . $k . '</div></div></section>' . cta_bant('Sitenizi birlikte değerlendirelim')]);
 }

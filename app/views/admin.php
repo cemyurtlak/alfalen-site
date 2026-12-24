@@ -101,5 +101,28 @@ function admin_instagram(): string {
   foreach (array_slice($d['kayit'], 0, 100) as $e) $l .= '<li>' . esc($tarih((int)$e['at'])) . ' · ' . (($e['ok'] ?? false) ? '✅' : '⚠️') . ' ' . (!empty($e['kullanici']) ? '<a href="https://instagram.com/' . esc($e['kullanici']) . '" target="_blank" rel="noopener">@' . esc($e['kullanici']) . '</a> · ' : '')
     . esc($e['kural'] ?? $e['tur'] ?? '') . ' · ' . esc($e['not'] ?? '') . (!empty($e['yorum']) ? '<br><small>“' . esc($e['yorum']) . '”</small>' : '') . '</li>';
   $h .= '<h2>Son işlemler</h2>' . ($l ? '<ul class="durum">' . $l . '</ul>' : '<p>Henüz işlem yok.</p>');
-  return admin_page(admin_nav('/yonetim/instagram') . '<h1>Instagram otomatik DM</h1>' . $h);
+  $h .= admin_ig_plan();
+  return admin_page(admin_nav('/yonetim/instagram') . '<h1>Instagram otomasyonu</h1>'
+    . '<p style="font-size:.9rem;color:#555">Yorum → DM, DM asistanı (' . (IgDm::on() ? 'açık' : 'kapalı') . ') ve paylaşım takvimi (' . (IgYayin::on() ? 'açık' : 'kapalı') . '). <a href="#plan">Takvime git ↓</a></p>' . $h);
+}
+
+/* Paylaşım takvimi (app/ig-plan.json) */
+function admin_ig_plan(): string {
+  $st = IgYayin::durum(); $plan = IgYayin::plan();
+  $etiket = ['yayinda' => '✅ yayında', 'atlandi' => '⏭ atlandı', 'konteyner' => '⏳ işleniyor', 'hata' => '⚠️ hata', 'gecikti' => '⏰ gecikti', 'medya-yok' => '📁 görsel yok', 'bekliyor' => '🕓 bekliyor'];
+  $s = '<h2 id="plan">Paylaşım takvimi (' . count($plan) . ')</h2><p style="font-size:.85rem;color:#666">Zamanı gelen gönderi otomatik yayınlanır. Görseller git’e girmez: aşağıdan zip (içinde &lt;gönderi-kimliği&gt;/dosya) ya da gönderi seçip dosya yükleyin.</p>'
+    . '<form method="post" action="/yonetim/instagram/yukle" enctype="multipart/form-data" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0"><select name="id"><option value="">(zip içindeki klasörlere göre)</option>';
+  foreach ($plan as $g) $s .= '<option value="' . esc($g['id']) . '">' . esc($g['id']) . '</option>';
+  $s .= '</select><input type="file" name="dosya[]" multiple accept=".zip,.jpg,.jpeg,.png,.mp4"><button class="btn" type="submit">Yükle</button></form><table style="width:100%;border-collapse:collapse;font-size:.85rem">';
+  foreach ($plan as $g) {
+    $id = (string)$g['id']; $d = $st[$id] ?? []; $du = $d['durum'] ?? (IgYayin::medyaVar($g) ? 'bekliyor' : 'medya-yok');
+    $ilk = '/ig-medya/' . rawurlencode($id) . '/' . rawurlencode((string)(($g['tur'] ?? '') === 'reels' ? ($g['kapak'] ?? '') : ((array)$g['medya'])[0]));
+    $btn = fn($is, $ad) => '<form method="post" action="/yonetim/instagram/gonderi" style="display:inline"><input type="hidden" name="id" value="' . esc($id) . '"><input type="hidden" name="islem" value="' . $is . '"><button type="submit" style="font-size:.75rem">' . $ad . '</button></form> ';
+    $s .= '<tr style="border-top:1px solid #eee;vertical-align:top"><td style="padding:.4rem;width:70px">' . (IgYayin::medyaVar($g) && !str_ends_with($ilk, '/') ? '<img src="' . esc($ilk) . '" style="width:64px;border-radius:6px">' : '') . '</td>'
+      . '<td style="padding:.4rem"><b>' . esc(date('d.m.Y H:i', strtotime((string)$g['zaman']))) . '</b> · ' . esc($g['tur'] ?? '') . ' · ' . esc($g['baslik'] ?? $id) . '<br>' . ($etiket[$du] ?? esc($du))
+      . (!empty($d['link']) ? ' · <a href="' . esc($d['link']) . '" target="_blank" rel="noopener">gönderi</a>' : '') . (!empty($d['hata']) ? '<br><small style="color:#b00">' . esc($d['hata']) . '</small>' : '')
+      . '<details><summary style="cursor:pointer;color:#666">Açıklama</summary><small style="white-space:pre-line">' . esc((string)($g['aciklama'] ?? '')) . '</small></details>'
+      . ($du !== 'yayinda' ? $btn('yayinla', 'Şimdi yayınla') . ($du === 'atlandi' ? $btn('geri', 'Geri al') : $btn('atla', 'Atla')) : '') . '</td></tr>';
+  }
+  return $s . '</table>';
 }

@@ -3,35 +3,180 @@
   "kurallar": [
     {
       "ad": "GOOGLE",
-      "kelimeler": ["GOOGLE"],
+      "kelimeler": [
+        "GOOGLE"
+      ],
       "dm": "Merhaba {kullanici} 👋\nİstediğin rehber burada: Google'da \"yakınımdaki\" aramalarında öne çıkmanın 7 adımı 👇\n{site}/rehber/google?utm_source=instagram&utm_medium=dm&utm_campaign=google\n\nTakılırsan buradan yazman yeterli, birlikte bakarız. 🙌",
-      "yorum_cevaplari": ["DM'den gönderdim 📩", "Rehber DM’de 📩", "Mesajlara bak 📩"]
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
     },
     {
       "ad": "ASİSTAN",
-      "kelimeler": ["ASISTAN", "ASİSTAN"],
+      "kelimeler": [
+        "ASISTAN",
+        "ASİSTAN"
+      ],
       "dm": "Merhaba {kullanici} 👋\nGece 03:00'te bile müşteriye cevap veren yapay zekâ asistanını kendin dene: örnek sitedeki asistana bir soru yaz, nasıl cevap verdiğini gör 👇\n{site}/rehber/asistan?utm_source=instagram&utm_medium=dm&utm_campaign=asistan\n\nKendi işletmen için nasıl çalışacağını merak edersen buradan yazabilirsin. 🙌",
-      "yorum_cevaplari": ["DM'den gönderdim, hemen deneyebilirsin 📩", "Mesajlara bak 📩", "Bağlantı DM’de 📩"]
+      "yorum_cevaplari": [
+        "DM'den gönderdim, hemen deneyebilirsin 📩",
+        "Mesajlara bak 📩",
+        "Bağlantı DM’de 📩"
+      ]
     },
     {
       "ad": "LİSTE",
-      "kelimeler": ["LISTE", "LİSTE"],
+      "kelimeler": [
+        "LISTE",
+        "LİSTE"
+      ],
       "dm": "Merhaba {kullanici} 👋\nİşte 25 maddelik web sitesi kontrol listesi: müşteri kaçıran hataları 5 dakikada kendin bul 👇\n{site}/rehber/kontrol-listesi?utm_source=instagram&utm_medium=dm&utm_campaign=liste\n\nSonucunu merak edersen sitenin adresini buraya yaz, bakalım. 🙌",
-      "yorum_cevaplari": ["DM'den gönderdim 📩", "Liste DM’de 📩", "Mesajlara bak 📩"]
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Liste DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
     },
     {
       "ad": "SİTEM",
-      "kelimeler": ["SITEM", "SİTEM"],
+      "kelimeler": [
+        "SITEM",
+        "SİTEM"
+      ],
       "dm": "Merhaba {kullanici} 👋\nSitenin adresini buraya yazar mısın? İnceleyip gözüme çarpanları sana kısaca yazacağım. Uygun bulursak bir sonraki videoda (ismini vermeden) birlikte de inceleyebiliriz. 🙌",
-      "yorum_cevaplari": ["DM'den yazdım, adresi bekliyorum 📩", "Mesajlara bak 📩"],
+      "yorum_cevaplari": [
+        "DM'den yazdım, adresi bekliyorum 📩",
+        "Mesajlara bak 📩"
+      ],
       "bildir": true,
       "bildirim_notu": "Sitesini incelememizi istiyor. Instagram gelen kutusunda adresi yazınca cevap ver."
     },
     {
       "ad": "GÜNCELLE",
-      "kelimeler": ["GUNCELLE", "GÜNCELLE"],
+      "kelimeler": [
+        "GUNCELLE",
+        "GÜNCELLE"
+      ],
       "dm": "Merhaba {kullanici} 👋\nWhatsApp'tan tek mesajla siteni güncellemenin nasıl çalıştığını burada anlattık 👇\n{site}/rehber/whatsapp-ile-guncelle?utm_source=instagram&utm_medium=dm&utm_campaign=guncelle\n\nKendi siten için kurulum düşünürsen buradan yazabilirsin. 🙌",
-      "yorum_cevaplari": ["DM'den gönderdim 📩", "Mesajlara bak 📩"]
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "YILDIZ",
+      "kelimeler": [
+        "YILDIZ",
+        "YORUMLAR"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nGoogle yorumlarını artırmanın 7 yolu, hazır mesaj örneğiyle 👇\n{site}/rehber/google-yorumlari?utm_source=instagram&utm_medium=dm&utm_campaign=yildiz\n\nTakıldığın bir yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "FİYAT",
+      "kelimeler": [
+        "FIYAT",
+        "FİYAT"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nWeb sitesi fiyatları neye göre değişir, teklif alırken sorman gereken 5 soru 👇\n{site}/rehber/web-sitesi-fiyatlari?utm_source=instagram&utm_medium=dm&utm_campaign=fiyat\n\nTakıldığın bir yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "WHATSAPP",
+      "kelimeler": [
+        "WHATSAPP"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nWhatsApp Business’ta mutlaka açman gereken 7 ayar 👇\n{site}/rehber/whatsapp-business?utm_source=instagram&utm_medium=dm&utm_campaign=whatsapp\n\nTakıldığın bir yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "DOMAIN",
+      "kelimeler": [
+        "DOMAIN",
+        "ALANADI",
+        "ALAN ADI"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nAlan adın gerçekten senin mi? 2 dakikalık kontrol ve 6 adım 👇\n{site}/rehber/alan-adi?utm_source=instagram&utm_medium=dm&utm_campaign=domain\n\nTakıldığın bir yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "KVKK",
+      "kelimeler": [
+        "KVKK"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nWeb sitende olması gereken yasal metinlerin kontrol listesi 👇\n{site}/rehber/yasal-metinler?utm_source=instagram&utm_medium=dm&utm_campaign=kvkk\n\nTakıldığın bir yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "GÖRÜN",
+      "kelimeler": [
+        "GORUN",
+        "GÖRÜN"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nSitenin Google’da neden çıkmadığını 1 dakikada test et, en sık 8 sebep 👇\n{site}/rehber/google-da-cikmiyor?utm_source=instagram&utm_medium=dm&utm_campaign=gorun\n\nTakıldığın bir yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "KOMUT",
+      "kelimeler": [
+        "KOMUT"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nİşletmen için kopyalayıp kullanabileceğin 10 yapay zekâ komutu 👇\n{site}/rehber/yapay-zeka-komutlari?utm_source=instagram&utm_medium=dm&utm_campaign=komut\n\nTakıldığın bir yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "REZERVASYON",
+      "kelimeler": [
+        "REZERVASYON"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nOtelde komisyonsuz doğrudan rezervasyonu artırmanın 6 yolu 👇\n{site}/rehber/direkt-rezervasyon?utm_source=instagram&utm_medium=dm&utm_campaign=rezervasyon\n\nTakıldığın bir yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Rehber DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "REHBER",
+      "kelimeler": [
+        "REHBER",
+        "REHBERLER"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nTüm rehberlerimiz tek sayfada 👇\n{site}/rehber?utm_source=instagram&utm_medium=dm&utm_campaign=rehber\n\nAradığını bulamazsan buradan yaz. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Mesajlara bak 📩"
+      ]
     }
   ]
 }

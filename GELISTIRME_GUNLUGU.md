@@ -4,6 +4,25 @@
 
 ---
 
+## Aşama 26 – 8 yeni rehber, Instagram DM asistanı, paylaşım takvimi ve otomatik yayın (24.12.2026)
+**İstek:** Cem: Rehberler gerçekten işe yarar içeriklerden oluşsun; tüm içerikler ve sosyal medya görselleri hazırlansın, paylaşım planı yapılıp zamanlansın, mesajlara otomatik DM ve cevap sistemi kurulsun, en az 2 aylık içerik hazırlansın; video kredisi yetmezse videolar günlük üretilsin. "Her şeyi yönet."
+
+**Yapılanlar:**
+- **8 yeni rehber** (`app/views/rehber2.php`, `REHBERLER`'e eklendi, 7 dilli, `SITE_HARITASI`'nda): `google-yorumlari`, `web-sitesi-fiyatlari`, `whatsapp-business`, `alan-adi`, `yasal-metinler` (KVKK, çerez, mesafeli satış, İYS, VERBİS notu), `google-da-cikmiyor`, `yapay-zeka-komutlari`, `direkt-rezervasyon`. 168 yeni metin 6 dile çevrildi. Yardımcılar: `rehber_adimlar()`, `rehber_kutu()`, `rehber_blok()`.
+- **Instagram kuralları** (`app/ig-kurallar.json`): YILDIZ, FİYAT, WHATSAPP, DOMAIN, KVKK, GÖRÜN, KOMUT, REZERVASYON, REHBER (her biri ilgili rehberi DM'den gönderir).
+- **DM asistanı** (`app/lib/igotomat.php` → `IgDm`): Instagram gelen kutusunu tarar (ziyaretlerde 2 dk'da bir, cron, /api/ig-tara). Tek kelimelik anahtar mesaja rehber; diğer mesajlara Alfalen asistanı (Claude, `Asistan::claude`, Instagram'a özel talimatla) cevap verir. Teklif/site incelemesi/bilinmeyen soru → özetle Cem'e WhatsApp bildirimi. Cem DM'ye elle yazarsa o konuşmada asistan 12 saat susar. Yalnız son 24 saatteki ve sistem açıldıktan sonraki mesajlar. Kapatmak: `IG_DM_ASISTAN=0`.
+- **Yorumlara cevap** (`IgDm::yorumCevap`): kurala uymayan ama soru olan yorumlara kısa, herkese açık cevap (fiyat/söz yok, DM'ye davet). Kapatmak: `IG_YORUM_ASISTAN=0`.
+- **Paylaşım takvimi ve otomatik yayın** (`IgYayin`, `app/ig-plan.json`): 29.12.2026–24.02.2027 arası 32 gönderi (24 görsel/carousel + 8 Reels; Reels'lerin 7'si video onayı bekliyor, `kapali: true`). Zamanı gelen gönderi Instagram Graph API ile yayınlanır (resim, carousel, reels; reels konteyneri hazır olana kadar sonraki çalışmada beklenir). 20 saatten fazla geciken gönderi otomatik yayınlanmaz, Cem'e sorulur. Görseller git'e girmez: `/yonetim/instagram`'dan zip ya da dosya olarak yüklenir, sunucuda `/ig-medya/<id>/` (gitignore). Yayın için token'da `instagram_business_content_publish` izni gerekir. Kapatmak: `IG_YAYIN=0`.
+- `/yonetim/instagram`: takvim tablosu (önizleme, durum, açıklama, "Şimdi yayınla", "Atla/Geri al"), medya yükleme formu.
+- `app/cron.php`: komut satırında site adresi alfalen.com kabul edilir (DM bağlantıları için), DM ve yayın taraması da çalışır.
+- Görsel üretimi bilgisayarda: `Claude outputs/instagram/plan` (gitignore), kaynak `plan.py` + `uret.py` (Claude çalışma alanı).
+
+**Değişen dosyalar:** app/views/rehber.php, app/views/rehber2.php (yeni), app/views/pages.php, app/bootstrap.php, app/lib/instagram.php, app/lib/igotomat.php (yeni), app/ig-kurallar.json, app/ig-plan.json (yeni), app/router.php, app/views/admin.php, app/cron.php, app/locales/{en,ru,de,es,fr,ar}.json, .gitignore, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Çeviri denetimi 6 dilde 0 eksik; yerelde 8 yeni rehber 200, `/en/rehber/alan-adi` 200, site haritasında 84 rehber adresi; PHP sözdizimi temiz; anahtar kelime eşleşmeleri denendi; yönetim takvimi 32 gönderiyle üretiliyor.
+
+---
+
 ## Aşama 25 – Rehberler kalıcı ve 7 dilli; Instagram yorum cevapları sadeleşti (24.12.2026)
 **İstek:** Cem: Rehberler sitede kalıcı olsun (Google aramalarından gelsin), çok dilli olsun, Search Console'a her seferinde eklensin. "Gönderildi, istek klasörünü kontrol et" yazısı garip.
 

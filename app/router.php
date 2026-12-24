@@ -127,7 +127,7 @@ switch (true) {
     // Dışarıdan tetikleme (cron/GitHub Actions): /api/ig-tara?k=IG_TARAMA_ANAHTARI
     $k = env('IG_TARAMA_ANAHTARI');
     if (strlen($k) < 16 || !hash_equals($k, (string)($_GET['k'] ?? ''))) { http_response_code(403); echo 'yetki yok'; break; }
-    json_out(Instagram::tara()); break;
+    json_out(['yorum' => Instagram::tara(), 'dm' => IgDm::tara(), 'yayin' => IgYayin::tara()]); break;
   case $route === 'GET /api/instagram':
     $q = []; parse_str((string)($_SERVER['QUERY_STRING'] ?? ''), $q);
     $ch = Instagram::verify($q);
@@ -142,7 +142,16 @@ switch (true) {
   case $route === 'GET /yonetim/instagram': admin_ok() ? html(admin_instagram()) : redirect('/yonetim'); break;
   case $route === 'POST /yonetim/instagram/tara':
     if (!admin_ok()) { redirect('/yonetim'); break; }
-    $_SESSION['ig_sonuc'] = Instagram::tara(); redirect('/yonetim/instagram', 303); break;
+    $_SESSION['ig_sonuc'] = ['yorum' => Instagram::tara(), 'dm' => IgDm::tara(), 'yayin' => IgYayin::tara()]; redirect('/yonetim/instagram', 303); break;
+  case $route === 'POST /yonetim/instagram/yukle':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    $_SESSION['ig_sonuc'] = IgYayin::yukle($_FILES['dosya'] ?? [], (string)($_POST['id'] ?? '')); redirect('/yonetim/instagram#plan', 303); break;
+  case $route === 'POST /yonetim/instagram/gonderi':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    $gid = (string)($_POST['id'] ?? ''); $is = (string)($_POST['islem'] ?? '');
+    if ($is === 'yayinla') $_SESSION['ig_sonuc'] = IgYayin::tara($gid);
+    elseif ($is === 'atla' || $is === 'geri') { IgYayin::atla($gid, $is === 'geri'); $_SESSION['ig_sonuc'] = ['ok' => true, 'islem' => $is]; }
+    redirect('/yonetim/instagram#plan', 303); break;
 
   /* ---------- Yönetim ---------- */
   case $route === 'GET /yonetim': admin_ok() ? html(admin_messages()) : html(admin_login()); break;

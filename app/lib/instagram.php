@@ -46,7 +46,7 @@ final class Instagram {
     return null;
   }
 
-  private static function api(string $method, string $path, array $q = [], ?array $json = null): array {
+  static function api(string $method, string $path, array $q = [], ?array $json = null): array {
     $url = self::HOST . '/' . (env('IG_API_VERSION') ?: 'v23.0') . '/' . ltrim($path, '/');
     if ($q) $url .= '?' . http_build_query($q);
     $ch = curl_init($url);
@@ -85,7 +85,7 @@ final class Instagram {
     $f = DATA_DIR . '/.ig-tick';
     if (is_file($f) && time() - (int)filemtime($f) < self::ARALIK_SN) return;
     @touch($f);
-    later([self::class, 'tara']);
+    later(function () { self::tara(); if (class_exists('IgDm')) { IgDm::tara(); IgYayin::tara(); } });
   }
 
   // Son gönderilerin yorumlarını tarar, kurala uyan yeni yorumlara yanıt verir. Dönen: özet
@@ -139,7 +139,7 @@ final class Instagram {
     if ($kimden === env('IG_USER_ID') || strcasecmp($kadi, env('IG_KULLANICI_ADI', 'alfalen.web')) === 0) return false; // kendi yorumumuz
     if (strtotime((string)($y['timestamp'] ?? '')) < time() - self::PENCERE_GUN * 86400 + 3600) return false;    // 7 gün geçti
     $k = self::eslesen((string)($y['text'] ?? ''), $mid);
-    if (!$k) return false;
+    if (!$k) return class_exists('IgDm') && IgDm::yorumCevap($y, $link);
     $ad = $kadi !== '' ? '@' . $kadi : '';
     $dm = strtr((string)$k['dm'], ['{kullanici}' => $ad, '{site}' => site_url()]);
     $d = self::api('POST', env('IG_USER_ID') . '/messages', [], ['recipient' => ['comment_id' => $cid], 'message' => ['text' => $dm]]);
@@ -180,7 +180,7 @@ final class Instagram {
     $e = ['at' => time()] + $e;
     Store::update('ig-kayit', [], function ($l) use ($e) { $l[] = $e; return array_slice($l, -400); });
   }
-  private static function uyar(string $baslik, string $detay = ''): void {
+  static function uyar(string $baslik, string $detay = ''): void {
     if (class_exists('Asistan') && WhatsApp::on()) Asistan::team($baslik, '@alfalen.web', $detay ?: $baslik);
   }
 
