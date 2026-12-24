@@ -65,13 +65,15 @@ final class Instagram {
   static function tokenYenile(bool $zorla = false): void {
     $t = Store::read('ig-token', []);
     // İlk çalışma: ayarlar.env'deki token yeni üretilmiş kabul edilir, 30 gün sonra ilk yenileme yapılır
-    if (empty($t['token']) && env('IG_TOKEN') !== '') { Store::write('ig-token', $t = ['token' => env('IG_TOKEN'), 'at' => time(), 'bitis' => time() + 60 * 86400]); }
+    // ayarlar.env'ye YENİ bir token yazıldıysa (ör. yeni izinle üretildi) kayıtlı token yerine o kullanılır
+    $env = env('IG_TOKEN');
+    if ($env !== '' && (empty($t['token']) || ($t['kaynak'] ?? '') !== sha1($env))) { Store::write('ig-token', $t = ['token' => $env, 'at' => time(), 'bitis' => time() + 60 * 86400, 'kaynak' => sha1($env)]); }
     if (!$zorla && (int)($t['at'] ?? 0) > time() - 30 * 86400) return;
     $ch = curl_init(self::HOST . '/refresh_access_token?' . http_build_query(['grant_type' => 'ig_refresh_token', 'access_token' => self::token()]));
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20]);
     $d = json_decode((string)curl_exec($ch), true) ?: []; curl_close($ch);
     if (!empty($d['access_token'])) {
-      Store::write('ig-token', ['token' => $d['access_token'], 'at' => time(), 'bitis' => time() + (int)($d['expires_in'] ?? 5184000)]);
+      Store::write('ig-token', ['token' => $d['access_token'], 'at' => time(), 'bitis' => time() + (int)($d['expires_in'] ?? 5184000), 'kaynak' => $t['kaynak'] ?? sha1(env('IG_TOKEN'))]);
       self::kaydet(['tur' => 'token', 'ok' => true, 'not' => 'token yenilendi']);
     } else {
       self::kaydet(['tur' => 'token', 'ok' => false, 'not' => 'token yenilenemedi: ' . ($d['error']['message'] ?? 'bilinmiyor')]);

@@ -84,6 +84,9 @@ final class IgDm {
       $yanit = trim((string)($o['cevap'] ?? ''));
     }
     if ($yanit === '') return false;
+    // Meta kuralı: otomatik sohbet, konuşmanın başında (ve uzun aradan sonra) otomatik olduğunu söyler
+    $tan = (int)($d['konusma'][$cid]['tanitim'] ?? 0);
+    if ($tan < time() - 7 * 86400) { $yanit = "🤖 Alfalen dijital asistanı\n" . $yanit; $d['konusma'][$cid]['tanitim'] = time(); }
     $s = Instagram::api('POST', "$me/messages", [], ['recipient' => ['id' => $kisi], 'message' => ['text' => mb_substr($yanit, 0, 950)]]);
     if ($s['ok'] && !empty($s['data']['message_id'])) $d['bot'][(string)$s['data']['message_id']] = time();
     Instagram::kaydet(['tur' => 'dm', 'kural' => $k['ad'] ?? 'asistan', 'kullanici' => $kadi, 'yorum' => mb_substr($metin, 0, 200), 'ok' => $s['ok'],
