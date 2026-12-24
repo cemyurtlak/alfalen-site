@@ -176,7 +176,8 @@ final class IgYayin {
         if (in_array($s['durum'] ?? '', ['yayinda', 'atlandi'], true)) continue;
         $zaman = strtotime((string)$g['zaman']);
         if ($zorla !== $id) {
-          if (!empty($g['kapali']) || $zaman > time()) continue;
+          // kapali: video henüz hazır değil; video (medya) yüklendiği an gönderi takvime girer
+          if ((!empty($g['kapali']) && !self::medyaVar($g)) || $zaman > time()) continue;
           if ($zaman < time() - self::GEC_KALMA_SAAT * 3600 && ($s['durum'] ?? '') !== 'konteyner') {
             if (($s['durum'] ?? '') !== 'gecikti') { self::set($id, ['durum' => 'gecikti', 'at' => time()]); Instagram::uyar('⏰ Instagram gönderisi zamanında yayınlanmadı: ' . ($g['baslik'] ?? $id), 'Yönetim sayfasından “Şimdi yayınla” ile paylaşılabilir: ' . site_url() . '/yonetim/instagram'); }
             continue;

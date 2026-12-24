@@ -1,5 +1,5 @@
 {
- "_aciklama": "Instagram paylaşım takvimi (@alfalen.web). Üretim: Claude outputs/instagram/plan (uret.py). Medya sunucuda /ig-medya/<id>/ altında; /yonetim/instagram’dan yüklenir. kapali: true → video hazır/onaylı değil, yayınlanmaz.",
+ "_aciklama": "Instagram paylaşım takvimi (@alfalen.web). Üretim: Claude outputs/instagram/plan (uret.py). Medya sunucuda /ig-medya/<id>/ altında; /yonetim/instagram’dan yüklenir. kapali: true → video henüz hazır değil; video /ig-medya/<id>/ altına yüklenince yayınlanır.",
  "gonderiler": [
   {
    "id": "p01-oto-galeri",

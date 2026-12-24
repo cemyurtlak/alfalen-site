@@ -16,6 +16,7 @@
 - Meta kuralı gereği DM asistanı bir konuşmadaki ilk cevabında (ve 7 günlük aradan sonra) “🤖 Alfalen dijital asistanı” diye başlar.
 - `ayarlar.env`'ye yeni bir IG_TOKEN yazılırsa (ör. yayın izniyle yeniden üretildiğinde) kayıtlı eski token yerine o kullanılır (`ig-token.json`'da `kaynak` özeti).
 - Meta uygulamasına (İletişim, Instagram kullanım durumu) `instagram_business_content_publish` izni eklendi; token'ın bu izinle yeniden üretilmesi gerekiyor.
+- `kapali: true` olan Reels, videosu sunucuya yüklendiği an takvime girer (ayrı onay adımı yok; Cem 25.12'de 7 video konusunun hepsini onayladı).
 - `/yonetim/instagram`: takvim tablosu (önizleme, durum, açıklama, "Şimdi yayınla", "Atla/Geri al"), medya yükleme formu.
 - `app/cron.php`: komut satırında site adresi alfalen.com kabul edilir (DM bağlantıları için), DM ve yayın taraması da çalışır.
 - Görsel üretimi bilgisayarda: `Claude outputs/instagram/plan` (gitignore), kaynak `plan.py` + `uret.py` (Claude çalışma alanı).
