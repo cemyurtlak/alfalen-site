@@ -22,3 +22,5 @@ app/data/ornek-sinir.json
 app/data/ornek-bilgi-*.txt
 app/data/ig-*.json
 Claude outputs/
+cevap kodu.txt
+*token*.txt
