@@ -36,10 +36,11 @@ function admin_ok(): bool {
 
 // Arka plan: ertesi gün takip mesajları, eski konuşmaların silinmesi (en çok 10 dakikada bir)
 Asistan::tick();
+Instagram::tick(); // Instagram yorum → DM taraması (en çok 2 dakikada bir, arka planda)
 
 $route = "$method $path";
 // Yalnız Türkçe olan iç adresler (asistan bilgisi, yönetim, API, arama motoru dosyaları) dil önekiyle açılmaz
-if ($lang !== 'tr' && preg_match('#^/(bilgi|yonetim|api|robots\.txt|sitemap\.xml|llms\.txt)(/|$)#', $path)) $route = 'GET /404';
+if ($lang !== 'tr' && preg_match('#^/(bilgi|yonetim|api|rehber|robots\.txt|sitemap\.xml|llms\.txt)(/|$)#', $path)) $route = 'GET /404';
 switch (true) {
   case $route === 'GET /': html(page_home()); break;
   case $route === 'GET /hizmetler': html(page_hizmetler()); break;
@@ -53,6 +54,9 @@ switch (true) {
   case $route === 'GET /sosyal-medya-danismanligi': html(page_sosyal()); break;
   case $route === 'GET /egitici-oyun-tasarimi': html(page_oyun()); break;
   case $route === 'GET /ornek-siteler': html(page_ornek_siteler()); break;
+  // Instagram rehberleri (yalnız Türkçe): DM'de gönderilen sayfalar
+  case $route === 'GET /rehber': html(rehber_liste()); break;
+  case preg_match('#^GET /rehber/([a-z-]+)$#', $route, $rm) === 1: $h = rehber_sayfa($rm[1]); $h === null ? html(page_404(), 404) : html($h); break;
   case preg_match('#^GET /web-sitesi/([a-z-]+)$#', $route, $wm) === 1: $h = page_sektor($wm[1]); $h === null ? html(page_404(), 404) : html($h); break;
   // Demo siteler kendi tasarımında, Türkçe + İngilizce; Alfalen çeviri sözlüğünden geçmez
   case $route === 'GET /ornek/restoran':
@@ -117,6 +121,28 @@ switch (true) {
     json_out(['ok' => true]); // Meta'ya hemen 200; cevap arka planda hazırlanır
     if ($msgs) later(function () use ($msgs) { foreach ($msgs as $mm) !empty($mm['echo']) ? Asistan::humanReply($mm['to'], $mm['text']) : Asistan::handle($mm); });
     break;
+
+  /* ---------- Instagram yorum → DM (@alfalen.web) ---------- */
+  case $route === 'GET /api/ig-tara':
+    // Dışarıdan tetikleme (cron/GitHub Actions): /api/ig-tara?k=IG_TARAMA_ANAHTARI
+    $k = env('IG_TARAMA_ANAHTARI');
+    if (strlen($k) < 16 || !hash_equals($k, (string)($_GET['k'] ?? ''))) { http_response_code(403); echo 'yetki yok'; break; }
+    json_out(Instagram::tara()); break;
+  case $route === 'GET /api/instagram':
+    $q = []; parse_str((string)($_SERVER['QUERY_STRING'] ?? ''), $q);
+    $ch = Instagram::verify($q);
+    if ($ch === null) { http_response_code(403); echo 'forbidden'; break; }
+    header('Content-Type: text/plain'); echo $ch; break;
+  case $route === 'POST /api/instagram':
+    $raw = (string)file_get_contents('php://input');
+    if (!Instagram::signatureOk($raw)) { http_response_code(403); echo 'bad signature'; break; }
+    json_out(['ok' => true]);
+    $ib = json_decode($raw, true) ?: [];
+    later(fn() => Instagram::webhook($ib)); break;
+  case $route === 'GET /yonetim/instagram': admin_ok() ? html(admin_instagram()) : redirect('/yonetim'); break;
+  case $route === 'POST /yonetim/instagram/tara':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    $_SESSION['ig_sonuc'] = Instagram::tara(); redirect('/yonetim/instagram', 303); break;
 
   /* ---------- Yönetim ---------- */
   case $route === 'GET /yonetim': admin_ok() ? html(admin_messages()) : html(admin_login()); break;
@@ -188,6 +214,9 @@ switch (true) {
       $alts .= '<xhtml:link rel="alternate" hreflang="x-default" href="' . esc(lurl($p, 'tr')) . '"/>';
       foreach (I18n::LANGS as $l) echo '<url><loc>' . esc(lurl($p, $l)) . '</loc><lastmod>' . date('Y-m-d', $mod ?: time()) . '</lastmod><priority>' . ($l === 'tr' ? $pri : number_format(max(0.3, (float)$pri - 0.2), 1)) . '</priority>' . $alts . "</url>\n";
     }
+    // Instagram rehberleri yalnız Türkçe
+    $rmod = date('Y-m-d', (int)@filemtime(APP_DIR . '/views/rehber.php') ?: time());
+    foreach (array_merge([''], array_map(fn($x) => '/' . $x, array_keys(REHBERLER))) as $rp) echo '<url><loc>' . esc(site_url() . '/rehber' . $rp) . '</loc><lastmod>' . $rmod . '</lastmod><priority>0.6</priority></url>' . "\n";
     echo '</urlset>'; break;
 
   default: html(page_404(), 404);

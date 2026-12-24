@@ -39,7 +39,7 @@ function layout(array $o): string {
   // Her dilin karşılığı (hreflang) ve varsayılan dil (x-default = Türkçe kök adres). noindex sayfalarda yazılmaz.
   $alt = '';
   $ogAlt = '';
-  if (empty($o['noindex'])) {
+  if (empty($o['noindex']) && empty($o['tek_dil'])) {
     foreach (I18n::LANGS as $l) $alt .= '<link rel="alternate" hreflang="' . $l . '" href="' . esc(lurl($path, $l)) . '">' . "\n";
     $alt .= '<link rel="alternate" hreflang="x-default" href="' . esc(lurl($path, 'tr')) . '">';
     foreach (I18n::LANGS as $l) if ($l !== $L) $ogAlt .= '<meta property="og:locale:alternate" content="' . I18n::OG[$l] . '">' . "\n";
@@ -50,7 +50,7 @@ function layout(array $o): string {
     $cur = $href === '/' ? $path === '/' : str_starts_with($path, $href);
     $nav .= '<a href="' . $href . '"' . ($cur ? ' aria-current="page"' : '') . '>' . $label . '</a>';
   }
-  $dil = lang_switch($path);
+  $dil = empty($o['tek_dil']) ? lang_switch($path) : ''; // tek_dil: yalnız Türkçe sayfa (ör. Instagram rehberleri), dil seçici ve hreflang yok
   $waHref = esc(wa());
   $phone = '<bdi dir="ltr">' . esc($s['phoneDisplay'] ?? '') . '</bdi>'; // Arapça sayfada numara ters dönmesin
   $tel = esc('+' . ($s['phoneIntl'] ?? ''));

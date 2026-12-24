@@ -37,7 +37,7 @@ function admin_engelliler(): string {
 /* ---------- İşletme bulucu (/yonetim/isletmeler) ---------- */
 function admin_nav(string $aktif): string {
   $a = fn($h, $t) => '<a href="' . $h . '"' . ($aktif === $h ? ' aria-current="page"' : '') . '>' . $t . '</a>';
-  return '<nav class="yon-nav">' . $a('/yonetim', 'Mesajlar') . $a('/yonetim/isletmeler', 'İşletme bulucu') . '<a href="/yonetim/cikis">Çıkış</a></nav>';
+  return '<nav class="yon-nav">' . $a('/yonetim', 'Mesajlar') . $a('/yonetim/isletmeler', 'İşletme bulucu') . $a('/yonetim/instagram', 'Instagram') . '<a href="/yonetim/cikis">Çıkış</a></nav>';
 }
 
 function admin_isletmeler(): string {
@@ -82,4 +82,24 @@ function admin_isletmeler(): string {
     . '<p class="kucuk">' . count($liste) . ' işletme' . (count($liste) > 500 ? ' (ilk 500 gösteriliyor; hepsi CSV’de)' : '') . '</p>'
     . '<div class="tablo-kap"><table class="isletme-tablo"><thead><tr><th>İşletme</th><th>Bölge</th><th>Site</th><th>Telefon</th><th>Puan</th><th>Yorum</th><th></th><th>Kontrol</th></tr></thead><tbody>' . ($satir ?: '<tr><td colspan="8">Kayıt yok.</td></tr>') . '</tbody></table></div>'
     . '<script src="/js/yonetim.js?v=' . asset_version() . '" defer></script>');
+}
+
+/* ---------- Instagram yorum → DM (/yonetim/instagram) ---------- */
+function admin_instagram(): string {
+  $d = Instagram::durum();
+  $sonuc = $_SESSION['ig_sonuc'] ?? null; unset($_SESSION['ig_sonuc']);
+  $tarih = fn($t) => $t ? date('d.m.Y H:i', $t) : '—';
+  $h = '<ul class="durum"><li>Bağlantı: ' . ($d['on'] ? 'açık (@alfalen.web)' : 'ayarlı değil (ayarlar.env: IG_TOKEN, IG_USER_ID)') . '</li><li>Son tarama: ' . $tarih($d['son_tarama']) . '</li>'
+    . ($d['token_bitis'] ? '<li>Token geçerlilik sonu: ' . $tarih($d['token_bitis']) . ' (30 günde bir kendiliğinden yenilenir)</li>' : '')
+    . ($d['son_hata'] !== '' ? '<li style="color:#b00">Son hata: ' . esc($d['son_hata']) . '</li>' : '') . '</ul>';
+  if ($sonuc) $h .= '<p style="padding:.5rem .7rem;border-radius:8px;background:#eef6ee">Tarama: ' . esc(json_encode($sonuc, JSON_UNESCAPED_UNICODE)) . '</p>';
+  $h .= '<form method="post" action="/yonetim/instagram/tara"><button class="btn" type="submit">Şimdi tara</button></form>';
+  $k = '';
+  foreach (Instagram::kurallar() as $r) $k .= '<li><b>' . esc($r['ad'] ?? '') . '</b> · kelimeler: ' . esc(implode(', ', (array)($r['kelimeler'] ?? []))) . (!empty($r['bildir']) ? ' · WhatsApp bildirimi' : '') . '<br><small style="white-space:pre-line;color:#555">' . esc((string)($r['dm'] ?? '')) . '</small></li>';
+  $h .= '<h2>Kurallar</h2><p style="font-size:.85rem;color:#666">Kurallar app/ig-kurallar.json dosyasında. Yorumda kelime geçince kişiye DM gider (yorum başına bir kez, yorumdan sonraki 7 gün içinde) ve yorumun altına kısa cevap yazılır.</p><ul class="durum">' . $k . '</ul>';
+  $l = '';
+  foreach (array_slice($d['kayit'], 0, 100) as $e) $l .= '<li>' . esc($tarih((int)$e['at'])) . ' · ' . (($e['ok'] ?? false) ? '✅' : '⚠️') . ' ' . (!empty($e['kullanici']) ? '<a href="https://instagram.com/' . esc($e['kullanici']) . '" target="_blank" rel="noopener">@' . esc($e['kullanici']) . '</a> · ' : '')
+    . esc($e['kural'] ?? $e['tur'] ?? '') . ' · ' . esc($e['not'] ?? '') . (!empty($e['yorum']) ? '<br><small>“' . esc($e['yorum']) . '”</small>' : '') . '</li>';
+  $h .= '<h2>Son işlemler</h2>' . ($l ? '<ul class="durum">' . $l . '</ul>' : '<p>Henüz işlem yok.</p>');
+  return admin_page(admin_nav('/yonetim/instagram') . '<h1>Instagram otomatik DM</h1>' . $h);
 }

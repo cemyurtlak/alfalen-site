@@ -42,5 +42,5 @@ register_shutdown_function(function () {
 });
 
 if (!is_dir(DATA_DIR)) @mkdir(DATA_DIR, 0775, true);
-foreach (['i18n', 'util', 'store', 'mailer', 'whatsapp', 'asistan', 'isletme', 'spam', 'ornek'] as $m) require APP_DIR . "/lib/$m.php";
-foreach (['helpers', 'layout', 'pages', 'admin', 'ornekler', 'demolar', 'sektor'] as $m) require APP_DIR . "/views/$m.php";
+foreach (['i18n', 'util', 'store', 'mailer', 'whatsapp', 'asistan', 'isletme', 'spam', 'ornek', 'instagram'] as $m) require APP_DIR . "/lib/$m.php";
+foreach (['helpers', 'layout', 'pages', 'admin', 'ornekler', 'demolar', 'sektor', 'rehber'] as $m) require APP_DIR . "/views/$m.php";

@@ -1,0 +1,193 @@
+<?php
+// Instagram yorum → DM otomasyonu (@alfalen.web)
+// Biri gönderinin altına anahtar kelime (ör. GOOGLE) yazınca: kişiye Instagram DM'den rehber bağlantısı gider
+// (Meta "private reply": yorum başına bir mesaj, yorumdan sonraki 7 gün içinde), yorumun altına kısa bir cevap yazılır.
+// Kurallar: app/ig-kurallar.json (git'te). İşlenen yorumlar ve kayıt: data/ig-*.json (git'e girmez).
+// Çalışma: yorumlar düzenli taranır (cron.php her çalıştığında, /api/ig-tara?k=… çağrıldığında ve sayfa ziyaretlerinde en çok
+// 2 dakikada bir). Meta webhook'u (POST /api/instagram) de hazırdır; Meta "Advanced Access" verirse tarama yerine anında çalışır.
+// Ayarlar (yalnız sunucudaki app/ayarlar.env):
+//   IG_TOKEN (Instagram User access token, 60 gün; sistem 30 günde bir kendisi yeniler), IG_USER_ID,
+//   IG_API_VERSION (varsayılan v23.0), IG_TARAMA_ANAHTARI (dışarıdan tarama tetikleme), IG_VERIFY_TOKEN, IG_APP_SECRET (webhook)
+final class Instagram {
+  const HOST = 'https://graph.instagram.com';
+  const PENCERE_GUN = 7;      // Meta: yorumdan sonra 7 gün içinde özel yanıt
+  const MEDYA_GUN = 45;       // bu kadar günden eski gönderilere bakılmaz
+  const ARALIK_SN = 110;      // iki tarama arası en az
+
+  static function on(): bool { return self::token() !== '' && env('IG_USER_ID') !== ''; }
+
+  static function token(): string {
+    $t = Store::read('ig-token', []);
+    return (string)($t['token'] ?? '') ?: env('IG_TOKEN');
+  }
+
+  static function kurallar(): array {
+    $j = json_decode((string)@file_get_contents(APP_DIR . '/ig-kurallar.json'), true);
+    return array_values(array_filter($j['kurallar'] ?? [], fn($k) => empty($k['kapali'])));
+  }
+
+  // Türkçe büyük/küçük ve noktalı/noktasız harf farkını yok sayar: "sitem", "SİTEM", "Sıtem" → "SITEM"
+  static function normal(string $s): string {
+    $s = strtr($s, ['i' => 'I', 'ı' => 'I', 'İ' => 'I', 'ş' => 'S', 'Ş' => 'S', 'ğ' => 'G', 'Ğ' => 'G', 'ü' => 'U', 'Ü' => 'U', 'ö' => 'O', 'Ö' => 'O', 'ç' => 'C', 'Ç' => 'C', 'â' => 'A', 'Â' => 'A']);
+    $s = mb_strtoupper($s);
+    return trim(preg_replace('/[^A-Z0-9]+/u', ' ', $s));
+  }
+
+  // Yorum hangi kurala uyuyor? Kelime yorumun içinde ayrı bir kelime olarak geçmeli (ör. "GOOGLE lütfen" olur, "googlemaps" olmaz)
+  static function eslesen(string $yorum, ?string $medya = null): ?array {
+    $n = ' ' . self::normal($yorum) . ' ';
+    foreach (self::kurallar() as $k) {
+      if (!empty($k['medya']) && $medya !== null && !in_array($medya, (array)$k['medya'], true)) continue;
+      foreach ((array)($k['kelimeler'] ?? []) as $w) {
+        $w = self::normal((string)$w);
+        if ($w !== '' && str_contains($n, " $w ")) return $k;
+      }
+    }
+    return null;
+  }
+
+  private static function api(string $method, string $path, array $q = [], ?array $json = null): array {
+    $url = self::HOST . '/' . (env('IG_API_VERSION') ?: 'v23.0') . '/' . ltrim($path, '/');
+    if ($q) $url .= '?' . http_build_query($q);
+    $ch = curl_init($url);
+    $h = ['Authorization: Bearer ' . self::token()];
+    $o = [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CUSTOMREQUEST => $method];
+    if ($json !== null) { $h[] = 'Content-Type: application/json'; $o[CURLOPT_POSTFIELDS] = json_encode($json, JSON_UNESCAPED_UNICODE); }
+    $o[CURLOPT_HTTPHEADER] = $h;
+    curl_setopt_array($ch, $o);
+    $raw = (string)curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch); curl_close($ch);
+    $d = json_decode($raw, true) ?: [];
+    if ($code >= 200 && $code < 300 && empty($d['error'])) return ['ok' => true, 'data' => $d];
+    return ['ok' => false, 'error' => (string)($d['error']['message'] ?? $err ?: "HTTP $code"), 'code' => (int)($d['error']['code'] ?? $code)];
+  }
+
+  // Uzun ömürlü token 60 gün geçerli; 30 günden eskiyse yenilenir (Meta: en az 24 saatlik token yenilenebilir)
+  static function tokenYenile(bool $zorla = false): void {
+    $t = Store::read('ig-token', []);
+    // İlk çalışma: ayarlar.env'deki token yeni üretilmiş kabul edilir, 30 gün sonra ilk yenileme yapılır
+    if (empty($t['token']) && env('IG_TOKEN') !== '') { Store::write('ig-token', $t = ['token' => env('IG_TOKEN'), 'at' => time(), 'bitis' => time() + 60 * 86400]); }
+    if (!$zorla && (int)($t['at'] ?? 0) > time() - 30 * 86400) return;
+    $ch = curl_init(self::HOST . '/refresh_access_token?' . http_build_query(['grant_type' => 'ig_refresh_token', 'access_token' => self::token()]));
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20]);
+    $d = json_decode((string)curl_exec($ch), true) ?: []; curl_close($ch);
+    if (!empty($d['access_token'])) {
+      Store::write('ig-token', ['token' => $d['access_token'], 'at' => time(), 'bitis' => time() + (int)($d['expires_in'] ?? 5184000)]);
+      self::kaydet(['tur' => 'token', 'ok' => true, 'not' => 'token yenilendi']);
+    } else {
+      self::kaydet(['tur' => 'token', 'ok' => false, 'not' => 'token yenilenemedi: ' . ($d['error']['message'] ?? 'bilinmiyor')]);
+      self::uyar('Instagram token yenilenemedi: ' . ($d['error']['message'] ?? 'bilinmiyor') . "\nTarih geçmeden yeni token gerekir (alfalen.com/yonetim/instagram).");
+    }
+  }
+
+  // Sayfa ziyaretlerinde arka planda (en çok ARALIK_SN'de bir)
+  static function tick(): void {
+    if (!self::on()) return;
+    $f = DATA_DIR . '/.ig-tick';
+    if (is_file($f) && time() - (int)filemtime($f) < self::ARALIK_SN) return;
+    @touch($f);
+    later([self::class, 'tara']);
+  }
+
+  // Son gönderilerin yorumlarını tarar, kurala uyan yeni yorumlara yanıt verir. Dönen: özet
+  static function tara(): array {
+    if (!self::on()) return ['ok' => false, 'hata' => 'Instagram ayarlı değil'];
+    $kilit = fopen(DATA_DIR . '/.ig-tara.lock', 'c');
+    if (!flock($kilit, LOCK_EX | LOCK_NB)) return ['ok' => true, 'not' => 'zaten taranıyor'];
+    try {
+      @touch(DATA_DIR . '/.ig-tick');
+      self::tokenYenile();
+      $r = self::api('GET', env('IG_USER_ID') . '/media', ['fields' => 'id,timestamp,comments_count,permalink', 'limit' => 25]);
+      $durum = Store::read('ig-durum', []);
+      $durum['son_tarama'] = time();
+      if (!$r['ok']) {
+        $durum['son_hata'] = $r['error']; $durum['son_hata_at'] = time();
+        Store::write('ig-durum', $durum);
+        if ((int)($durum['uyari_at'] ?? 0) < time() - 86400) { $durum['uyari_at'] = time(); Store::write('ig-durum', $durum); self::uyar('Instagram yorumları okunamıyor: ' . $r['error']); }
+        return ['ok' => false, 'hata' => $r['error']];
+      }
+      unset($durum['son_hata']);
+      $sayac = $durum['sayac'] ?? [];
+      $islenen = Store::read('ig-islenen', []);
+      $yeni = 0; $yanit = 0;
+      foreach ($r['data']['data'] ?? [] as $m) {
+        $mid = (string)$m['id'];
+        if (strtotime((string)($m['timestamp'] ?? '')) < time() - self::MEDYA_GUN * 86400) continue;
+        $cc = (int)($m['comments_count'] ?? 0);
+        if (($sayac[$mid] ?? -1) === $cc) continue; // yorum sayısı değişmedi
+        $c = self::api('GET', "$mid/comments", ['fields' => 'id,text,timestamp,from,username', 'limit' => 50]);
+        if (!$c['ok']) continue;
+        foreach ($c['data']['data'] ?? [] as $y) {
+          $yeni++;
+          if (self::isle($y, $mid, (string)($m['permalink'] ?? ''), $islenen)) $yanit++;
+        }
+        $sayac[$mid] = $cc;
+      }
+      $durum['sayac'] = $sayac;
+      Store::write('ig-durum', $durum);
+      Store::write('ig-islenen', array_slice($islenen, -5000, null, true));
+      return ['ok' => true, 'yorum' => $yeni, 'yanit' => $yanit];
+    } finally { flock($kilit, LOCK_UN); fclose($kilit); }
+  }
+
+  // Tek yorum: kurala uyuyorsa DM + yorum cevabı. $islenen referansla güncellenir.
+  static function isle(array $y, string $mid, string $link, array &$islenen): bool {
+    $cid = (string)($y['id'] ?? '');
+    if ($cid === '' || isset($islenen[$cid])) return false;
+    $kimden = (string)($y['from']['id'] ?? '');
+    $kadi = (string)($y['from']['username'] ?? $y['username'] ?? '');
+    $islenen[$cid] = time();
+    if ($kimden === env('IG_USER_ID') || strcasecmp($kadi, env('IG_KULLANICI_ADI', 'alfalen.web')) === 0) return false; // kendi yorumumuz
+    if (strtotime((string)($y['timestamp'] ?? '')) < time() - self::PENCERE_GUN * 86400 + 3600) return false;    // 7 gün geçti
+    $k = self::eslesen((string)($y['text'] ?? ''), $mid);
+    if (!$k) return false;
+    $ad = $kadi !== '' ? '@' . $kadi : '';
+    $dm = strtr((string)$k['dm'], ['{kullanici}' => $ad, '{site}' => site_url()]);
+    $d = self::api('POST', env('IG_USER_ID') . '/messages', [], ['recipient' => ['comment_id' => $cid], 'message' => ['text' => $dm]]);
+    $cevaplar = (array)($k['yorum_cevaplari'] ?? []);
+    $c = ['ok' => false, 'error' => 'yok'];
+    if ($cevaplar) $c = self::api('POST', "$cid/replies", [], ['message' => $cevaplar[array_rand($cevaplar)]]);
+    self::kaydet(['tur' => 'yorum', 'kural' => $k['ad'] ?? '', 'kullanici' => $kadi, 'yorum' => mb_substr((string)($y['text'] ?? ''), 0, 200), 'medya' => $link,
+      'ok' => $d['ok'], 'not' => $d['ok'] ? 'DM gönderildi' . ($c['ok'] ? ' + yorum cevabı' : '') : 'DM gönderilemedi: ' . $d['error']]);
+    if (!empty($k['bildir']) || !$d['ok']) {
+      self::uyar(($d['ok'] ? '📩 Instagram: ' : '⚠️ Instagram DM gönderilemedi: ') . ($ad ?: 'biri') . ' "' . ($k['ad'] ?? '') . '" yazdı', ($k['bildirim_notu'] ?? '') . "\nYorum: " . mb_substr((string)($y['text'] ?? ''), 0, 300) . "\n" . $link . ($d['ok'] ? '' : "\nHata: " . $d['error']));
+    }
+    return $d['ok'];
+  }
+
+  // Meta webhook (comments alanı): gelen yorum doğrudan işlenir
+  static function webhook(array $body): void {
+    $islenen = Store::read('ig-islenen', []);
+    foreach ($body['entry'] ?? [] as $e) foreach ($e['changes'] ?? [] as $ch) {
+      if (($ch['field'] ?? '') !== 'comments') continue;
+      $v = $ch['value'] ?? [];
+      self::isle(['id' => $v['id'] ?? '', 'text' => $v['text'] ?? '', 'timestamp' => gmdate('c'), 'from' => $v['from'] ?? []], (string)($v['media']['id'] ?? ''), '', $islenen);
+    }
+    Store::write('ig-islenen', array_slice($islenen, -5000, null, true));
+  }
+  static function verify(array $q): ?string {
+    $tok = env('IG_VERIFY_TOKEN');
+    if ($tok === '' || ($q['hub_mode'] ?? '') !== 'subscribe' || !hash_equals($tok, (string)($q['hub_verify_token'] ?? ''))) return null;
+    return (string)($q['hub_challenge'] ?? '');
+  }
+  static function signatureOk(string $raw): bool {
+    $s = env('IG_APP_SECRET');
+    if ($s === '') return false;
+    $sig = (string)($_SERVER['HTTP_X_HUB_SIGNATURE_256'] ?? '');
+    return $sig !== '' && hash_equals('sha256=' . hash_hmac('sha256', $raw, $s), $sig);
+  }
+
+  static function kaydet(array $e): void {
+    $e = ['at' => time()] + $e;
+    Store::update('ig-kayit', [], function ($l) use ($e) { $l[] = $e; return array_slice($l, -400); });
+  }
+  private static function uyar(string $baslik, string $detay = ''): void {
+    if (class_exists('Asistan') && WhatsApp::on()) Asistan::team($baslik, '@alfalen.web', $detay ?: $baslik);
+  }
+
+  static function durum(): array {
+    $d = Store::read('ig-durum', []);
+    $t = Store::read('ig-token', []);
+    return ['on' => self::on(), 'son_tarama' => (int)($d['son_tarama'] ?? 0), 'son_hata' => (string)($d['son_hata'] ?? ''),
+      'token_bitis' => (int)($t['bitis'] ?? 0), 'kayit' => array_reverse(Store::read('ig-kayit', []))];
+  }
+}

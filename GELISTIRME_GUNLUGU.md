@@ -4,6 +4,23 @@
 
 ---
 
+## Aşama 24 – Instagram yorum → DM otomasyonu ve /rehber sayfaları (24.12.2026)
+**İstek:** Cem: @alfalen.web'i büyütmek için "yorumlara X yaz, DM'den göndereyim" yöntemi kurulsun; önerilen içeriklerin hepsi uygulansın.
+
+**Yapılanlar:**
+- `app/lib/instagram.php` (yeni): Instagram API (Instagram ile giriş) ile son 25 gönderinin yorumlarını tarar; kurala uyan yeni yoruma özel yanıt (DM, yorum başına bir kez, 7 gün içinde) gönderir, yorumun altına kısa cevap yazar, kaydı `data/ig-kayit.json`'a yazar. Yorum sayısı değişmeyen gönderiye istek atılmaz. Türkçe harf farkı önemsiz (sitem = SİTEM = Sıtem). Token 30 günde bir kendiliğinden yenilenir (`data/ig-token.json`); okunamazsa Cem'e günde en çok bir WhatsApp uyarısı.
+- Tetikleme: sayfa ziyaretlerinde arka planda en çok 2 dakikada bir (`Instagram::tick`), `app/cron.php`, `GET /api/ig-tara?k=IG_TARAMA_ANAHTARI`. Meta webhook'u da hazır (`GET/POST /api/instagram`, imza IG_APP_SECRET ile); Meta yorum webhook'u için Advanced Access istediğinden şimdilik tarama kullanılıyor.
+- Kurallar `app/ig-kurallar.json` (git'te): GOOGLE, ASİSTAN, LİSTE, SİTEM (Cem'e WhatsApp bildirimi), GÜNCELLE.
+- `/yonetim/instagram`: bağlantı durumu, kurallar, son işlemler, "Şimdi tara".
+- `/rehber` + 4 rehber (`app/views/rehber.php`): google, asistan, kontrol-listesi (25 madde, puanlı, işaretler tarayıcıda), whatsapp-ile-guncelle. **Yalnız Türkçe** (Instagram kitlesi): `layout(['tek_dil' => true])` hreflang ve dil seçici yazmaz; `/en/rehber/...` 404; site haritasına yalnız Türkçe adresle girer.
+- Ayarlar (ayarlar.env): IG_TOKEN, IG_USER_ID, IG_TARAMA_ANAHTARI, isteğe bağlı IG_API_VERSION, IG_VERIFY_TOKEN, IG_APP_SECRET.
+
+**Değişen dosyalar:** app/lib/instagram.php, app/ig-kurallar.json, app/views/rehber.php, app/router.php, app/bootstrap.php, app/cron.php, app/views/admin.php, app/views/layout.php, .gitignore, CLAUDE.md, GELISTIRME_GUNLUGU.md
+
+**Test durumu:** Yerelde 5 rehber sayfası 200, bilinmeyen rehber ve /en/rehber 404, site haritasında 5 Türkçe adres, rehberlerde hreflang yok; masaüstü ve 390 px görünüm kontrol edildi. Anahtar kelime eşleşmesi 11 örnekle denendi. Instagram bağlantısı token girilince canlıda denenecek.
+
+---
+
 ## Aşama 23 – WhatsApp ve Instagram düğmeleri yan yana, yalnız simge (23.12.2026)
 **İstek:** Cem: Sol alttaki iki düğme yan yana ve yalnız logo olsun (yazısız).
 

@@ -47,6 +47,11 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 ## Güncelleme
 GitHub Desktop → Commit → Push (depo: cemyurtlak/alfalen-site, dal: main) → GitHub Actions sunucudaki `guncelle.php`'yi anahtarla çağırır → dosyalar güncellenir (hiçbir dosya silinmez; ayarlar, mesajlar, konuşmalar korunur). Ayrıntı: `KURULUM.md`.
 
+## Instagram yorum → DM (@alfalen.web, Aşama 24)
+- `app/lib/instagram.php` + kurallar `app/ig-kurallar.json` (kelime → DM metni + yorum cevapları; `bildir` → Cem'e WhatsApp). Yorumlar taranır (ziyaretlerde en çok 2 dk'da bir, cron.php, `/api/ig-tara?k=`), webhook `/api/instagram` hazır. Meta kuralı: yorum başına tek özel yanıt, yorumdan sonra 7 gün içinde. Yönetim: `/yonetim/instagram`.
+- DM'lerdeki bağlantılar `/rehber/<slug>` sayfalarına gider (`app/views/rehber.php`, `REHBERLER`). Rehberler **yalnız Türkçe** (bilinçli istisna: Instagram kitlesi Türkçe) → `tek_dil`, hreflang yok, dil öneki 404, site haritasında yalnız Türkçe. Yeni gönderide yeni kelime kullanılacaksa önce kural + rehber eklenir.
+- Ayarlar ayarlar.env'de: IG_TOKEN, IG_USER_ID, IG_TARAMA_ANAHTARI (token ve anahtar sohbete/GitHub'a yazılmaz).
+
 ## İşletme bulucu (/yonetim/isletmeler)
 - Google Places API (New) Text Search ile Antalya'da sektör × bölge taraması; web sitesi olmayan / yalnız sosyal medya ya da rezervasyon sayfası olan / sitesi açılmayan işletmeleri listeler. Mesaj GÖNDERMEZ.
 - Anahtar: ayarlar.env → `GOOGLE_PLACES_KEY` (git'e girmez). Aylık 950 istek tavanı (Google'ın aylık 1.000 ücretsiz Text Search Enterprise isteğinin altında); sayaç data/isletme-kullanim.json.
