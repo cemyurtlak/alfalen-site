@@ -4,6 +4,18 @@
 
 ---
 
+## Aşama 29 – Seslendirmeli Reels: "Sitenizin içinde ne var?" + yapay zekâ Reels'ine ses (25.12.2026)
+**İstek:** Cem "iyi site / kötü site" kesme (ASMR) videosunu seçti; videolara ElevenLabs ile seslendirme eklensin, sessiz video olmasın, altyazılar da olsun.
+
+**Yapılanlar:**
+- Yeni Reels `r01-site-icinde` (02.01.2027 20:30): Flow (Omni 1.2 Flash) ile 4 klip (eski kil monitör kesiliyor → toz, örümcek ağı, paslı çarklar; cam telefon kesiliyor → ışık, mesaj balonları, takvim, 5 yıldız), ElevenLabs "Ercüment – Turkish Storyteller" (eleven_v4) seslendirme, kelime zamanlarına göre altyazı, üstte "ESKİ SİTE / ALFALEN SİTESİ" etiketi, kapanış kartı "Sizin siteniz hangisi? 👇 Yorumlara SİTEM yaz". Müzik yok; klip sesleri (kesme ASMR) %50.
+- `a01-yazma` Reels'i ElevenLabs seslendirmesiyle yeniden üretildi (40 sn; sahne süreleri sesin kelime zamanlarına göre).
+- Video ve kapaklar /yonetim/instagram'dan yüklendi.
+
+**Değişen dosyalar:** app/ig-plan.json, GELISTIRME_GUNLUGU.md (video: Claude outputs/instagram/video/).
+
+---
+
 ## Aşama 28 – İlk yapay zekâ Reels’i: “Yapay zekâya asla yazmaman gereken 8 bilgi” (25.12.2026)
 **İstek:** Cem örnek bir Reels gönderdi (“5 GitHub reposu” tarzı liste videosu); Alfalen için böyle bir video istedi. Önerilen 3 konudan A’yı (asla yazılmayacak 8 bilgi) onayladı.
 

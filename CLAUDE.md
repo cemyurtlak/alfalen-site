@@ -61,3 +61,4 @@ GitHub Desktop → Commit → Push (depo: cemyurtlak/alfalen-site, dal: main) �
 - Ek yapay zekâ API'si kullanılmaz; yorumlama Cem ile sohbette yapılır.
 
 - Instagram paylaşım takvimi (Aşama 27): 45 gönderi; `a..` ön ekliler yapay zekâ bilgi serisi, `s01` Instagram asistanı tanıtımı. Yapay zekâ bilgi gönderilerinde menü/ayar adları ve araç yetenekleri resmî yardım sayfalarından doğrulanmadan yazılmaz (Cem: “doğru ve işe yarar olsun”).
+- Videolar (Aşama 29, Cem kuralı): sessiz video yok — her videoda ElevenLabs seslendirmesi (ikinci hesap "ikinci elevlabs") + altyazı; arka plan müziği yok. Konu ve metin önce Cem'le netleşir.
