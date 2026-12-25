@@ -4,6 +4,17 @@
 
 ---
 
+## Aşama 31 – Takvimde dosyası olmayan gönderiye "Dosya yükle" kutusu (25.12.2026)
+**İstek:** Cem: dosyası henüz yüklenmemiş gönderilerin (ör. restoran Reels'i) yanı boş görünüyor.
+
+**Yapılanlar:** Küçük görsel yerine kesikli çerçeveli "🎬/🖼️ Dosya yükle" kutusu; dokununca yükleme formunda o gönderi seçilir ve dosya seçme penceresi açılır.
+
+**Değişen dosyalar:** app/views/admin.php, GELISTIRME_GUNLUGU.md.
+
+**Test:** Yerelde satır görüntüsü kontrol edildi; `php -l` temiz.
+
+---
+
 ## Aşama 30 – Instagram yönetim sayfası: sekmeler, tam boy önizleme, Sil (25.12.2026)
 **İstek:** Cem: /yonetim/instagram'da videoları izleyip görselleri tam boy görebilsin, gönderiyi "Sil" ile silebilsin; Kurallar, Son işlemler ve Paylaşım takvimi ayrı sekmelerde olsun.
 

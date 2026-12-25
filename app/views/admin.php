@@ -131,7 +131,7 @@ function admin_ig_plan(): string {
     $onizleme = $resimler ? $resimler[($g['tur'] ?? '') === 'reels' ? count($resimler) - 1 : 0]['u'] : '';
     $btn = fn($is, $ad, $onay = '') => '<form method="post" action="/yonetim/instagram/gonderi" style="display:inline"' . ($onay ? ' onsubmit="return confirm(\'' . esc($onay) . '\')"' : '') . '><input type="hidden" name="id" value="' . esc($id) . '"><input type="hidden" name="islem" value="' . $is . '"><button type="submit" class="ig-k' . ($is === 'sil' ? ' ig-sil' : '') . '">' . $ad . '</button></form> ';
     $acik = $liste ? ' class="ig-ac" data-m="' . esc(json_encode($liste, JSON_UNESCAPED_SLASHES)) . '" data-b="' . esc($g['baslik'] ?? $id) . '" role="button" tabindex="0"' : '';
-    $kucuk = $onizleme !== '' ? '<img src="' . esc($onizleme) . '" loading="lazy" alt="">' : ($liste ? '<span class="ig-oynat">▶</span>' : '');
+    $kucuk = $onizleme !== '' ? '<img src="' . esc($onizleme) . '" loading="lazy" alt="">' : ($liste ? '<span class="ig-oynat">▶</span>' : '<button type="button" class="ig-bos" data-id="' . esc($id) . '" title="Bu gönderiye dosya yükle"><span>' . (($g['tur'] ?? '') === 'reels' ? '🎬' : '🖼️') . '</span>Dosya yükle</button>');
     $s .= '<tr><td class="ig-kucuk"><div' . $acik . '>' . $kucuk . (array_filter($liste, fn($x) => $x['v']) ? '<span class="ig-rozet">▶ video</span>' : (count($liste) > 1 ? '<span class="ig-rozet">' . count($liste) . '</span>' : '')) . '</div></td>'
       . '<td><b>' . esc(date('d.m.Y H:i', strtotime((string)$g['zaman']))) . '</b> · ' . esc($g['tur'] ?? '') . ' · ' . esc($g['baslik'] ?? $id) . '<br>' . ($etiket[$du] ?? esc($du))
       . (!empty($d['link']) ? ' · <a href="' . esc($d['link']) . '" target="_blank" rel="noopener">gönderi</a>' : '') . (!empty($d['hata']) ? '<br><small style="color:#b00">' . esc($d['hata']) . '</small>' : '')
@@ -158,6 +158,7 @@ function admin_ig_stil_js(): string {
 .ig-kucuk{width:84px}.ig-kucuk>div{position:relative;width:76px;min-height:40px}.ig-kucuk img{width:76px;border-radius:8px;display:block}
 .ig-ac{cursor:zoom-in}.ig-rozet{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.7);color:#fff;font-size:.65rem;padding:1px 5px;border-radius:6px}
 .ig-oynat{display:flex;align-items:center;justify-content:center;width:76px;height:120px;background:#222;color:#fff;border-radius:8px;font-size:1.4rem}
+.ig-bos{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:76px;height:120px;border:2px dashed #c9c3e0;border-radius:8px;background:#faf8ff;color:#6b5fa8;font-size:.68rem;cursor:pointer;padding:0}.ig-bos span{font-size:1.3rem}
 .ig-k{font-size:.75rem;margin:.25rem .1rem 0 0}.ig-sil{color:#b00}
 .ig-plan details summary{cursor:pointer;color:#666}
 .ig-sekme{overflow-wrap:anywhere}
@@ -183,7 +184,8 @@ function admin_ig_stil_js(): string {
     document.getElementById('ig-geri').style.visibility=document.getElementById('ig-ileri').style.visibility=m.length>1?'visible':'hidden';}
   function ac(el){m=JSON.parse(el.dataset.m||'[]');i=0;document.getElementById('ig-b').textContent=el.dataset.b||'';kutu.hidden=false;document.body.style.overflow='hidden';goster();}
   function kapat(){kutu.hidden=true;ic.innerHTML='';document.body.style.overflow='';}
-  document.addEventListener('click',function(e){var t=e.target.closest('.ig-ac');if(t){ac(t);return;}
+  document.addEventListener('click',function(e){var b=e.target.closest('.ig-bos');if(b){var f=document.querySelector('form[action="/yonetim/instagram/yukle"]');f.querySelector('select').value=b.dataset.id;f.scrollIntoView({behavior:'smooth',block:'center'});f.querySelector('input[type=file]').click();return;}
+    var t=e.target.closest('.ig-ac');if(t){ac(t);return;}
     var d=e.target.closest('.ig-ac-dugme');if(d){var r=d.closest('tr').querySelector('.ig-ac');if(r)ac(r);}});
   document.addEventListener('keydown',function(e){if(kutu.hidden){if(e.key==='Enter'&&e.target.classList.contains('ig-ac'))ac(e.target);return;}
     if(e.key==='Escape')kapat();if(e.key==='ArrowRight'){i=(i+1)%m.length;goster();}if(e.key==='ArrowLeft'){i=(i-1+m.length)%m.length;goster();}});
