@@ -136,7 +136,7 @@ $ogAlt
     </div>
     <div>
       <h2>Hizmetler</h2>
-      <ul><li><a href="/hizmetler#web">Kurumsal web sitesi</a></li><li><a href="/hizmetler#ozel">Size özel yazılım</a></li><li><a href="/whatsapp-asistani">WhatsApp yapay zekâ asistanı</a></li><li><a href="/sosyal-medya-danismanligi">Sosyal medya danışmanlığı</a></li><li><a href="/egitici-oyun-tasarimi">Eğitici oyun tasarımı</a></li><li><a href="/proje-danismanligi">TÜBİTAK ve TEKNOFEST danışmanlığı</a></li></ul>
+      <ul><li><a href="/hizmetler#web">Kurumsal web sitesi</a></li><li><a href="/hizmetler#ozel">Size özel yazılım</a></li><li><a href="/whatsapp-asistani">WhatsApp yapay zekâ asistanı</a></li><li><a href="/instagram-asistani">Instagram yorum ve DM asistanı</a></li><li><a href="/sosyal-medya-danismanligi">Sosyal medya danışmanlığı</a></li><li><a href="/egitici-oyun-tasarimi">Eğitici oyun tasarımı</a></li><li><a href="/proje-danismanligi">TÜBİTAK ve TEKNOFEST danışmanlığı</a></li></ul>
     </div>
     <div>
       <h2>Sayfalar</h2>

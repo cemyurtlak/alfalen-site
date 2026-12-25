@@ -50,6 +50,7 @@ switch (true) {
   case $route === 'GET /iletisim': html(page_iletisim()); break;
   case $route === 'GET /kvkk': html(page_kvkk()); break;
   case $route === 'GET /whatsapp-asistani': html(page_wa()); break;
+  case $route === 'GET /instagram-asistani': html(page_ig()); break;
   case $route === 'GET /proje-danismanligi': html(page_danis()); break;
   case $route === 'GET /sosyal-medya-danismanligi': html(page_sosyal()); break;
   case $route === 'GET /egitici-oyun-tasarimi': html(page_oyun()); break;

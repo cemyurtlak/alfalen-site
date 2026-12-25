@@ -10,6 +10,8 @@ const HIZMETLER = [
     ['Randevu, rezervasyon, sipariş ve stok takibi', 'Müşteri ve talep yönetimi, raporlama ekranları', 'Mevcut programlarınızla bağlantı (entegrasyon)', 'Web, tablet ve telefondan kullanılabilir paneller']],
   ['wa', 'WhatsApp yapay zekâ asistanı', 'İşletmenizin WhatsApp hattına yazanlara gece gündüz ilk cevabı veren dijital asistan.',
     ['Sık sorulan soruları sizin bilgilerinize göre cevaplar', 'Kayıt, randevu ve teklif taleplerini toplar', 'Gereken durumda konuşmayı size özetiyle birlikte aktarır', 'Siz yazmaya başlayınca kenara çekilir']],
+  ['ig', 'Instagram yorum ve DM asistanı', 'Gönderinize yorum yazana otomatik mesaj gönderen, Instagram’dan gelen mesajları gece gündüz cevaplayan asistan.',
+    ['Yorumdaki anahtar kelimeye göre DM’den bağlantı, rehber ya da bilgi gönderir', 'Gelen mesajları sizin bilgilerinize göre yapay zekâ ile cevaplar', 'Önemli konuşmaları WhatsApp’ınıza bildirir, siz yazınca kenara çekilir', 'Instagram’ın resmî bağlantısıyla çalışır; şifre istemez, bot ya da hile yok']],
   ['sohbet', 'Site içi sohbet asistanı', 'Sitenizi ziyaret edenin sorusunu anında cevaplayan, iletişim bilgisini alıp size ileten pencere.',
     ['Ziyaretçiyi sayfadan ayrılmadan bilgilendirir', 'Ad ve telefonu alınca size WhatsApp’tan bildirim gönderir', 'Uydurmaz: bilmediği konuda sizi devreye sokar']],
   ['oto', 'Otomasyon ve yönetim paneli', 'Tekrarlayan işleri yazılıma bırakın: içerik güncelleme, ilan aktarımı, form ve talep takibi.',
@@ -30,6 +32,7 @@ const SITE_HARITASI = [
   '/hizmetler' => [['views/pages.php'], '0.9'],
   '/fiyatlar' => [['views/pages.php'], '0.9'],
   '/whatsapp-asistani' => [['views/pages.php'], '0.8'],
+  '/instagram-asistani' => [['views/pages.php'], '0.8'],
   '/proje-danismanligi' => [['views/pages.php'], '0.8'],
   '/sosyal-medya-danismanligi' => [['views/pages.php'], '0.8'],
   '/egitici-oyun-tasarimi' => [['views/pages.php'], '0.8'],
@@ -75,6 +78,7 @@ function hizmet_ikon(string $k): string {
   $p = [
     'web' => '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 8h18"/>',
     'wa' => '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/><path d="M9 10h6M9 13.5h4"/>',
+    'ig' => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9"/>',
     'sohbet' => '<path d="M4.5 4h11A2.5 2.5 0 0 1 18 6.5v6A2.5 2.5 0 0 1 15.5 15H10l-4 3v-3h-1.5A2.5 2.5 0 0 1 2 12.5v-6A2.5 2.5 0 0 1 4.5 4Z"/><path d="M21 9v7.5a2 2 0 0 1-2 2h-.5V21l-3-2.5"/>',
     'ozel' => '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
     'oto' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
@@ -120,6 +124,7 @@ const FIYATLAR = [
 const FIYAT_EK = [
   ['Site içi yapay zekâ asistanı', '+5.000 TL + KDV', 'Ziyaretçi sorularını 7/24 yanıtlar, iletişim bilgisini alıp size iletir. Dinamik web sitesi paketinde hediyedir; mevcut sitenize de eklenebilir.'],
   ['WhatsApp yapay zekâ asistanı', '+7.500 TL + KDV', 'WhatsApp hattınızda ilk cevabı verir, önemli konuşmaları size aktarır. Meta kurulumu dahil.'],
+  ['Instagram yorum ve DM asistanı', '+7.500 TL + KDV', 'Yorumlara otomatik DM, gelen mesajlara yapay zekâ ile cevap, önemli konuşmalar için WhatsApp bildirimi. Meta kurulumu dahil. WhatsApp asistanıyla birlikte 12.500 TL + KDV.'],
   ['SEO kurulumu', '2.000 TL + KDV', 'Search Console kurulumu ve site haritası, her sayfaya başlık ve açıklama, hız ve mobil uyum, yapılandırılmış veri, Google İşletme Profili ve yerel arama ayarları, kurulum sonrası rapor. Her pakette temel ayarlar zaten vardır; SEO kurulumu bunların üzerine yapılır, mevcut sitenize de yapılabilir. Google sıralaması için garanti verilmez.'],
   ['Ek dil', '+3.000 TL + KDV / dil', 'İngilizce, Rusça, Almanca gibi dillerde sitenin tamamı.'],
   ['Yapay zekâ ve WhatsApp kullanım ücretleri', 'Aracısız', 'Doğrudan işletmenizin kendi hesabına yansır, üzerine ücret eklemeyiz. Örneğin 10 dolarlık yüklemeyle yapay zekâ yaklaşık 10.000 mesaja cevap verir. WhatsApp’ta her ay ilk 1.000 cevap ücretsizdir; sonrasında 1.000 cevap yaklaşık 1 dolardır.'],
@@ -247,6 +252,11 @@ function page_home(): string {
         <ul class="durum-liste" aria-hidden="true"><li>SSL aktif</li><li>Yedek alındı</li><li>Güncel</li></ul>
       </a>
     </div>
+    <a class="danis-bant" href="/instagram-asistani">
+      {$_(hizmet_ikon('ig'))}
+      <div><h3>Instagram yorum ve DM asistanı</h3><p>Gönderinize “bilgi” yazana otomatik mesaj gider, Instagram’dan gelen sorular gece gündüz cevaplanır, önemli konuşmalar size aktarılır.</p></div>
+      <ul aria-hidden="true"><li>Yorum → DM</li><li>Yapay zekâ cevap</li><li>WhatsApp bildirimi</li><li>Resmî API</li></ul>
+    </a>
     <a class="danis-bant" href="/sosyal-medya-danismanligi">
       {$_(hizmet_ikon('sosyal'))}
       <div><h3>Sosyal medya danışmanlığı</h3><p>Sosyal medya hesaplarınızı yapay zekâ ile analiz eden ve müşteri, takipçi artışınıza yol gösteren sistemi sizin için kuruyoruz.</p></div>
@@ -326,7 +336,7 @@ function page_hizmetler(): string {
   $out = '';
   foreach (HIZMETLER as [$k, $ad, $ozet, $maddeler]) {
     $li = implode('', array_map(fn($m) => '<li>' . esc($m) . '</li>', $maddeler));
-    $git = ['wa' => '/whatsapp-asistani', 'danis' => '/proje-danismanligi', 'sosyal' => '/sosyal-medya-danismanligi', 'oyun' => '/egitici-oyun-tasarimi'][$k] ?? '';
+    $git = ['wa' => '/whatsapp-asistani', 'ig' => '/instagram-asistani', 'danis' => '/proje-danismanligi', 'sosyal' => '/sosyal-medya-danismanligi', 'oyun' => '/egitici-oyun-tasarimi'][$k] ?? '';
     $out .= '<article class="hz-detay" id="' . $k . '">' . hizmet_ikon($k) . '<div><h2>' . esc($ad) . '</h2><p>' . esc($ozet) . '</p><ul class="tik">' . $li . '</ul>'
       . ($git ? '<p class="hz-git"><a href="' . $git . '">Ayrıntılı bilgi</a></p>' : '')
       . ($k === 'web' ? '<p class="hz-git"><a href="/ornek-siteler">Örnek sitelere bakın</a> · <a href="/fiyatlar">Fiyatlar</a></p>' : '') . '</div></article>';
@@ -418,8 +428,8 @@ function bilgi_body(): string {
   foreach (REFERANSLAR as [$ad, $alan, $url, $etiket, $not]) $h .= '<p><b>' . esc($ad) . '</b> (' . esc($alan) . ', ' . esc($etiket) . '): ' . esc($not) . '</p>';
   $h .= '<h2>Örnek siteler</h2><p>Alfalen her fiyat paketi için otel, restoran, diş hekimi, otomotiv, güzellik merkezi, emlak ofisi, dans okulu, spor salonu, pilates merkezi, hukuk bürosu ve mali müşavirlik örnek siteleri, dinamik paket için ayrıca hastane ve okul örnekleri hazırladı (örnek işletmelerdir, gerçek müşteri değildir; referans olarak sunma). Hepsi alfalen.com/ornek-siteler sayfasında ve Fiyatlar sayfasında her paketin altında “Örnek tasarımlar” olarak yer alır. Tanıtım sayfası (10.000 TL + KDV): Sardunya Pansiyon, Çınaraltı Ocakbaşı, Nane Diş Muayenehanesi, Liman Otomotiv, Nar Çiçeği Güzellik Salonu, Kıyı Emlak, Ritim Dans Okulu, Demir Spor Salonu, Denge Pilates, Terazi Hukuk Bürosu, Bilanço Muhasebe, Defne Tıp Merkezi, Papatya Anaokulu. Kurumsal web sitesi (20.000 TL + KDV): Kordon Butik Otel, Fesleğen Bistro, Mavi Lale Ağız ve Diş Sağlığı Polikliniği, Toros Otomotiv (aracınızı satın formu), Selvi Güzellik Merkezi, Mavi Kapı Gayrimenkul (evinizi satın/kiralayın formu), Sahne Dans Akademisi (haftalık ders programı, deneme dersi formu), Form Atölyesi Spor Kulübü (programlar, grup dersi saatleri, üyelik, tesis galerisi), Nefes Pilates Merkezi (dersler, haftalık program, ücretler, deneme dersi formu), Kale Hukuk & Danışmanlık (çalışma alanları, ekip, makaleler; fiyat ve referans yok), Defter Mali Müşavirlik (hizmetler, yeni iş kuracaklara rehber, vergi takvimi), Akasya Hastanesi (bölümler, hasta rehberi, anlaşmalı kurumlar, randevu formu), Yelken Koleji (kademeler, kampüs, kulüpler, kayıt formu). Dinamik web sitesi (30.000 TL + KDV, site içi yapay zekâ asistanı hediye): Lavanta Koy Otel (online müsaitlik ve fiyat, yönetim paneli), Pupa Balık &amp; Meze (asistanla masadan sipariş ve rezervasyon), Lumen Diş Kliniği (online randevu, duyurular, yönetim paneli), Atlas Otomotiv (filtrelenebilir ilanlar, sahibinden.com mağazasıyla otomatik eşitleme yapan Chrome eklentisi, yönetim paneli), Ladin Hastanesi (hasta şikâyetini anlatınca asistan uygun polikliniği önerir ve randevu talebi alır; teşhis koymaz, acil belirtilerde 112’ye yönlendirir; online randevu, yönetim paneli), Pruva Koleji (okul sitesi; asistan velilerin kademe, servis, yemek, kulüp, bursluluk sınavı ve ön kayıt sorularını okulun bilgileriyle yanıtlar; duyurular panelden), Kamelya Güzellik Merkezi (online randevu, telefon numarasıyla seans paketi takibi, ay sonuna geri sayan kampanya, asistan; lazer epilasyon gibi tıbbi işlemler yok), Teras Gayrimenkul (satılık ve kiralık ilanlar tür, oda, bölge filtresiyle; sahibinden.com mağazasıyla eşitleme, yönetim paneli, asistan ilan önerir ve gezme talebi alır), Adım Dans Okulu (haftalık ders programından kontenjanlı online rezervasyon, telefon numarasıyla kalan ders hakkı takibi, panelden kontenjan ve ders iptali, asistan uygun grubu önerir), Kuvvet Spor Kulübü (grup dersi rezervasyonu, kişisel antrenman seans takibi, panelden kontenjan ve iptal, asistan sağlık sorularında hekime yönlendirir), Çekirdek Pilates (online reformer rezervasyonu, ders hakkı takibi, panel, asistan sağlık durumlarında doktor onayı önerir), Mizan Hukuk Bürosu (online görüşme randevusu, panelden duyurular; asistan hukuki görüş vermez, randevuya yönlendirir), Hesap Mali Müşavirlik (online görüşme randevusu, beyanname duyuruları; asistan kişiye özel vergi hesabı yapmaz). Hukuk bürosu örneklerinde avukatlık meslek kuralları gereği fiyat, referans ve başarı iddiası yoktur. Sektöre göre web sitesi sayfaları: /web-sitesi/otel, /web-sitesi/restoran, /web-sitesi/dis-klinigi, /web-sitesi/oto-galeri, /web-sitesi/hastane, /web-sitesi/okul, /web-sitesi/guzellik-merkezi, /web-sitesi/emlak, /web-sitesi/dans-okulu, /web-sitesi/spor-salonu, /web-sitesi/pilates, /web-sitesi/hukuk-burosu, /web-sitesi/mali-musavir. Dinamik örneklerin hepsinde sağ altta yapay zekâ asistanı var.</p>';
   $h .= '<h2>Çalışma süreci</h2><ol>' . implode('', array_map(fn($x) => '<li>' . esc($x[0]) . ': ' . esc($x[1]) . '</li>', SURECLER)) . '</ol>';
-  $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, SOSYAL_SSS, OYUN_SSS, DANIS_SSS)));
-  $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Sosyal medya danışmanlığı: alfalen.com/sosyal-medya-danismanligi · Eğitici oyun tasarımı: alfalen.com/egitici-oyun-tasarimi · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';
+  $h .= '<h2>Sık sorulanlar</h2>' . implode('', array_map(fn($x) => '<p><b>' . esc($x[0]) . '</b> ' . esc($x[1]) . '</p>', array_merge(SSS, WA_SSS, IG_SSS, SOSYAL_SSS, OYUN_SSS, DANIS_SSS)));
+  $h .= '<h2>Sayfalar</h2><p>Hizmetler: alfalen.com/hizmetler · WhatsApp asistanı: alfalen.com/whatsapp-asistani · Instagram yorum ve DM asistanı: alfalen.com/instagram-asistani · Sosyal medya danışmanlığı: alfalen.com/sosyal-medya-danismanligi · Eğitici oyun tasarımı: alfalen.com/egitici-oyun-tasarimi · Proje danışmanlığı: alfalen.com/proje-danismanligi · İletişim: alfalen.com/iletisim · Site Türkçe, İngilizce, Rusça, Almanca, İspanyolca, Fransızca ve Arapça (ör. alfalen.com/en).</p>';
   $h .= '<h2>Fiyat (başlangıç fiyatları)</h2><ul>';
   foreach (FIYATLAR as [$ad, $tl, $ozet, $m]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . ' TL + KDV’den başlayan. ' . esc($ozet) . ' (' . esc(implode('; ', $m)) . ')</li>';
   foreach (FIYAT_EK as [$ad, $tl, $not]) $h .= '<li>' . esc($ad) . ': ' . esc($tl) . '. ' . esc($not) . '</li>';
@@ -437,6 +447,14 @@ const WA_SSS = [
   ['Asistan yanlış bilgi verir mi?', 'Asistan yalnızca sizin verdiğiniz bilgilere dayanır. Bilmediği bir konu ya da kayıt, ödeme gibi önemli bir adım olduğunda konuşmayı size aktarır.'],
   ['Hangi dillerde cevap verir?', 'Müşteriniz hangi dilde yazarsa asistan o dilde cevap verir: Türkçe, İngilizce, Rusça, Almanca, Arapça ve daha fazlası. Turizm bölgelerindeki işletmeler için büyük kolaylık.'],
   ['Kurulum ne kadar sürer?', 'Bilgileriniz hazırsa ve Meta onayı gecikmezse genellikle bir hafta içinde hattınız çalışır hâle gelir.'],
+];
+const IG_SSS = [
+  ['Hesabım kapatılır ya da engellenir mi?', 'Hayır. Sistem Meta’nın resmî Instagram API’siyle, Meta’da onaylı bir uygulama üzerinden çalışır. Takip etme, beğenme ya da toplu mesaj gibi bot işleri yapmaz; yalnızca size yazan kişiye ve yorum yapan kişiye cevap verir, Instagram’ın sınırlarına uyar.'],
+  ['Şifremi vermem gerekiyor mu?', 'Hayır. Hesabınızı Instagram’ın kendi giriş ekranından siz bağlarsınız; şifreniz bizde olmaz. İstediğiniz an bağlantıyı kaldırabilirsiniz.'],
+  ['Hangi hesaplarda çalışır?', 'İşletme ya da içerik üreticisi (profesyonel) Instagram hesaplarında. Kişisel hesabınızı birkaç dokunuşla ücretsiz olarak profesyonel hesaba çevirebilirsiniz.'],
+  ['Her ay size ücret ödeyecek miyim?', 'Hayır, bize aylık abonelik ödemezsiniz. Instagram mesajları için Meta ücret almaz. Yapay zekâ kullanım ücreti aracısız olarak doğrudan sizin hesabınıza yansır; örneğin 10 dolarlık yüklemeyle yaklaşık 10.000 mesaja cevap verilir.'],
+  ['Asistan her mesaja cevap verir mi?', 'Mesaj atan herkese Instagram’ın izin verdiği süre içinde cevap verir. Yorum yapana gönderilen mesaj, Instagram kuralı gereği her yoruma bir kez gider. Fiyat pazarlığı, şikâyet ya da özel bir durumda konuşmayı size aktarır; siz yazmaya başlayınca kenara çekilir.'],
+  ['Hangi dillerde cevap verir?', 'Kim hangi dilde yazarsa o dilde: Türkçe, İngilizce, Rusça, Almanca, Arapça ve daha fazlası.'],
 ];
 const DANIS_SSS = [
   ['Projeyi siz mi yazıyorsunuz?', 'Hayır. Proje öğrencinin emeğidir. Biz fikri geliştirmeye, yöntemi kurmaya, raporu ve sunumu güçlendirmeye rehberlik ediyoruz.'],
@@ -487,6 +505,37 @@ function page_wa(): string {
 </div></section>
 <section class="blok blok-beyaz"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(WA_SSS))}</div></div></section>
 {$_(cta_bant('Müşterileriniz cevapsız kalmasın'))}
+HTML]);
+}
+
+function page_ig(): string {
+  $_ = fn($v) => $v;
+  $wa = esc(wa('Merhaba, alfalen.com sitesinden yazıyorum. Instagram yorum ve DM asistanı hakkında bilgi almak istiyorum.'));
+  $yapar = ['Gönderinize anahtar kelime yazan kişiye DM’den bağlantı, rehber ya da bilgi gönderir', 'Yorumun altına kısa bir “DM’den gönderdim” cevabı yazar', 'DM’den gelen soruları sizin bilgilerinizle, yapay zekâ ile cevaplar',
+    'Randevu, sipariş ve fiyat taleplerini toplayıp WhatsApp’ınıza bildirir', 'Siz konuşmaya girince kenara çekilir', 'Bilmediği konuda uydurmaz, konuşmayı size aktarır'];
+  $kimler = ['Reels ve kampanya paylaşan işletmeler', 'Klinikler, güzellik merkezleri, spor salonları', 'Oteller, restoranlar, kafeler', 'Galeriler ve emlak ofisleri', 'Eğitmenler, danışmanlar ve içerik üreticileri', 'Kurslar ve eğitim kurumları'];
+  $adim = adim_h([['Anahtar kelimeleri ve bilgileri belirliyoruz', 'Hangi kelimeye ne gönderileceğini, sık gelen soruları ve cevaplarınızı birlikte yazıyoruz.'],
+    ['Hesabınızı resmî yolla bağlıyoruz', 'Meta uygulaması ve izinler bizde; hesabınızı Instagram’ın giriş ekranından siz onaylarsınız.'],
+    ['Deneyip yayına alıyoruz', 'Birlikte test ediyoruz; cevaplar sizin üslubunuza uyunca sistemi açıyoruz.']]);
+  return layout(['path' => '/instagram-asistani', 'title' => 'Instagram Yorum ve DM Asistanı (Otomatik Mesaj) Kurulumu',
+    'description' => 'Instagram’da yorum yazana otomatik DM, gelen mesajlara 7/24 yapay zekâ ile cevap, önemli konuşmalar için WhatsApp bildirimi. Meta’nın resmî API’si, şifre gerekmez. Kurulum +7.500 TL + KDV.',
+    'ld' => [faq_ld(IG_SSS), ['@type' => 'Service', 'name' => t('Instagram yorum ve DM asistanı'), 'serviceType' => 'Instagram DM automation', 'provider' => ['@id' => site_url() . '/#alfalen'], 'areaServed' => 'Worldwide']],
+    'body' => <<<HTML
+<section class="sayfa-bas"><div class="wrap"><h1>Instagram yorum ve DM asistanı</h1><p class="lead">Gönderinize “bilgi”, “fiyat” ya da belirlediğiniz bir kelimeyi yazan herkese saniyeler içinde DM’den mesaj gider. Instagram’dan gelen sorular gece gündüz cevaplanır, önemli konuşmalar size aktarılır.</p>
+<div class="hero-btns"><a class="btn btn-parlak" href="$wa" target="_blank" rel="noopener">{$_(WA_ICON)}Asistanı konuşalım</a><a class="btn btn-cizgi" href="https://www.instagram.com/alfalen.web/" target="_blank" rel="noopener">Kendiniz deneyin</a></div>
+<p class="kucuk">Denemek için @alfalen.web hesabındaki herhangi bir gönderiye <b>REHBER</b> yazın; birkaç dakika içinde DM’den mesaj gelir.</p></div></section>
+<section class="blok"><div class="wrap konu-iki">
+  <div><h2>Neler yapar?</h2>{$_(liste_h($yapar))}</div>
+  <div><h2>Kimler için?</h2>{$_(liste_h($kimler, 'etiketler'))}<p class="kucuk">Yorumlara “fiyat?” yazıp cevap alamayan müşteriyi kaybetmek istemeyen her işletme için.</p></div>
+</div></section>
+<section class="blok blok-beyaz"><div class="wrap"><div class="blok-bas"><h2>Üç adımda kurulum</h2></div>$adim</div></section>
+<section class="blok"><div class="wrap konu-fiyat">
+  <h2>Fiyat</h2>
+  <p><b>Kurulum +7.500 TL + KDV.</b> Meta kurulumu ve anahtar kelime kuralları dahildir. WhatsApp yapay zekâ asistanıyla birlikte <b>12.500 TL + KDV</b>. Bize aylık abonelik ödemezsiniz; Instagram mesajları için Meta ücret almaz, yapay zekâ kullanım ücreti aracısız olarak doğrudan sizin hesabınıza yansır.</p>
+  <p><a href="/fiyatlar">Tüm fiyatları görün</a> · <a href="/whatsapp-asistani">WhatsApp asistanı</a></p>
+</div></section>
+<section class="blok blok-beyaz"><div class="wrap sss-kap"><h2>Sık sorulanlar</h2><div class="sss">{$_(sss_h(IG_SSS))}</div></div></section>
+{$_(cta_bant('Yorumlar cevapsız, mesajlar sabaha kalmasın'))}
 HTML]);
 }
 

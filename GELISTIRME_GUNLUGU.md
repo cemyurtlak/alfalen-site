@@ -4,6 +4,24 @@
 
 ---
 
+## Aşama 27 – Instagram yorum ve DM asistanı hizmeti + yapay zekâ bilgi serisi (25.12.2026)
+**İstek:** Cem: (1) Instagram’daki otomatik yorum→DM ve mesaj cevaplama sistemi “Hizmetlerimiz” bölümüne eklensin, ücreti Claude belirlesin. (2) Alfalen paylaşımlarının arasına doğru ve işe yarar yapay zekâ bilgileri de eklensin (insanların etkileşim aldığı “X işe yarar araç” tarzı infografikler gibi, ama doğru içerikle).
+
+**Yapılanlar:**
+- Yeni hizmet: **Instagram yorum ve DM asistanı** — `HIZMETLER` (anahtar `ig`, yeni ikon), `/hizmetler`, ana sayfada bant, alt bilgi menüsü, `/fiyatlar` ek hizmetler, `/bilgi` (asistan bilgi kaynağı, IG_SSS dahil).
+- Yeni sayfa `/instagram-asistani` (`page_ig`): neler yapar, kimler için, 3 adımda kurulum, fiyat, 6 SSS (FAQPage + Service verisi), “Kendiniz deneyin: @alfalen.web’de bir gönderiye REHBER yazın”. Router + site haritası.
+- **Fiyat:** kurulum +7.500 TL + KDV (Meta kurulumu ve anahtar kelime kuralları dahil); WhatsApp asistanıyla birlikte 12.500 TL + KDV. Aylık abonelik yok; Instagram mesajı için Meta ücret almaz, yapay zekâ kullanım ücreti aracısız müşterinin hesabına.
+- 51 yeni metin 6 dile çevrildi (`tools/ceviri-denetim.php` → 0 eksik; denetime `page_ig` eklendi).
+- Paylaşım takvimine 13 yeni gönderi (toplam 45): 12 yapay zekâ bilgi gönderisi (a01–a12: asla yazılmayacak 8 bilgi, iyi komutun 6 parçası, halüsinasyon kontrolleri, ses klonlama dolandırıcılığı ve aile parolası, 12 terim, ChatGPT/Gemini/Claude eğitim ayarları, 10 dakikada 9 iş, kötü yoruma cevap komutu, görsel yapay zekâ mı kontrolü, fotoğrafla 8 kullanım, doğal metin kuralları, Excel formülü) + s01 Instagram asistanı hizmet tanıtımı. Mevcut gönderilerin arasındaki boş günlere 20:30.
+- Gizlilik ayarı adları resmî yardım sayfalarından (OpenAI Data controls, Google Gemini Apps Activity, Claude privacy) doğrulandı; SynthID yalnızca Google (ve ortak) filigranını tanır, gönderide bu sınır açıkça yazıldı.
+- Görsel üretimine yeni slayt tipi `izgara` (numaralı kart ızgarası, 10+ kartta sıkı düzen).
+
+**Değişen dosyalar:** app/views/pages.php, app/views/layout.php, app/router.php, app/locales/{en,de,ru,es,fr,ar}.json, tools/ceviri-denetim.php, app/ig-plan.json, CLAUDE.md, GELISTIRME_GUNLUGU.md (görsel kaynakları: Claude outputs/instagram/plan/kaynak).
+
+**Test:** php -l temiz; yerelde /instagram-asistani, /en/instagram-asistani, /hizmetler, /fiyatlar, /, /bilgi 200; çeviri denetimi 0 eksik; 13 gönderinin görselleri tek tek kontrol edildi.
+
+---
+
 ## Aşama 26 – 8 yeni rehber, Instagram DM asistanı, paylaşım takvimi ve otomatik yayın (24.12.2026)
 **İstek:** Cem: Rehberler gerçekten işe yarar içeriklerden oluşsun; tüm içerikler ve sosyal medya görselleri hazırlansın, paylaşım planı yapılıp zamanlansın, mesajlara otomatik DM ve cevap sistemi kurulsun, en az 2 aylık içerik hazırlansın; video kredisi yetmezse videolar günlük üretilsin. "Her şeyi yönet."
 

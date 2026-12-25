@@ -39,7 +39,7 @@ Bu klasör **Alfalen'in canlı sitesinin kaynağıdır** (Cem Yurtlak'ın markas
 - Bilinmeyen adres ve dil önekli iç adresler (`/en/bilgi`, `/en/api`…) gerçek **404** döner.
 - Her sayfada self-canonical + 7 dil `hreflang` + `x-default`; KVKK, `/bilgi`, 404 `noindex, follow` ve site haritasında yok.
 - `sitemap.xml`: `SITE_HARITASI` (pages.php) × 7 dil, `xhtml:link` karşılıkları ve `lastmod`. **Yeni sayfa eklenince `SITE_HARITASI`'na da eklenir.**
-- Konu sayfaları: `/whatsapp-asistani`, `/sosyal-medya-danismanligi`, `/egitici-oyun-tasarimi`, `/proje-danismanligi` (aramalarda doğrudan bulunmak için; FAQPage verisiyle).
+- Konu sayfaları: `/whatsapp-asistani`, `/instagram-asistani` (Instagram yorum→DM + DM asistanı; +7.500 TL + KDV, WhatsApp asistanıyla 12.500), `/sosyal-medya-danismanligi`, `/egitici-oyun-tasarimi`, `/proje-danismanligi` (aramalarda doğrudan bulunmak için; FAQPage verisiyle).
 - Yazı tipi: Poppins (Latin) + aynı ad altında Montserrat (Kiril) ve Cairo (Arapça), hepsi yerel.
 - Yapay zekâ aramaları: `/llms.txt` asistanın bilgi kaynağından (`bilgi_body()`) otomatik üretilir (hizmet/fiyat değişince kendiliğinden güncellenir). IndexNow: anahtar `app/indexnow-key.php`, doğrulama `/<anahtar>.txt` (router); guncelle.php site haritası değiştiyse adresleri Bing'e bildirir (durum `app/data/indexnow-son.txt`). Bing Webmaster Tools'a Search Console'dan aktarıldı, site haritası gönderildi; Brave'e ana sayfa bildirildi.
 - Google Search Console: alfalen.com alan adı mülkü, Hostinger DNS'teki `google-site-verification` TXT kaydıyla doğrulanır — **bu kayıt asla silinmez**.
@@ -59,3 +59,5 @@ GitHub Desktop → Commit → Push (depo: cemyurtlak/alfalen-site, dal: main) �
 - Anahtar: ayarlar.env → `GOOGLE_PLACES_KEY` (git'e girmez). Aylık 950 istek tavanı (Google'ın aylık 1.000 ücretsiz Text Search Enterprise isteğinin altında); sayaç data/isletme-kullanim.json.
 - Kayıtlar data/isletmeler.json (git'e girmez). CSV indirme Excel uyumlu (UTF-8 BOM, `;`).
 - Ek yapay zekâ API'si kullanılmaz; yorumlama Cem ile sohbette yapılır.
+
+- Instagram paylaşım takvimi (Aşama 27): 45 gönderi; `a..` ön ekliler yapay zekâ bilgi serisi, `s01` Instagram asistanı tanıtımı. Yapay zekâ bilgi gönderilerinde menü/ayar adları ve araç yetenekleri resmî yardım sayfalarından doğrulanmadan yazılmaz (Cem: “doğru ve işe yarar olsun”).

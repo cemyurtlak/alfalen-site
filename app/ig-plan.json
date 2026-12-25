@@ -14,6 +14,17 @@
    "bildir": true
   },
   {
+   "id": "a01-yazma",
+   "zaman": "2026-12-31T20:30:00+03:00",
+   "tur": "resim",
+   "baslik": "Yapay zekâya asla yazmaman gereken 8 bilgi",
+   "aciklama": "Yapay zekâ çok işe yarıyor; ama her şeyi yazmak zorunda değilsin. 🔐\n\nSohbet geçmişin hesabında saklanır, ayarına göre modelin geliştirilmesinde de kullanılabilir. O yüzden şu 8 bilgiyi hiçbir yapay zekâ sohbetine yazma:\n\n1️⃣ Kimlik numaraları\n2️⃣ Kart, IBAN ve banka şifresi\n3️⃣ Şifreler ve doğrulama kodları\n4️⃣ Müşterilerinin kişisel verileri (KVKK sorumluluğu sende)\n5️⃣ Sağlık raporları\n6️⃣ Gizli sözleşme ve teklifler\n7️⃣ Maaş ve bordro bilgileri\n8️⃣ Şirket içi yazışmalar\n\nPüf noktası: adları ve numaraları [MÜŞTERİ], [TELEFON] gibi yer tutucularla değiştirip öyle sor. Cevap yine aynı işini görür. ✅\n\nKaydet, ekibinle paylaş 🔖\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #kvkk #siberguvenlik #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p02-2027-kararlar",
    "zaman": "2027-01-01T20:30:00+03:00",
    "tur": "carousel",
@@ -42,6 +53,21 @@
    "bildir": true
   },
   {
+   "id": "a02-komut-6",
+   "zaman": "2027-01-04T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "İyi bir yapay zekâ komutunun 6 parçası",
+   "aciklama": "Yapay zekâdan aldığın cevap, sorduğun soru kadar iyidir. 🎯\n\nİyi bir komutun 6 parçası:\n🎭 Rol: Kimin gözünden düşünsün?\n🎯 Görev: Tam olarak ne istiyorsun?\n📚 Bağlam: İşletmen, müşterin, durum\n🧩 Örnek: Beğendiğin bir metni göster\n📐 Biçim: Madde, tablo, kelime sayısı, dil\n🚧 Sınır: Ne yapmasın? (fiyat yazma, uydurma…)\n\nVe en önemlisi: ilk cevabı taslak say, düzelttir. ✍️\n\nİşletmen için 10 hazır komut istiyorsan yorumlara KOMUT yaz, DM’den göndereyim 📩\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p04-yildiz",
    "zaman": "2027-01-05T20:30:00+03:00",
    "tur": "carousel",
@@ -60,6 +86,20 @@
    "bildir": true
   },
   {
+   "id": "s01-ig-asistan",
+   "zaman": "2027-01-06T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Yorumlara “fiyat?” yazan müşteri cevapsız mı kalıyor?",
+   "aciklama": "Reels’in tuttu, yorumlar “fiyat?”, “bilgi?” diye doluyor… ama sen uyuyorsun. 😴\n\nInstagram yorum ve DM asistanı:\n💬 Yorumdaki anahtar kelimeye göre saniyeler içinde DM gönderir\n🤖 DM’den gelen soruları senin bilgilerinle cevaplar\n📲 Önemli konuşmayı WhatsApp’ına bildirir, sen yazınca kenara çekilir\n✅ Meta’nın resmî API’siyle çalışır; şifre istemez, takip/beğeni botu değildir\n\nDenemek için bu gönderiye REHBER yaz, DM’ni kontrol et 😉\nAyrıntılar ve fiyat: alfalen.com/instagram-asistani\n\n#instagram #instagramişletme #otomatikmesaj #yapayzeka #yapayzekaasistanı #chatbot #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p05-otel",
    "zaman": "2027-01-07T20:30:00+03:00",
    "tur": "reels",
@@ -70,6 +110,23 @@
    ],
    "kapak": "kapak.jpg",
    "kapali": true,
+   "bildir": true
+  },
+  {
+   "id": "a03-uydurma",
+   "zaman": "2027-01-08T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Yapay zekâ uydurur mu? 6 kontrol",
+   "aciklama": "Yapay zekâ bilmediği bir konuda da çok emin konuşabilir. Buna “halüsinasyon” denir. 🤖💭\n\nKendini korumak için 6 kontrol:\n1️⃣ Kaynak iste ve bağlantıyı aç, oku\n2️⃣ Tarih, fiyat, oran, kanun maddesi gibi rakamları tek tek kontrol et\n3️⃣ Komutuna ekle: “Bilmiyorsan uydurma, emin değilim de.”\n4️⃣ Güncel konularda internetten aramasını iste ya da resmî siteye bak\n5️⃣ Önemli cevabı ikinci bir kaynağa sor\n6️⃣ Sağlık, hukuk, vergide son karar her zaman uzmanın\n\nSana hiç uydurduğu oldu mu? Yorumlara yaz 👇\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg"
+   ],
    "bildir": true
   },
   {
@@ -100,6 +157,22 @@
    "bildir": true
   },
   {
+   "id": "a04-ses-klon",
+   "zaman": "2027-01-12T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Sesi kopyalanan yakının seni arıyor",
+   "aciklama": "Telefon çalıyor. Sesi tıpkı oğlunun sesi: “Anne kaza yaptım, hemen para lazım, babama söyleme…” 📞\n\nYapay zekâ artık kısa bir ses kaydından birinin sesini taklit edebiliyor. Dolandırıcılar da bunu kullanıyor.\n\n🚩 Acele + para + gizlilik bir aradaysa: kapat.\n🔑 Bir aile parolası belirleyin. Acil aramada sorun. Asla internete yazmayın.\n📲 Kapatıp rehberindeki bilinen numaradan sen geri ara.\n👮 Polis, savcı ve banka telefonla para, şifre ya da SMS kodu istemez. Şüphede 155.\n\nBu gönderiyi anne-babana, büyüklerine gönder. Bir paylaşım bir dolandırıcılığı önleyebilir 🔁\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #dolandırıcılık #siberguvenlik #sesklonlama #antalya #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p08-fiyat",
    "zaman": "2027-01-13T20:30:00+03:00",
    "tur": "carousel",
@@ -125,6 +198,17 @@
    ],
    "kapak": "kapak.jpg",
    "kapali": true,
+   "bildir": true
+  },
+  {
+   "id": "a05-terimler",
+   "zaman": "2027-01-16T20:30:00+03:00",
+   "tur": "resim",
+   "baslik": "Herkesin bilmesi gereken 12 yapay zekâ terimi",
+   "aciklama": "Yapay zekâ konuşulurken kaybolma. Herkesin bilmesi gereken 12 terim 🔖\n\n🧠 Model · 💬 Komut (prompt) · 🔤 Token · 🪟 Bağlam penceresi\n🌀 Halüsinasyon · 🖼️ Çok modlu · 🤖 Ajan · 📎 RAG\n🎓 İnce ayar · 🧮 Akıl yürütme modeli · 🔌 API · 🧰 MCP\n\nÖrnek: Sitemizdeki asistan bir “RAG” uygulamasıdır. Cevap vermeden önce işletmenin kendi bilgilerine bakar, bilmediğini uydurmaz.\n\nHangisini ilk kez duydun? Yorumlara yaz 👇\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg"
+   ],
    "bildir": true
   },
   {
@@ -170,6 +254,22 @@
    "bildir": true
   },
   {
+   "id": "a06-gizlilik",
+   "zaman": "2027-01-21T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Sohbetlerin yapay zekâ eğitiminde kullanılmasın",
+   "aciklama": "ChatGPT, Gemini ve Claude’un kişisel hesaplarında sohbetlerin modelin geliştirilmesinde kullanılabilir. Bu seçenek genelde açık gelir; kapatmak 2 dakika. ⚙️\n\n1️⃣ ChatGPT: Ayarlar → Veri kontrolleri → “Modeli herkes için geliştir” kapat\n2️⃣ Gemini: Ayarlar ve yardım → Etkinlik → “Etkinliği sakla” kapat\n3️⃣ Claude: Ayarlar → Gizlilik → “Help improve Claude” kapat\n\nBilmen gerekenler:\n• Beğen/beğenme geri bildirimi verirsen o konuşma yine kullanılabilir\n• Ayarı kapatmak eski sohbetlerini silmez\n• Hassas işler için geçici sohbet kullan\n\nMenü adları uygulama güncellendikçe küçük farklılık gösterebilir. Kaydet, ekibine gönder 🔖\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #gizlilik #kvkk #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p13-restoran",
    "zaman": "2027-01-22T20:30:00+03:00",
    "tur": "reels",
@@ -211,6 +311,17 @@
    "bildir": true
   },
   {
+   "id": "a07-9-is",
+   "zaman": "2027-01-26T20:30:00+03:00",
+   "tur": "resim",
+   "baslik": "İşletmende yapay zekâyla 10 dakikada yapabileceğin 9 iş",
+   "aciklama": "Yapay zekâ işletmende her gün 1 saat kazandırabilir. 10 dakikada yapılabilecek 9 iş: ⏱️\n\n⭐ Google yorumlarına cevap taslağı\n🌍 Menü ve fiyat listesi çevirisi\n❓ Sık sorulan sorular ve cevapları\n🛍️ Fotoğraftan ürün açıklaması\n📣 Aynı kampanyanın Instagram, WhatsApp ve SMS hâli\n✉️ Tahsilat, ret, gecikme gibi zor e-postalar\n📝 Toplantı notlarından karar ve görev listesi\n📊 Excel formülü ve açıklaması\n🗓️ Bir aylık içerik takvimi\n\nKural: yapay zekâ taslağı yazar, son kontrolü sen yaparsın. ✅\nHazır komutlar için yorumlara KOMUT yaz 📩\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p16-kvkk",
    "zaman": "2027-01-27T20:30:00+03:00",
    "tur": "carousel",
@@ -237,6 +348,20 @@
    ],
    "kapak": "kapak.jpg",
    "kapali": true,
+   "bildir": true
+  },
+  {
+   "id": "a08-kotu-yorum",
+   "zaman": "2027-01-30T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Kötü yoruma yapay zekâyla cevap: hazır komut",
+   "aciklama": "1 yıldızlı yorum geldi. Sinirle cevap vermeden önce bu komutu kullan. 📋\n\n“[İŞLETME TÜRÜ] işletmesiyim. Aşağıdaki Google yorumuna cevap yaz. Kurallar: 60 kelimeyi geçme, özür dile ama suçlama yapma, kişisel bilgi verme, sorunu çözmek için [TELEFON/WHATSAPP] üzerinden iletişime davet et, savunmaya geçme, 2 seçenek ver. Yorum: [YORUMU YAPIŞTIR]”\n\nGöndermeden önce kontrol et:\n✔️ Gerçeğe aykırı söz yok\n✔️ Müşterinin kişisel bilgisi yok\n✔️ En az bir cümle senin kendi sözün\n\nGoogle yorumlarını artırmanın 7 yolu için yorumlara YILDIZ yaz 📩\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #google #googleharitalar #googleişletmeprofili #seo #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+   ],
    "bildir": true
   },
   {
@@ -271,6 +396,22 @@
    "tur": "carousel",
    "baslik": "Siten Google’da neden çıkmıyor?",
    "aciklama": "Siten var ama Google’da çıkmıyor mu? 🔍\n\nÖnce 1 dakikalık test: Google’a site:alanadin.com yaz (kendi adresinle). Hiç sonuç çıkmıyorsa Google siteni henüz tanımıyor.\n\nEn sık 8 sebep:\n1. Google’a hiç bildirilmemiş\n2. Arama motorları engellenmiş\n3. Bilgiler resim olarak eklenmiş\n4. Site çok yeni\n5. Sayfa başlıkları yok\n6. Telefonda yavaş\n7. Google profiline bağlı değil\n8. Adres ve telefon tutarsız\n\nÇözümleriyle tam rehber için yorumlara GÖRÜN yaz 📩\n\n#google #googleharitalar #googleişletmeprofili #seo #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg"
+   ],
+   "bildir": true
+  },
+  {
+   "id": "a09-gorsel-ai",
+   "zaman": "2027-02-04T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Bu fotoğraf yapay zekâ mı? 5 kontrol",
+   "aciklama": "Yapay zekâ görselleri artık fotoğraftan ayırt edilemeyecek kadar gerçekçi. Kesin bir yöntem yok, ama bu 5 kontrol çoğunu yakalar: 🔍\n\n1️⃣ Google Lens ile kaynağını bul: ilk kim, ne zaman paylaşmış?\n2️⃣ Ayrıntıya yakınlaş: parmaklar, yazılar, gölgeler, yansımalar\n3️⃣ Gemini’ye yükleyip sor: Google’ın gizli filigranını (SynthID) kontrol eder. Filigran yoksa bu “gerçek” demek değildir\n4️⃣ contentcredentials.org/verify: görselde üretim kaydı varsa gösterir\n5️⃣ Instagram’da “Yapay zekâ bilgisi” etiketine bak\n\nEmin değilsen paylaşma. 🙅 Kaydet 🔖\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #deepfake #dezenformasyon #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
    "medya": [
     "1.jpg",
     "2.jpg",
@@ -323,6 +464,17 @@
    "bildir": true
   },
   {
+   "id": "a10-fotograf",
+   "zaman": "2027-02-09T20:30:00+03:00",
+   "tur": "resim",
+   "baslik": "Yapay zekâya fotoğraf at: 8 pratik kullanım",
+   "aciklama": "Yapay zekâ sadece yazı okumuyor; fotoğrafı da anlıyor. Telefonla fotoğraf çek, sor: 📸\n\n🧾 Fatura ve fişleri tabloya dök\n🪧 Yabancı tabela ve menüleri çevir\n⚠️ Ekrandaki hata mesajını açıklat\n✍️ El yazısı notunu metne çevir\n📈 Rapordaki grafiği yorumlat\n📋 Doldurduğun formu kontrol ettir\n🧺 Ürün fotoğrafından satış açıklaması al\n🏷️ Ürün etiketini sade dille anlat\n\n⚠️ Kimlik, kart ya da sağlık raporu fotoğrafı gönderme.\n\nKaydet 🔖 Hangisini deneyeceksin? 👇\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p24-komut",
    "zaman": "2027-02-10T20:30:00+03:00",
    "tur": "carousel",
@@ -350,6 +502,21 @@
    ],
    "kapak": "kapak.jpg",
    "kapali": true,
+   "bildir": true
+  },
+  {
+   "id": "a11-dogal-metin",
+   "zaman": "2027-02-13T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Metnin yapay zekâ yazmış gibi durmasın: 7 kural",
+   "aciklama": "Takipçilerin yapay zekâ metnini artık ilk cümleden tanıyor. 👀 Metnin “bunu yapay zekâ yazmış” dedirtmesin:\n\n❌ Sil:\n• “Günümüzün hızla değişen dünyasında…” girişleri\n• “Sonuç olarak”, “unutmayın ki” kapanışları\n• Üst üste sıfatlar ve emoji yığını\n\n✅ Ekle:\n• Gerçek bir an, gerçek bir ayrıntı\n• Senin kullandığın bir söz\n• Bir rakam\n\n🎙️ Son kural: sesli oku. Kulağa senin gibi gelmiyorsa yayınlama.\n\nİşe yarayan komut 4. görselde, kaydet 🔖\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #sosyalmedya #içerikpazarlaması #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+   ],
    "bildir": true
   },
   {
@@ -383,6 +550,22 @@
    "tur": "carousel",
    "baslik": "Otelde komisyonsuz rezervasyonu artırmak",
    "aciklama": "Sezon yaklaşıyor. 🌊 Platformlar misafir getiriyor ama her rezervasyondan ciddi komisyon alıyor.\n\nAmaç platformlardan çıkmak değil; seni zaten bulan misafirin doğrudan senden rezervasyon yapmasını kolaylaştırmak:\n1️⃣ Sitede anlık müsaitlik ve fiyat\n2️⃣ Doğrudan rezervasyona küçük ayrıcalık\n3️⃣ Gece gelen soruya anında cevap\n4️⃣ Misafirin dilinde site\n5️⃣ Google otel aramalarında yer almak\n6️⃣ Eski misafirle bağı korumak\n\nTam rehber için yorumlara REZERVASYON yaz 📩\n\n#otel #pansiyon #turizm #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg"
+   ],
+   "bildir": true
+  },
+  {
+   "id": "a12-excel",
+   "zaman": "2027-02-18T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Excel formülünü yapay zekâya doğru yazdırmak",
+   "aciklama": "Yapay zekâ Excel formülünü çok iyi yazar, yeter ki tabloyu ona anlat. 📊\n\n❌ “Satışları toplayan formül yaz.”\n✅ “A sütununda tarih, B’de ürün, C’de adet, D’de tutar var (2–500. satırlar). Ocak ayında satılan Latte’lerin toplam tutarını veren formülü yaz. Türkçe Excel kullanıyorum.”\n\n3 ipucu:\n1️⃣ Excel’in Türkçe mi İngilizce mi olduğunu söyle (ETOPLA / SUMIFS)\n2️⃣ Formülün her parçasını açıklamasını iste\n3️⃣ Önce birkaç satırda dene, sonucu elle kontrol et\n\nDiğer hazır komutlar için yorumlara KOMUT yaz 📩\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #excel #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
    "medya": [
     "1.jpg",
     "2.jpg",
