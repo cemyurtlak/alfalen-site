@@ -2,6 +2,51 @@
  "_aciklama": "Instagram paylaşım takvimi (@alfalen.web). Üretim: Claude outputs/instagram/plan (uret.py). Medya sunucuda /ig-medya/<id>/ altında; /yonetim/instagram’dan yüklenir. kapali: true → video henüz hazır değil; video /ig-medya/<id>/ altına yüklenince yayınlanır.",
  "gonderiler": [
   {
+   "id": "c03-balkar",
+   "zaman": "2026-12-26T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Referans · Balkar Otomotiv",
+   "aciklama": "Antalya’daki Balkar Otomotiv galerisinin dört dilli sitesi. 🚗\n• İlan sitesindeki araçlar siteye kendiliğinden aktarılıyor\n• Marka, yakıt, vites ve fiyata göre filtreleme\n• Ödeme ve kredi seçenekleri, “aracını sat” formu ve yönetim paneli\nbalkarotomotiv.com\nGaleriniz için de kuralım: alfalen.com · WhatsApp 0553 453 43 21\n#otogaleri #antalya #ikincielaraç #webtasarım #antalyawebtasarım #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+   ],
+   "bildir": true
+  },
+  {
+   "id": "c04-hedef",
+   "zaman": "2026-12-27T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Referans · Hedef Danışmanlık",
+   "aciklama": "Hedef Danışmanlık’ın sitesini Wix’ten kendi altyapımıza taşıdık. 🌱\n• Her hizmet için Google’da ayrı bulunabilen, ayrıntılı sayfalar\n• Belge ve teşvik sorularına firmanın bilgileriyle cevap veren danışmanlık asistanı\n• Başvuru formları ve yönetim paneli\nhedefsurdurulebilir.com\nDanışmanlık firmanız için de kuralım: alfalen.com · WhatsApp 0553 453 43 21\n#sürdürülebilirlik #danışmanlık #webtasarım #antalyawebtasarım #yapayzeka #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+   ],
+   "bildir": true
+  },
+  {
+   "id": "c05-5-hata",
+   "zaman": "2026-12-28T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Müşteriyi kaçıran 5 web sitesi hatası",
+   "aciklama": "Siteniz var ama telefon çalmıyorsa sorun büyük ihtimalle bu 5 hatadan birinde. 👇\nKaydır, kendi sitende kaç tanesi var bak.\n1️⃣ Telefonda yavaş açılıyor\n2️⃣ Ne iş yaptığınız ilk ekranda belli değil\n3️⃣ Numaraya dokununca arama başlamıyor\n4️⃣ Google'da adınızı arayınca çıkmıyorsunuz\n5️⃣ Site en son 2 yıl önce güncellenmiş\n📋 25 maddelik kontrol listesini istiyorsan yorumlara LİSTE yaz, DM'den göndereyim.\n🔎 Siteni biz inceleyelim mi? Yorumlara SİTEM yaz.\nSitesi olan bir işletme sahibine gönder, işine yarar. 🙌\n#websitesi #webtasarım #küçükişletme #dijitalpazarlama #antalya #girişimcilik #seo #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p01-oto-galeri",
    "zaman": "2026-12-29T20:30:00+03:00",
    "tur": "reels",
@@ -11,6 +56,17 @@
     "2-oto-galeri.mp4"
    ],
    "kapak": "kapak.jpg",
+   "bildir": true
+  },
+  {
+   "id": "c06-vitrin",
+   "zaman": "2026-12-30T20:30:00+03:00",
+   "tur": "resim",
+   "baslik": "Vitrin · 4 referans bir arada",
+   "aciklama": "Bir web sitesi, işletmenizin hiç kapanmayan vitrini. 🌐\nSon dönemde hayata geçirdiğimiz dört proje bir arada: Yükseliş Koleji, Aynur Tümen, Balkar Otomotiv ve Hedef Danışmanlık.\n• Mobil uyumlu, hızlı tasarım\n• Kendi yönetim paneliniz\n• Google'da bulunmanızı sağlayan teknik SEO\n• Sitenize ve WhatsApp'ınıza yapay zekâ asistanı\nSiz de markanız için konuşalım: alfalen.com · WhatsApp 0553 453 43 21\n#webtasarım #antalyawebtasarım #kurumsalwebsitesi #yapayzeka #seo #alfalen",
+   "medya": [
+    "1.jpg"
+   ],
    "bildir": true
   },
   {

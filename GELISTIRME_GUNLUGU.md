@@ -4,6 +4,19 @@
 
 ---
 
+## Aşama 33 – Chrome ile paylaşılacak 4 eski gönderi API takvimine taşındı (25.12.2026)
+**İstek:** Cem: "API ile otomatik paylaşım kurmadık mı, Balkar gönderisi neden paylaşılamadı?"
+
+**Sebep:** 23–24 Aralık'ta (API takvimi kurulmadan önce) Balkar, Hedef, "5 hata" ve vitrin gönderileri Chrome üzerinden elle paylaşılacak zamanlanmış görevler olarak ayarlanmıştı; API takvimine (app/ig-plan.json) hiç aktarılmamışlardı. 25.12 20:30'da Chrome'a ulaşılamayınca Balkar paylaşılamadı.
+
+**Yapılanlar:**
+- ig-plan.json'a eklendi: c03-balkar (26.12 20:30, carousel 4), c04-hedef (27.12 20:30, carousel 4), c05-5-hata (28.12 20:30, carousel 7), c06-vitrin (30.12 20:30, tek görsel). Açıklamalar Chrome görevlerindekiyle aynı.
+- Chrome ile paylaşma görevleri iptal edildi; görseller /yonetim/instagram'dan zip ile yüklenecek.
+
+**Değişen dosyalar:** app/ig-plan.json, GELISTIRME_GUNLUGU.md.
+
+---
+
 ## Aşama 32 – Otel ve diş kliniği Reels'leri yeniden: "örnek hesap" ve "aynı soru, iki klinik" (25.12.2026)
 **İstek:** Cem: videolardaki "gece saat 1/2" girişleri ve "Temmuzda aile balkonda" gibi cümleler yapmacık; internetten araştırıp tutan formatlarla, mantıklı metinle yapılsın; hep aynı formatı (bıçakla kesme) tekrarlama.
 
