@@ -16,12 +16,13 @@
   {
    "id": "a01-yazma",
    "zaman": "2026-12-31T20:30:00+03:00",
-   "tur": "resim",
-   "baslik": "Yapay zekâya asla yazmaman gereken 8 bilgi",
+   "tur": "reels",
+   "baslik": "Reels · Yapay zekâya asla yazmaman gereken 8 bilgi",
    "aciklama": "Yapay zekâ çok işe yarıyor; ama her şeyi yazmak zorunda değilsin. 🔐\n\nSohbet geçmişin hesabında saklanır, ayarına göre modelin geliştirilmesinde de kullanılabilir. O yüzden şu 8 bilgiyi hiçbir yapay zekâ sohbetine yazma:\n\n1️⃣ Kimlik numaraları\n2️⃣ Kart, IBAN ve banka şifresi\n3️⃣ Şifreler ve doğrulama kodları\n4️⃣ Müşterilerinin kişisel verileri (KVKK sorumluluğu sende)\n5️⃣ Sağlık raporları\n6️⃣ Gizli sözleşme ve teklifler\n7️⃣ Maaş ve bordro bilgileri\n8️⃣ Şirket içi yazışmalar\n\nPüf noktası: adları ve numaraları [MÜŞTERİ], [TELEFON] gibi yer tutucularla değiştirip öyle sor. Cevap yine aynı işini görür. ✅\n\nKaydet, ekibinle paylaş 🔖\n\n#yapayzeka #chatgpt #gemini #claude #yapayzekaipuçları #kvkk #siberguvenlik #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
    "medya": [
-    "1.jpg"
+    "yapay-zekaya-yazma.mp4"
    ],
+   "kapak": "kapak.jpg",
    "bildir": true
   },
   {

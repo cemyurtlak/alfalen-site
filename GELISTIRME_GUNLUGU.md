@@ -4,6 +4,19 @@
 
 ---
 
+## Aşama 28 – İlk yapay zekâ Reels’i: “Yapay zekâya asla yazmaman gereken 8 bilgi” (25.12.2026)
+**İstek:** Cem örnek bir Reels gönderdi (“5 GitHub reposu” tarzı liste videosu); Alfalen için böyle bir video istedi. Önerilen 3 konudan A’yı (asla yazılmayacak 8 bilgi) onayladı.
+
+**Yapılanlar:**
+- 31 sn, 1080×1920 hareketli metin videosu (Claude outputs/instagram/video/yapay-zekaya-yazma.mp4): kanca (kimlik/kart/şifre kartları + “Bunları yapay zekâya yazıyorsan dur ✋”), 8 madde (numara, emoji, başlık, açıklama, “YAZMA” damgası, ilerleme çubuğu), püf noktası ([MÜŞTERİ]/[TELEFON] yer tutucu animasyonu), “Kaydet, ekibine gönder” kapanışı. Müzik yok; yalnızca madde geçişlerinde kısa tık sesleri.
+- Takvimde `a01-yazma` (31.12 20:30) tek görselden Reels’e çevrildi; video ve kapak `/yonetim/instagram`’dan sunucuya yüklendi. Diğer 12 yeni gönderinin görselleri de yüklendi (24 + 29 dosya, hata yok).
+
+**Değişen dosyalar:** app/ig-plan.json, GELISTIRME_GUNLUGU.md.
+
+**Test:** Video karelerinden örnekler kontrol edildi; yükleme sonucu “hatalar: []”.
+
+---
+
 ## Aşama 27 – Instagram yorum ve DM asistanı hizmeti + yapay zekâ bilgi serisi (25.12.2026)
 **İstek:** Cem: (1) Instagram’daki otomatik yorum→DM ve mesaj cevaplama sistemi “Hizmetlerimiz” bölümüne eklensin, ücreti Claude belirlesin. (2) Alfalen paylaşımlarının arasına doğru ve işe yarar yapay zekâ bilgileri de eklensin (insanların etkileşim aldığı “X işe yarar araç” tarzı infografikler gibi, ama doğru içerikle).
 
