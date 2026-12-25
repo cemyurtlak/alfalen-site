@@ -4,6 +4,19 @@
 
 ---
 
+## Aşama 32 – Otel ve diş kliniği Reels'leri yeniden: "örnek hesap" ve "aynı soru, iki klinik" (25.12.2026)
+**İstek:** Cem: videolardaki "gece saat 1/2" girişleri ve "Temmuzda aile balkonda" gibi cümleler yapmacık; internetten araştırıp tutan formatlarla, mantıklı metinle yapılsın; hep aynı formatı (bıçakla kesme) tekrarlama.
+
+**Yapılanlar:**
+- Araştırma: tutan işletme Reels'leri tekrar eden formatlar (önce/sonra, şaşırtıcı rakam, deney/karşılaştırma). Otel platform komisyonu genelde %15–25; Booking.com Türkiye ortalamasını %15 açıklamıştı.
+- p05-otel (07.01): "Bu otel her yıl kaç lirayı platforma veriyor?" — 40 oda × 3.000 ₺ × 6 ay × %80 doluluk, yarısı platformdan, %15 pay → 1.296.000 ₺; onda biri siteye dönerse +129.600 ₺. Sayaçlı hesap kartı, "Örnek hesap" etiketi, ElevenLabs sesi + altyazı. Görseller Flow (Nano Banana, ücretsiz).
+- p09-dis (15.01): "Aynı soru, iki klinik" — iki telefon ekranı yan yana: Klinik A "Bilgi için bizi arayın" + cevapsız form; Klinik B asistan seçenekleri, muayene gereği, gün sorusu, randevu talebi. Kapanış "Hasta hangisine gitti? 👇". "Örnek canlandırma" etiketi.
+- İki gönderinin başlığı ve açıklaması app/ig-plan.json'da yeni videolara göre değişti; videolar ve kapaklar /yonetim/instagram'dan yüklendi.
+
+**Değişen dosyalar:** app/ig-plan.json, CLAUDE.md, GELISTIRME_GUNLUGU.md.
+
+---
+
 ## Aşama 31 – Takvimde dosyası olmayan gönderiye "Dosya yükle" kutusu (25.12.2026)
 **İstek:** Cem: dosyası henüz yüklenmemiş gönderilerin (ör. restoran Reels'i) yanı boş görünüyor.
 
