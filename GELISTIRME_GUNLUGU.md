@@ -4,6 +4,22 @@
 
 ---
 
+## Aşama 30 – Instagram yönetim sayfası: sekmeler, tam boy önizleme, Sil (25.12.2026)
+**İstek:** Cem: /yonetim/instagram'da videoları izleyip görselleri tam boy görebilsin, gönderiyi "Sil" ile silebilsin; Kurallar, Son işlemler ve Paylaşım takvimi ayrı sekmelerde olsun.
+
+**Yapılanlar:**
+- Sayfa üç sekmeye ayrıldı: Paylaşım takvimi (`#plan`, varsayılan), Kurallar (`#kurallar`), Son işlemler (`#islemler`). Bağlantı durumu ve "Şimdi tara" üstte kaldı.
+- Küçük görsele ya da "Görüntüle"ye dokununca tam ekran görüntüleyici açılır: Reels videosu oynatıcıyla, carousel görselleri tam boy; ‹ › ve klavye okları, Esc, "Yeni sekmede aç". Küçük görselde "▶ video" / görsel sayısı rozeti.
+- "Sil" düğmesi (onaylı): `IgYayin::sil()` gönderiyi `silindi` durumuna alır (hiç yayınlanmaz, takvim listesinden çıkar) ve sunucudaki `/ig-medya/<id>/` dosyalarını siler. ig-plan.json git'ten geldiği için kayıt dosyadan silinmez; durum data/ig-yayin.json'da kalıcı. Altta "Silinen gönderiler" listesi ve "Takvime geri al".
+- "Şimdi yayınla" artık onay soruyor. Dosyası olmayan gönderi "bekliyor" yerine "görsel yok" görünür.
+- Paylaşım takvimine görsel+seslendirmeli iki Reels yüklendi: p05-otel (07.01) ve p09-dis (15.01) — Flow video kredisi bitince (18.01.2027'de yenilenir) ücretsiz Nano Banana görselleri + hareket + ElevenLabs sesi + altyazı ile üretildi.
+
+**Değişen dosyalar:** app/views/admin.php, app/lib/igotomat.php, app/router.php, CLAUDE.md, GELISTIRME_GUNLUGU.md.
+
+**Test:** Yerelde (390 px) sekmeler, video/görsel görüntüleyici, Sil (klasör silindi, gönderi "Silinen gönderiler"e geçti) denendi; `php -l` temiz.
+
+---
+
 ## Aşama 29 – Seslendirmeli Reels: "Sitenizin içinde ne var?" + yapay zekâ Reels'ine ses (25.12.2026)
 **İstek:** Cem "iyi site / kötü site" kesme (ASMR) videosunu seçti; videolara ElevenLabs ile seslendirme eklensin, sessiz video olmasın, altyazılar da olsun.
 

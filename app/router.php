@@ -152,6 +152,7 @@ switch (true) {
     $gid = (string)($_POST['id'] ?? ''); $is = (string)($_POST['islem'] ?? '');
     if ($is === 'yayinla') $_SESSION['ig_sonuc'] = IgYayin::tara($gid);
     elseif ($is === 'atla' || $is === 'geri') { IgYayin::atla($gid, $is === 'geri'); $_SESSION['ig_sonuc'] = ['ok' => true, 'islem' => $is]; }
+    elseif ($is === 'sil') { IgYayin::sil($gid); $_SESSION['ig_sonuc'] = ['ok' => true, 'islem' => 'sil', 'id' => $gid]; }
     redirect('/yonetim/instagram#plan', 303); break;
 
   /* ---------- Yönetim ---------- */

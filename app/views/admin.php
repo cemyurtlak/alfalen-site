@@ -85,6 +85,7 @@ function admin_isletmeler(): string {
 }
 
 /* ---------- Instagram yorum → DM (/yonetim/instagram) ---------- */
+// Sekmeler: Paylaşım takvimi (#plan, varsayılan) · Kurallar (#kurallar) · Son işlemler (#islemler)
 function admin_instagram(): string {
   $d = Instagram::durum();
   $sonuc = $_SESSION['ig_sonuc'] ?? null; unset($_SESSION['ig_sonuc']);
@@ -92,37 +93,104 @@ function admin_instagram(): string {
   $h = '<ul class="durum"><li>Bağlantı: ' . ($d['on'] ? 'açık (@alfalen.web)' : 'ayarlı değil (ayarlar.env: IG_TOKEN, IG_USER_ID)') . '</li><li>Son tarama: ' . $tarih($d['son_tarama']) . '</li>'
     . ($d['token_bitis'] ? '<li>Token geçerlilik sonu: ' . $tarih($d['token_bitis']) . ' (30 günde bir kendiliğinden yenilenir)</li>' : '')
     . ($d['son_hata'] !== '' ? '<li style="color:#b00">Son hata: ' . esc($d['son_hata']) . '</li>' : '') . '</ul>';
-  if ($sonuc) $h .= '<p style="padding:.5rem .7rem;border-radius:8px;background:#eef6ee">Tarama: ' . esc(json_encode($sonuc, JSON_UNESCAPED_UNICODE)) . '</p>';
+  if ($sonuc) $h .= '<p style="padding:.5rem .7rem;border-radius:8px;background:#eef6ee">Sonuç: ' . esc(json_encode($sonuc, JSON_UNESCAPED_UNICODE)) . '</p>';
   $h .= '<form method="post" action="/yonetim/instagram/tara"><button class="btn" type="submit">Şimdi tara</button></form>';
   $k = '';
   foreach (Instagram::kurallar() as $r) $k .= '<li><b>' . esc($r['ad'] ?? '') . '</b> · kelimeler: ' . esc(implode(', ', (array)($r['kelimeler'] ?? []))) . (!empty($r['bildir']) ? ' · WhatsApp bildirimi' : '') . '<br><small style="white-space:pre-line;color:#555">' . esc((string)($r['dm'] ?? '')) . '</small></li>';
-  $h .= '<h2>Kurallar</h2><p style="font-size:.85rem;color:#666">Kurallar app/ig-kurallar.json dosyasında. Yorumda kelime geçince kişiye DM gider (yorum başına bir kez, yorumdan sonraki 7 gün içinde) ve yorumun altına kısa cevap yazılır.</p><ul class="durum">' . $k . '</ul>';
+  $kurallar = '<p style="font-size:.85rem;color:#666">Kurallar app/ig-kurallar.json dosyasında. Yorumda kelime geçince kişiye DM gider (yorum başına bir kez, yorumdan sonraki 7 gün içinde) ve yorumun altına kısa cevap yazılır.</p><ul class="durum">' . $k . '</ul>';
   $l = '';
   foreach (array_slice($d['kayit'], 0, 100) as $e) $l .= '<li>' . esc($tarih((int)$e['at'])) . ' · ' . (($e['ok'] ?? false) ? '✅' : '⚠️') . ' ' . (!empty($e['kullanici']) ? '<a href="https://instagram.com/' . esc($e['kullanici']) . '" target="_blank" rel="noopener">@' . esc($e['kullanici']) . '</a> · ' : '')
     . esc($e['kural'] ?? $e['tur'] ?? '') . ' · ' . esc($e['not'] ?? '') . (!empty($e['yorum']) ? '<br><small>“' . esc($e['yorum']) . '”</small>' : '') . '</li>';
-  $h .= '<h2>Son işlemler</h2>' . ($l ? '<ul class="durum">' . $l . '</ul>' : '<p>Henüz işlem yok.</p>');
-  $h .= admin_ig_plan();
+  $islemler = $l ? '<ul class="durum">' . $l . '</ul>' : '<p>Henüz işlem yok.</p>';
+  $sekmeler = '<div class="ig-sekmeler" role="tablist"><a href="#plan" role="tab" data-s="plan">Paylaşım takvimi</a><a href="#kurallar" role="tab" data-s="kurallar">Kurallar</a><a href="#islemler" role="tab" data-s="islemler">Son işlemler</a></div>'
+    . '<section class="ig-sekme" id="s-plan">' . admin_ig_plan() . '</section>'
+    . '<section class="ig-sekme" id="s-kurallar" hidden><h2>Kurallar</h2>' . $kurallar . '</section>'
+    . '<section class="ig-sekme" id="s-islemler" hidden><h2>Son işlemler</h2>' . $islemler . '</section>';
   return admin_page(admin_nav('/yonetim/instagram') . '<h1>Instagram otomasyonu</h1>'
-    . '<p style="font-size:.9rem;color:#555">Yorum → DM, DM asistanı (' . (IgDm::on() ? 'açık' : 'kapalı') . ') ve paylaşım takvimi (' . (IgYayin::on() ? 'açık' : 'kapalı') . '). <a href="#plan">Takvime git ↓</a></p>' . $h);
+    . '<p style="font-size:.9rem;color:#555">Yorum → DM, DM asistanı (' . (IgDm::on() ? 'açık' : 'kapalı') . ') ve paylaşım takvimi (' . (IgYayin::on() ? 'açık' : 'kapalı') . ').</p>' . $h . $sekmeler . admin_ig_stil_js());
 }
 
 /* Paylaşım takvimi (app/ig-plan.json) */
 function admin_ig_plan(): string {
   $st = IgYayin::durum(); $plan = IgYayin::plan();
   $etiket = ['yayinda' => '✅ yayında', 'atlandi' => '⏭ atlandı', 'konteyner' => '⏳ işleniyor', 'hata' => '⚠️ hata', 'gecikti' => '⏰ gecikti', 'medya-yok' => '📁 görsel yok', 'bekliyor' => '🕓 bekliyor'];
-  $s = '<h2 id="plan">Paylaşım takvimi (' . count($plan) . ')</h2><p style="font-size:.85rem;color:#666">Zamanı gelen gönderi otomatik yayınlanır. Görseller git’e girmez: aşağıdan zip (içinde &lt;gönderi-kimliği&gt;/dosya) ya da gönderi seçip dosya yükleyin.</p>'
+  $silinen = array_values(array_filter($plan, fn($g) => (($st[(string)$g['id']]['durum'] ?? '') === 'silindi')));
+  $aktif = array_values(array_filter($plan, fn($g) => (($st[(string)$g['id']]['durum'] ?? '') !== 'silindi')));
+  $s = '<h2 id="plan-baslik">Paylaşım takvimi (' . count($aktif) . ')</h2><p style="font-size:.85rem;color:#666">Zamanı gelen gönderi otomatik yayınlanır. Görsele dokununca video ve görseller tam boy açılır. Görseller git’e girmez: aşağıdan zip (içinde &lt;gönderi-kimliği&gt;/dosya) ya da gönderi seçip dosya yükleyin.</p>'
     . '<form method="post" action="/yonetim/instagram/yukle" enctype="multipart/form-data" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0"><select name="id"><option value="">(zip içindeki klasörlere göre)</option>';
-  foreach ($plan as $g) $s .= '<option value="' . esc($g['id']) . '">' . esc($g['id']) . '</option>';
-  $s .= '</select><input type="file" name="dosya[]" multiple accept=".zip,.jpg,.jpeg,.png,.mp4"><button class="btn" type="submit">Yükle</button></form><table style="width:100%;border-collapse:collapse;font-size:.85rem">';
-  foreach ($plan as $g) {
-    $id = (string)$g['id']; $d = $st[$id] ?? []; $du = $d['durum'] ?? (IgYayin::medyaVar($g) ? 'bekliyor' : 'medya-yok');
-    $ilk = '/ig-medya/' . rawurlencode($id) . '/' . rawurlencode((string)(($g['tur'] ?? '') === 'reels' ? ($g['kapak'] ?? '') : ((array)$g['medya'])[0]));
-    $btn = fn($is, $ad) => '<form method="post" action="/yonetim/instagram/gonderi" style="display:inline"><input type="hidden" name="id" value="' . esc($id) . '"><input type="hidden" name="islem" value="' . $is . '"><button type="submit" style="font-size:.75rem">' . $ad . '</button></form> ';
-    $s .= '<tr style="border-top:1px solid #eee;vertical-align:top"><td style="padding:.4rem;width:70px">' . (IgYayin::medyaVar($g) && !str_ends_with($ilk, '/') ? '<img src="' . esc($ilk) . '" style="width:64px;border-radius:6px">' : '') . '</td>'
-      . '<td style="padding:.4rem"><b>' . esc(date('d.m.Y H:i', strtotime((string)$g['zaman']))) . '</b> · ' . esc($g['tur'] ?? '') . ' · ' . esc($g['baslik'] ?? $id) . '<br>' . ($etiket[$du] ?? esc($du))
+  foreach ($aktif as $g) $s .= '<option value="' . esc($g['id']) . '">' . esc($g['id']) . '</option>';
+  $s .= '</select><input type="file" name="dosya[]" multiple accept=".zip,.jpg,.jpeg,.png,.mp4"><button class="btn" type="submit">Yükle</button></form><table class="ig-plan">';
+  foreach ($aktif as $g) {
+    $id = (string)$g['id']; $d = $st[$id] ?? []; $var = IgYayin::medyaVar($g);
+    $du = $d['durum'] ?? ($var ? 'bekliyor' : 'medya-yok');
+    if ($du === 'bekliyor' && !$var) $du = 'medya-yok';
+    $dosyalar = IgYayin::dosyalar($g);
+    $u = fn($f) => '/ig-medya/' . rawurlencode($id) . '/' . rawurlencode($f);
+    $liste = array_map(fn($f) => ['u' => $u($f), 'v' => (bool)preg_match('/\.(mp4|mov)$/i', $f)], $dosyalar);
+    $resimler = array_values(array_filter($liste, fn($x) => !$x['v']));
+    $onizleme = $resimler ? $resimler[($g['tur'] ?? '') === 'reels' ? count($resimler) - 1 : 0]['u'] : '';
+    $btn = fn($is, $ad, $onay = '') => '<form method="post" action="/yonetim/instagram/gonderi" style="display:inline"' . ($onay ? ' onsubmit="return confirm(\'' . esc($onay) . '\')"' : '') . '><input type="hidden" name="id" value="' . esc($id) . '"><input type="hidden" name="islem" value="' . $is . '"><button type="submit" class="ig-k' . ($is === 'sil' ? ' ig-sil' : '') . '">' . $ad . '</button></form> ';
+    $acik = $liste ? ' class="ig-ac" data-m="' . esc(json_encode($liste, JSON_UNESCAPED_SLASHES)) . '" data-b="' . esc($g['baslik'] ?? $id) . '" role="button" tabindex="0"' : '';
+    $kucuk = $onizleme !== '' ? '<img src="' . esc($onizleme) . '" loading="lazy" alt="">' : ($liste ? '<span class="ig-oynat">▶</span>' : '');
+    $s .= '<tr><td class="ig-kucuk"><div' . $acik . '>' . $kucuk . (array_filter($liste, fn($x) => $x['v']) ? '<span class="ig-rozet">▶ video</span>' : (count($liste) > 1 ? '<span class="ig-rozet">' . count($liste) . '</span>' : '')) . '</div></td>'
+      . '<td><b>' . esc(date('d.m.Y H:i', strtotime((string)$g['zaman']))) . '</b> · ' . esc($g['tur'] ?? '') . ' · ' . esc($g['baslik'] ?? $id) . '<br>' . ($etiket[$du] ?? esc($du))
       . (!empty($d['link']) ? ' · <a href="' . esc($d['link']) . '" target="_blank" rel="noopener">gönderi</a>' : '') . (!empty($d['hata']) ? '<br><small style="color:#b00">' . esc($d['hata']) . '</small>' : '')
-      . '<details><summary style="cursor:pointer;color:#666">Açıklama</summary><small style="white-space:pre-line">' . esc((string)($g['aciklama'] ?? '')) . '</small></details>'
-      . ($du !== 'yayinda' ? $btn('yayinla', 'Şimdi yayınla') . ($du === 'atlandi' ? $btn('geri', 'Geri al') : $btn('atla', 'Atla')) : '') . '</td></tr>';
+      . '<details><summary>Açıklama</summary><small style="white-space:pre-line">' . esc((string)($g['aciklama'] ?? '')) . '</small></details>'
+      . ($du !== 'yayinda' ? ($liste ? '<button type="button" class="ig-k ig-ac-dugme">Görüntüle</button> ' : '') . $btn('yayinla', 'Şimdi yayınla', 'Bu gönderi şimdi Instagram’da yayınlansın mı?') . ($du === 'atlandi' ? $btn('geri', 'Geri al') : $btn('atla', 'Atla'))
+        . $btn('sil', 'Sil', 'Bu gönderi takvimden silinsin ve sunucudaki görsel/videoları kaldırılsın mı? Bu işlem geri alınamaz (dosyaları yeniden yüklemek gerekir).') : '') . '</td></tr>';
   }
-  return $s . '</table>';
+  $s .= '</table>';
+  if ($silinen) {
+    $s .= '<details style="margin-top:1rem"><summary>Silinen gönderiler (' . count($silinen) . ')</summary><ul class="durum">';
+    foreach ($silinen as $g) $s .= '<li>' . esc(date('d.m.Y H:i', strtotime((string)$g['zaman']))) . ' · ' . esc($g['baslik'] ?? $g['id']) . ' <form method="post" action="/yonetim/instagram/gonderi" style="display:inline"><input type="hidden" name="id" value="' . esc($g['id']) . '"><input type="hidden" name="islem" value="geri"><button type="submit" class="ig-k">Takvime geri al</button></form></li>';
+    $s .= '</ul></details>';
+  }
+  return $s;
+}
+
+function admin_ig_stil_js(): string {
+  return <<<'H'
+<style>
+.ig-sekmeler{display:flex;gap:.3rem;margin:1.2rem 0 .4rem;border-bottom:2px solid #e5e5ef;flex-wrap:wrap}
+.ig-sekmeler a{padding:.55rem .9rem;border-radius:10px 10px 0 0;text-decoration:none;color:#555;font-weight:600;margin-bottom:-2px;border-bottom:2px solid transparent}
+.ig-sekmeler a[aria-selected=true]{color:#5b2bd6;border-bottom-color:#5b2bd6;background:#f4f0ff}
+.ig-plan{width:100%;border-collapse:collapse;font-size:.85rem}.ig-plan tr{border-top:1px solid #eee;vertical-align:top}.ig-plan td{padding:.45rem}
+.ig-kucuk{width:84px}.ig-kucuk>div{position:relative;width:76px;min-height:40px}.ig-kucuk img{width:76px;border-radius:8px;display:block}
+.ig-ac{cursor:zoom-in}.ig-rozet{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.7);color:#fff;font-size:.65rem;padding:1px 5px;border-radius:6px}
+.ig-oynat{display:flex;align-items:center;justify-content:center;width:76px;height:120px;background:#222;color:#fff;border-radius:8px;font-size:1.4rem}
+.ig-k{font-size:.75rem;margin:.25rem .1rem 0 0}.ig-sil{color:#b00}
+.ig-plan details summary{cursor:pointer;color:#666}
+.ig-sekme{overflow-wrap:anywhere}
+#ig-kutu{position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 8px 12px}
+#ig-kutu[hidden]{display:none}#ig-kutu .ic{max-width:100%;max-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center}
+#ig-kutu img,#ig-kutu video{max-width:100%;max-height:calc(100vh - 110px);border-radius:8px;background:#000}
+#ig-kutu .ust{position:absolute;top:0;left:0;right:0;background:#000;display:flex;justify-content:space-between;align-items:center;color:#fff;padding:8px 12px;font-size:.9rem;gap:8px}
+#ig-kutu button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:999px;padding:.5rem .9rem;font-size:1rem;cursor:pointer}
+#ig-kutu .alt{display:flex;gap:10px;align-items:center;color:#fff;margin-top:10px;font-size:.85rem}
+</style>
+<div id="ig-kutu" hidden><div class="ust"><span id="ig-b"></span><span><a id="ig-tam" target="_blank" rel="noopener" style="color:#ccc;margin-right:10px">Yeni sekmede aç</a><button type="button" id="ig-kapat" aria-label="Kapat">✕</button></span></div><div class="ic" id="ig-ic"></div><div class="alt"><button type="button" id="ig-geri" aria-label="Önceki">‹</button><span id="ig-no"></span><button type="button" id="ig-ileri" aria-label="Sonraki">›</button></div></div>
+<script>
+(function(){
+  var sek=function(){var h=(location.hash||'#plan').slice(1);if(['plan','kurallar','islemler'].indexOf(h)<0)h='plan';
+    document.querySelectorAll('.ig-sekme').forEach(function(s){s.hidden=s.id!=='s-'+h});
+    document.querySelectorAll('.ig-sekmeler a').forEach(function(a){a.setAttribute('aria-selected',a.dataset.s===h)});};
+  window.addEventListener('hashchange',sek);sek();
+  var kutu=document.getElementById('ig-kutu'),ic=document.getElementById('ig-ic'),m=[],i=0;
+  function goster(){ic.innerHTML='';var x=m[i];if(!x)return;var e;
+    if(x.v){e=document.createElement('video');e.src=x.u;e.controls=true;e.autoplay=true;e.playsInline=true;}
+    else{e=document.createElement('img');e.src=x.u;e.alt='';}
+    ic.appendChild(e);document.getElementById('ig-no').textContent=(i+1)+' / '+m.length;document.getElementById('ig-tam').href=x.u;
+    document.getElementById('ig-geri').style.visibility=document.getElementById('ig-ileri').style.visibility=m.length>1?'visible':'hidden';}
+  function ac(el){m=JSON.parse(el.dataset.m||'[]');i=0;document.getElementById('ig-b').textContent=el.dataset.b||'';kutu.hidden=false;document.body.style.overflow='hidden';goster();}
+  function kapat(){kutu.hidden=true;ic.innerHTML='';document.body.style.overflow='';}
+  document.addEventListener('click',function(e){var t=e.target.closest('.ig-ac');if(t){ac(t);return;}
+    var d=e.target.closest('.ig-ac-dugme');if(d){var r=d.closest('tr').querySelector('.ig-ac');if(r)ac(r);}});
+  document.addEventListener('keydown',function(e){if(kutu.hidden){if(e.key==='Enter'&&e.target.classList.contains('ig-ac'))ac(e.target);return;}
+    if(e.key==='Escape')kapat();if(e.key==='ArrowRight'){i=(i+1)%m.length;goster();}if(e.key==='ArrowLeft'){i=(i-1+m.length)%m.length;goster();}});
+  document.getElementById('ig-kapat').onclick=kapat;kutu.addEventListener('click',function(e){if(e.target===kutu)kapat();});
+  document.getElementById('ig-ileri').onclick=function(){i=(i+1)%m.length;goster();};
+  document.getElementById('ig-geri').onclick=function(){i=(i-1+m.length)%m.length;goster();};
+})();
+</script>
+H;
 }

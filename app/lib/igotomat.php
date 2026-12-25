@@ -173,7 +173,7 @@ final class IgYayin {
       $st = self::durum();
       foreach (self::plan() as $g) {
         $id = (string)$g['id']; $s = $st[$id] ?? [];
-        if (in_array($s['durum'] ?? '', ['yayinda', 'atlandi'], true)) continue;
+        if (in_array($s['durum'] ?? '', ['yayinda', 'atlandi', 'silindi'], true)) continue;
         $zaman = strtotime((string)$g['zaman']);
         if ($zorla !== $id) {
           // kapali: video henüz hazır değil; video (medya) yüklendiği an gönderi takvime girer
@@ -275,4 +275,20 @@ final class IgYayin {
   }
 
   static function atla(string $id, bool $geri = false): void { self::set($id, ['durum' => $geri ? 'bekliyor' : 'atlandi', 'at' => time(), 'konteyner' => '', 'deneme' => 0]); }
+
+  // Yönetimden "Sil": gönderi takvimde gizlenir, hiç yayınlanmaz ve sunucudaki görsel/videoları silinir.
+  // ig-plan.json git'ten geldiği için kayıt dosyadan çıkarılmaz; durum (data/ig-yayin.json) kalıcıdır.
+  static function sil(string $id): void {
+    $id = preg_replace('/[^a-z0-9\-]/', '', strtolower($id)); if ($id === '') return;
+    $dir = self::medyaDir() . "/$id";
+    if (is_dir($dir)) { foreach (glob("$dir/*") ?: [] as $f) if (is_file($f)) @unlink($f); @rmdir($dir); }
+    self::set($id, ['durum' => 'silindi', 'at' => time(), 'konteyner' => '', 'deneme' => 0]);
+  }
+  // Gönderinin sunucudaki dosyaları (önizleme için): önce plandaki sıra, sonra kapak
+  static function dosyalar(array $g): array {
+    $dir = self::medyaDir() . '/' . $g['id']; $l = [];
+    foreach (array_merge((array)($g['medya'] ?? []), !empty($g['kapak']) ? [(string)$g['kapak']] : []) as $f)
+      if ($f !== '' && is_file("$dir/$f") && !in_array($f, $l, true)) $l[] = $f;
+    return $l;
+  }
 }
