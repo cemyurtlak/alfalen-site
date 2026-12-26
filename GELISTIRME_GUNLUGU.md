@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 47 – Yapay Zekâ Dersi 5: Dolandırıcı mesajı yapay zekâya sor + KONTROL kuralı (26.12.2026)
+**İstek:** Cem: daha çok ders videosu ve Reels; kaliteli olsun, gönderdiği örneklerden öğrenilsin, farklı tarzlar denensin.
+
+**Yapılanlar:**
+- Yeni tarz (koyu zemin + telefon ekranı): kelime kelime “BU MESAJA TIKLAMAYIN” kancası, kurgu numaradan sahte kargo SMS'i, şüpheli yerler sesle aynı anda kırmızı çerçeve + etiket (acele / resmî olmayan adres / para isteği), aynı telefon yapay zekâ sohbetine dönüşüyor, 3 uyarı + kırmızı karar, iki kural kartı (KGM SMS ile borç bildirmez; kargo adresi bağlantıyla istemez), yorum kutusuna KONTROL. Seslendirme 26 sn (üçüncü ElevenLabs hesabı).
+- Reels d05-kontrol 07.01.2027 13:00 (perşembe; ders artık pazartesi + perşembe), @cemyurtlak ortak.
+- Instagram KONTROL kuralı: DM'de hazır kontrol komutu + güvenlik notu + 100 komut arşivi bağlantısı.
+
+**Değişen dosyalar:** app/ig-kurallar.json, app/ig-plan.json, GELISTIRME_GUNLUGU.md, CLAUDE.md (video: Claude outputs/instagram/plan/d05-kontrol).
+
+**Test:** 7 kare incelendi; panel yüklemesi.
+
+---
+
 ## Aşama 46 – Seçili gönderiler @cemyurtlak ile ortak (collab) yayınlanıyor (26.12.2026)
 **İstek:** Cem, @cemyurtlak takipçilerini @alfalen.web'e yönlendirmek için gönderilere ortak çalışan eklenmesini istedi; öneri üzerine yalnızca güçlü gönderilerde (Yapay Zekâ Dersi + animasyonlu Reels) yapılması kararlaştırıldı.
 

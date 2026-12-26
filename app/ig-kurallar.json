@@ -237,6 +237,18 @@
       ]
     },
     {
+      "ad": "KONTROL",
+      "kelimeler": [
+        "KONTROL"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nŞüpheli bir SMS, e-posta ya da WhatsApp mesajı geldiğinde bağlantıya tıklamadan önce bu komutu ChatGPT, Gemini ya da Claude'un ücretsiz sürümüne yapıştır 👇\n\n“Aşağıdaki mesaj dolandırıcılık olabilir mi? İşaretlerini madde madde say: acele ettiren dil, bağlantı adresi, gönderen, ödeme/şifre/kod isteği. Sonunda ne yapmam gerektiğini söyle. Mesaj: [mesajı buraya yapıştır]”\n\nUnutma: Bağlantıya tıklama, şifre ve doğrulama kodunu kimseyle paylaşma. Kargonu firmanın kendi uygulamasından kontrol et.\n\nİşletmen için 100 hazır komut da burada 👇\n{site}/rehber/komut-arsivi?utm_source=instagram&utm_medium=dm&utm_campaign=kontrol",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Komut DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
       "ad": "REHBER",
       "kelimeler": [
         "REHBER",

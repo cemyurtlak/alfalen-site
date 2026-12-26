@@ -190,6 +190,21 @@
    "bildir": true
   },
   {
+   "id": "d05-kontrol",
+   "zaman": "2027-01-07T13:00:00+03:00",
+   "tur": "reels",
+   "baslik": "Reels · Yapay Zekâ Dersi 5: Dolandırıcı mesajı yapay zekâya sor",
+   "aciklama": "“Kargonuz adres eksikliği nedeniyle teslim edilemedi.” Bu mesaj size de geldi mi? 📦⚠️\n\nTıklamadan önce mesajı yapay zekâya yapıştırın ve sorun: “Bu dolandırıcılık mı? İşaretlerini say.”\n⏰ Acele ettiren dil\n🔗 Resmî olmayan bağlantı\n💳 Ödeme, şifre ya da kod isteği\n\nUnutmayın: Karayolları SMS ile borç bildirmez, kargo firması adresinizi bağlantıyla istemez. Şüphede firmanın kendi uygulamasından bakın.\n\nHazır kontrol komutu için yorumlara KONTROL yaz 📩\nAilene ve çalışanlarına gönder, kendileri de bilsin 📤\n\n#dolandırıcılık #sahtesms #kargo #siberguvenlik #yapayzeka #chatgpt #gemini #güvenlik #alfalen",
+   "medya": [
+    "dolandirici-mesaj.mp4"
+   ],
+   "kapak": "kapak.jpg",
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
+  },
+  {
    "id": "p05-otel",
    "zaman": "2027-01-07T20:30:00+03:00",
    "tur": "reels",
