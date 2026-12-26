@@ -4,6 +4,15 @@
 
 ---
 
+## Aşama 48 – Açıklamalarda “takip et ve yorumlara X yaz” (27.12.2026)
+**İstek:** Cem örnek Reels gönderdi (öğrenmem için). Örnekte “🎁 Takip et ve EDİTÖR yaz, sana göndereyim” açıklaması 1.705 beğeniye karşı 6.050 yorum almış: hediye + takip koşulu yorumu ve takibi birlikte artırıyor.
+
+**Yapılanlar:** Bekleyen 43 gönderinin açıklamasındaki “yorumlara X yaz” çağrısı “takip et ve yorumlara X yaz” oldu (satır başındaysa “🎁 Takip et…”; “yazın” diyen resmî metinlerde “takip edin”). Yorum eşleştirme (YORUMLARA X YAZ) etkilenmez. Öğrenilenler CLAUDE.md'ye yazıldı.
+
+**Değişen dosyalar:** app/ig-plan.json, GELISTIRME_GUNLUGU.md, CLAUDE.md.
+
+---
+
 ## Aşama 47 – Yapay Zekâ Dersi 5: Dolandırıcı mesajı yapay zekâya sor + KONTROL kuralı (26.12.2026)
 **İstek:** Cem: daha çok ders videosu ve Reels; kaliteli olsun, gönderdiği örneklerden öğrenilsin, farklı tarzlar denensin.
 
