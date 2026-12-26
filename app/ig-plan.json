@@ -212,6 +212,21 @@
    "bildir": true
   },
   {
+   "id": "p33-ayar",
+   "zaman": "2027-01-10T20:30:00+03:00",
+   "tur": "carousel",
+   "baslik": "Google’da görünmek için 12 site ayarı",
+   "aciklama": "Siten var ama Google’da hak ettiği yerde değil mi? 🔍 Çoğu zaman sebep birkaç site ayarı.\n\nKendi yönettiğimiz sitelerde Search Console raporlarını tek tek inceleyip 12 ayarı çıkardık:\n\n1. Search Console’a alan adı mülkü olarak ekle\n2. Site haritasını gönder\n3. Site haritasında yalnız açılan sayfalar olsun\n4. robots.txt’yi kontrol et\n5. noindex’i yalnız bilerek kullan\n6. Site tek adreste açılsın\n7. Silinen sayfayı doğru kapat\n8. Boş sayfa yayınlama\n9. HTTPS ve hız raporları temiz olsun\n10. Her sayfaya ayrı başlık ve açıklama\n11. Yapılandırılmış veri ekle\n12. Yeni sayfayı Google’a bildir\n\nHepsinin adım adım anlatımı için yorumlara AYAR yaz, rehberi DM’den gönderelim 📩\n\n#google #googleharitalar #googleişletmeprofili #seo #searchconsole #antalya #işletme #kobi #webtasarım #websitesi #dijitalpazarlama #alfalen",
+   "medya": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+   ],
+   "bildir": true
+  },
+  {
    "id": "p07-vitrin-dis",
    "zaman": "2027-01-11T20:30:00+03:00",
    "tur": "carousel",

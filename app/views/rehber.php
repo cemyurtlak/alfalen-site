@@ -16,6 +16,7 @@ const REHBERLER = [
   'yasal-metinler' => ['Web sitenizde olması gereken yasal metinler', 'KVKK aydınlatma metni, form onayları, çerez tercihi, mesafeli satış metinleri, ticari ileti onayı ve iletişim bilgileri için kısa kontrol listesi.'],
   'google-da-cikmiyor' => ['Siteniz Google’da neden çıkmıyor? 8 sebep', 'Web siteniz var ama Google’da bulunmuyor mu? 1 dakikalık test ve sitenin aramalarda görünmemesinin en sık 8 sebebi.'],
   'yapay-zeka-komutlari' => ['İşletmeler için 10 hazır yapay zekâ komutu', 'Yorum cevabı, hizmet açıklaması, menü çevirisi, hızlı yanıtlar, teklif e-postası ve daha fazlası için kopyalayıp kullanabileceğiniz 10 komut.'],
+  'google-ayarlari' => ['Google aramalarında görünmek için 12 site ayarı', 'Search Console kurulumu, site haritası, robots.txt, noindex, yönlendirmeler, soft 404, yapılandırılmış veri ve dizine ekleme isteği: Google’da görünmek için kontrol etmeniz gereken 12 ayar.'],
   'direkt-rezervasyon' => ['Otelde komisyonsuz doğrudan rezervasyonu artırmanın 6 yolu', 'Sizi zaten bulan misafirin rezervasyonu platform yerine doğrudan sizden yapması için web sitesi, Google, dil ve gece gelen sorular üzerine 6 adım.'],
 ];
 

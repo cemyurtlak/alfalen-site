@@ -162,3 +162,27 @@ function rehber_direkt_rezervasyon(): string {
     . '<p><a href="/ornek/lavanta-koy-otel" target="_blank" rel="noopener">Lavanta Koy Otel örnek sitesi</a> · <a href="/web-sitesi/otel">Oteller için web sitesi</a></p>'
   );
 }
+
+/* ---------- Google aramalarında görünmek için site ayarları (Aşama 34) ---------- */
+function rehber_google_ayarlari(): string {
+  return rehber_blok(
+    '<p>Google’da görünmenin teknik tarafı tek bir yerden yönetilir: Google Search Console. Google’ın kendi aracıdır, kurulumu yarım saat sürer ve sitenizin Google gözünden nasıl göründüğünü gösterir. Aşağıdaki 12 ayarı, kendi yaptığımız ve yönettiğimiz sitelerde Search Console raporlarını tek tek inceleyerek derledik.</p>'
+    . rehber_adimlar([
+      ['Search Console’a “Alan adı” mülkü olarak ekleyin', 'URL ön eki yerine Alan adı seçeneğini kullanın; www’lu, www’suz, http, https ve alt alan adları tek raporda toplanır. Doğrulama, alan adınızın DNS ayarlarına eklenen bir TXT kaydıyla yapılır. Bu kaydı sonradan silmeyin, silerseniz erişiminiz düşer.'],
+      ['Site haritasını gönderin', 'Site haritası (genellikle alanadiniz.com/sitemap.xml) Google’a hangi sayfaların var olduğunu söyler. Search Console’da Site Haritaları bölümüne ekleyin; durum “Başarılı” olmalı ve bulunan sayfa sayısı sitenizdeki gerçek sayfa sayısına yakın olmalı.'],
+      ['Site haritasında yalnızca açılan sayfalar olsun', 'Yönlenen, bulunamayan ya da arama motorlarına kapatılmış sayfalar site haritasında yer almamalı. Google bu çelişkiyi “site haritasındaki sayfaların dizine eklenmesi engellendi” uyarısıyla bildirir.'],
+      ['robots.txt dosyasını kontrol edin', 'alanadiniz.com/robots.txt adresini açın. Yönetim paneli gibi bölümleri kapatmak doğru, ama tüm siteyi kapatan bir satır olmamalı. Dosyanın sonuna site haritasının adresini yazmak Google’ın işini kolaylaştırır.'],
+      ['“noindex” etiketini yalnızca bilerek kullanın', 'Yapım aşamasında açılan “arama motorlarına kapat” ayarı yayından sonra unutulursa site hiç çıkmaz. KVKK, teşekkür ya da deneme sayfaları gibi bilerek gizlediğiniz sayfalar için raporda “doğrulama başarısız” görünmesi ise sorun değildir.'],
+      ['Siteniz tek bir adreste açılsın', 'http ile https, www’lu ile www’suz adresler tek bir adrese kalıcı (301) yönlenmeli. Her sayfa da “standart” (canonical) etiketiyle kendi asıl adresini göstermeli. Aksi hâlde Google aynı sayfanın birkaç kopyasını görür ve hangisini göstereceğine kendisi karar verir.'],
+      ['Kaldırdığınız sayfaları doğru kapatın', 'Taşınan sayfayı yeni karşılığına 301 ile yönlendirin. Tamamen kalkan sayfa (satılan ürün, biten kampanya) “bulunamadı” (404) ya da “kaldırıldı” (410) yanıtı vermeli. Hepsini ana sayfaya yönlendirmek kolay görünür ama Google bunu “soft 404” sayar.'],
+      ['Boş sayfa yayınlamayın', 'İçeriği olmayan ama normal açılan sayfalar (stokta ürün kalmayan liste, bilgisi girilmemiş ilan) raporda “Soft 404” olarak çıkar. Bu sayfalar ya doldurulmalı ya da kapatılmalı.'],
+      ['HTTPS ve hız raporları temiz olsun', 'HTTPS raporunda “HTTPS olmayan URL” sayısı sıfır olmalı. Önemli Web Verileri raporu, sitenizin gerçek ziyaretçilerin telefonunda ne kadar hızlı açıldığını gösterir; “Yavaş” görünen sayfalar sıralamada geride kalır.'],
+      ['Her sayfanın kendi başlığı ve açıklaması olsun', 'Arama sonucunda görünen mavi başlık ve altındaki iki satır, sayfanın başlık ve açıklama etiketlerinden gelir. Her sayfaya ne anlattığını söyleyen ayrı bir başlık ve açıklama yazın.'],
+      ['Yapılandırılmış veri ekleyin', 'İşletme bilgileri (adres, telefon, çalışma saatleri), sık sorulan sorular, etkinlikler ve ürünler, Google’ın anlayacağı özel bir formatla sayfaya eklenebilir. Search Console’daki Geliştirmeler bölümü eksik alanları gösterir; uyarı gelirse eksik alanı tamamlayıp “Düzeltmeyi doğrula” deyin.'],
+      ['Yeni sayfa ekleyince Google’a haber verin', 'Üstteki arama kutusuna sayfanın adresini yazın ve “Dizine eklenmesini iste” düğmesine basın. Günlük bir sınır vardır, önemli sayfaları seçin. Siteniz birden fazla dildeyse diller hreflang etiketiyle birbirine bağlanmalı.'],
+    ])
+    . rehber_kutu('Raporda korkutan ama çoğu zaman normal olanlar', '“Keşfedildi, şu anda dizine eklenmiş değil” yeni sayfalarda normaldir, Google sırayla tarar. “Yönlendirmeli sayfa” çoğunlukla http ve www yönlendirmeleridir. “Doğru standart etikete sahip alternatif sayfa” ise Google’ın kopyayı değil asıl sayfayı seçtiğini gösterir. Bunlar için bir şey yapmanız gerekmez.')
+    . rehber_kutu('Ayda bir 5 dakika', 'Search Console’un e-posta bildirimlerini açık tutun ve ayda bir Güvenlik Sorunları ile Manuel İşlemler bölümlerine bakın; ikisinde de “sorun algılanmadı” yazmalı. Sağ üstteki zil simgesindeki iletileri okuyun.')
+    . '<p>Bu ayarlar bizim yaptığımız sitelerde kurulumun parçasıdır. Sitenizin Search Console raporlarına birlikte bakmamızı isterseniz WhatsApp’tan yazın.</p><p><a href="/rehber/google-da-cikmiyor">Siteniz Google’da neden çıkmıyor? 8 sebep</a> · <a href="/rehber/google">Google’da “yakınımdaki” aramalarında öne çıkmak</a></p>'
+  );
+}

@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 34 – Yeni rehber: Google aramalarında görünmek için 12 site ayarı + AYAR carousel'i (26.12.2026)
+**İstek:** Cem: Search Console'da öğrendiklerimizle rehbere Google aramalarında görünmek için gereken site ayarlarını anlatan bir sayfa eklensin; Instagram'da "yorumlara yaz, gönderelim" diye paylaşılsın.
+
+**Yapılanlar:**
+- Yeni rehber `/rehber/google-ayarlari` (`rehber_google_ayarlari()` rehber2.php'de, REHBERLER'e eklendi, SITE_HARITASI'nda, 7 dilli — 33 metin 6 dile çevrildi, denetim aracı 0 eksik). İçerik 6 sitenin Search Console denetiminden çıkarıldı: alan adı mülkü + TXT kaydı, site haritası, site haritasında yalnız açılan sayfalar, robots.txt, noindex, tek adres (301 + canonical), kaldırılan sayfalar (301 / 404 / 410, ana sayfaya toplu yönlendirme soft 404 sayılır), boş sayfa (soft 404), HTTPS ve Önemli Web Verileri, başlık/açıklama, yapılandırılmış veri ("Düzeltmeyi doğrula"), dizine ekleme isteği + hreflang; "raporda normal olanlar" ve "ayda bir 5 dakika" kutuları.
+- Instagram kuralı AYAR (AYAR / AYARLAR) → DM ile rehber bağlantısı (utm_campaign=ayar).
+- Carousel p33-ayar (5 görsel, 10.01.2027 20:30) ig-plan.json'a eklendi; görseller Claude outputs/instagram/plan/p33-ayar, sunucuya /yonetim/instagram'dan zip ile yüklendi.
+
+**Değişen dosyalar:** app/views/rehber2.php, app/views/rehber.php, app/views/pages.php, app/locales/{en,ru,de,es,fr,ar}.json, app/ig-kurallar.json, app/ig-plan.json, GELISTIRME_GUNLUGU.md.
+
+**Test:** Yerelde /rehber/google-ayarlari ve /en/rehber/google-ayarlari 200, rehber listesinde ve site haritasında 7 dilde var, php -l temiz, çeviri denetimi 6 dilde 0 eksik. Canlı kontrol ve Search Console dizine ekleme isteği yayından sonra.
+
+---
+
 ## Aşama 33 – Chrome ile paylaşılacak 4 eski gönderi API takvimine taşındı (25.12.2026)
 **İstek:** Cem: "API ile otomatik paylaşım kurmadık mı, Balkar gönderisi neden paylaşılamadı?"
 
@@ -120,6 +134,8 @@
 **Değişen dosyalar:** app/views/rehber.php, app/views/rehber2.php (yeni), app/views/pages.php, app/bootstrap.php, app/lib/instagram.php, app/lib/igotomat.php (yeni), app/ig-kurallar.json, app/ig-plan.json (yeni), app/router.php, app/views/admin.php, app/cron.php, app/locales/{en,ru,de,es,fr,ar}.json, .gitignore, CLAUDE.md, GELISTIRME_GUNLUGU.md
 
 **Test durumu:** Çeviri denetimi 6 dilde 0 eksik; yerelde 8 yeni rehber 200, `/en/rehber/alan-adi` 200, site haritasında 84 rehber adresi; PHP sözdizimi temiz; anahtar kelime eşleşmeleri denendi; yönetim takvimi 32 gönderiyle üretiliyor.
+
+**Search Console (25–26.12):** 4 yeni rehberin durumu — /rehber/google-da-cikmiyor ve /rehber/direkt-rezervasyon dizinde; /rehber/yasal-metinler (25.12) ve /rehber/yapay-zeka-komutlari (26.12) için "Dizine eklenmesini iste" gönderildi (günlük kota yüzünden iki güne yayıldı).
 
 ---
 
