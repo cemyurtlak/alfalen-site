@@ -195,6 +195,21 @@
       ]
     },
     {
+      "ad": "ÇEVİR",
+      "kelimeler": [
+        "ÇEVİR",
+        "CEVIR",
+        "ÇEVİRİ",
+        "CEVIRI"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nMenünü ya da oda açıklamanı 5 dile çevirmek için hazır komut burada; metnini yapıştırman yeterli 👇\n{site}/rehber/komut-olusturucu?gorev=ceviri&utm_source=instagram&utm_medium=dm&utm_campaign=cevir\n\nChatGPT, Gemini ya da Claude'un ücretsiz sürümüne yapıştırıp kullanabilirsin. Takıldığın yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Komut DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
       "ad": "REHBER",
       "kelimeler": [
         "REHBER",

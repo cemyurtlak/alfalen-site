@@ -1025,5 +1025,9 @@
  "Bilmeniz gereken": "Conviene saber",
  "Ücretsiz planların sınırları zamanla değişebilir; kaydolmadan önce aracın fiyat sayfasına bir göz atın. Müşteri e-posta listesine yalnızca izin veren kişileri ekleyin.": "Los límites de los planes gratuitos pueden cambiar; revise la página de precios antes de registrarse. Añada a su lista de correo solo a clientes que hayan dado permiso.",
  "Cal.com ve tawk.to’yu web sitenize eklemek birkaç dakikalık iştir. Bizim yaptığımız sitelerde randevu ve canlı destek, kurulumun parçasıdır.": "Añadir Cal.com y tawk.to a su web lleva unos minutos. En las webs que hacemos, las citas y el chat en vivo forman parte de la configuración.",
- "Yapay zekâ komut oluşturucu": "Generador de prompts de IA"
+ "Yapay zekâ komut oluşturucu": "Generador de prompts de IA",
+ "Menü / oda açıklaması çevirisi (5 dil)": "Traducción de menú / descripción de habitación (5 idiomas)",
+ "Çevrilecek metin (menü, oda açıklaması…)": "Texto a traducir (menú, descripción de habitación…)",
+ "Menü ve oda açıklaması çevirisi": "Traducir menús y descripciones de habitaciones",
+ "“Ne yazdırmak istiyorsunuz?” listesinden çeviriyi seçin, menünüzü ya da oda açıklamanızı yapıştırın. Komut yapay zekâya dört şeyi söyler: turistik çevirmen rolü; yemek ve yer adlarını Türkçe bırakıp altına ne olduğunu açıklaması; içindekileri (kuruyemiş, süt, gluten, acı, et türü) belirtmesi; sonunda her çeviriyi tekrar Türkçeye çevirip anlamı kayan yerleri işaretlemesi.": "Elija la traducción en la lista «¿Qué quiere que escriba?» y pegue su menú o la descripción de la habitación. El prompt le dice a la IA cuatro cosas: el rol de traductor turístico; mantener los nombres de platos y lugares en turco y explicar debajo qué son; indicar ingredientes (frutos secos, lácteos, gluten, picante, tipo de carne); y al final traducir cada versión de nuevo al turco y marcar dónde cambió el sentido."
 }

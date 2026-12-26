@@ -1025,5 +1025,9 @@
  "Bilmeniz gereken": "Good to know",
  "Ücretsiz planların sınırları zamanla değişebilir; kaydolmadan önce aracın fiyat sayfasına bir göz atın. Müşteri e-posta listesine yalnızca izin veren kişileri ekleyin.": "Free plan limits can change over time; check the tool’s pricing page before signing up. Only add people who have given permission to your customer email list.",
  "Cal.com ve tawk.to’yu web sitenize eklemek birkaç dakikalık iştir. Bizim yaptığımız sitelerde randevu ve canlı destek, kurulumun parçasıdır.": "Adding Cal.com and tawk.to to your website takes a few minutes. On the websites we build, appointments and live chat are part of the setup.",
- "Yapay zekâ komut oluşturucu": "AI prompt builder"
+ "Yapay zekâ komut oluşturucu": "AI prompt builder",
+ "Menü / oda açıklaması çevirisi (5 dil)": "Menu / room description translation (5 languages)",
+ "Çevrilecek metin (menü, oda açıklaması…)": "Text to translate (menu, room description…)",
+ "Menü ve oda açıklaması çevirisi": "Translating menus and room descriptions",
+ "“Ne yazdırmak istiyorsunuz?” listesinden çeviriyi seçin, menünüzü ya da oda açıklamanızı yapıştırın. Komut yapay zekâya dört şeyi söyler: turistik çevirmen rolü; yemek ve yer adlarını Türkçe bırakıp altına ne olduğunu açıklaması; içindekileri (kuruyemiş, süt, gluten, acı, et türü) belirtmesi; sonunda her çeviriyi tekrar Türkçeye çevirip anlamı kayan yerleri işaretlemesi.": "Choose translation from the “What do you want written?” list and paste your menu or room description. The prompt tells the AI four things: take the role of a tourism translator; keep dish and place names in Turkish and explain below what they are; list what is inside (nuts, dairy, gluten, spicy, type of meat); and at the end translate each version back into Turkish and mark where the meaning shifted."
 }

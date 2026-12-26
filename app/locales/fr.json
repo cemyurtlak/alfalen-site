@@ -1025,5 +1025,9 @@
  "Bilmeniz gereken": "Bon à savoir",
  "Ücretsiz planların sınırları zamanla değişebilir; kaydolmadan önce aracın fiyat sayfasına bir göz atın. Müşteri e-posta listesine yalnızca izin veren kişileri ekleyin.": "Les limites des offres gratuites peuvent évoluer ; consultez la page tarifs avant de vous inscrire. N’ajoutez à votre liste e-mail que des clients qui ont donné leur accord.",
  "Cal.com ve tawk.to’yu web sitenize eklemek birkaç dakikalık iştir. Bizim yaptığımız sitelerde randevu ve canlı destek, kurulumun parçasıdır.": "Ajouter Cal.com et tawk.to à votre site prend quelques minutes. Sur les sites que nous réalisons, rendez-vous et chat en direct font partie de la mise en place.",
- "Yapay zekâ komut oluşturucu": "Générateur de prompts IA"
+ "Yapay zekâ komut oluşturucu": "Générateur de prompts IA",
+ "Menü / oda açıklaması çevirisi (5 dil)": "Traduction de menu / description de chambre (5 langues)",
+ "Çevrilecek metin (menü, oda açıklaması…)": "Texte à traduire (menu, description de chambre…)",
+ "Menü ve oda açıklaması çevirisi": "Traduire menus et descriptions de chambres",
+ "“Ne yazdırmak istiyorsunuz?” listesinden çeviriyi seçin, menünüzü ya da oda açıklamanızı yapıştırın. Komut yapay zekâya dört şeyi söyler: turistik çevirmen rolü; yemek ve yer adlarını Türkçe bırakıp altına ne olduğunu açıklaması; içindekileri (kuruyemiş, süt, gluten, acı, et türü) belirtmesi; sonunda her çeviriyi tekrar Türkçeye çevirip anlamı kayan yerleri işaretlemesi.": "Choisissez la traduction dans la liste « Que voulez-vous faire écrire ? » et collez votre menu ou la description de chambre. Le prompt indique quatre choses à l’IA : le rôle de traducteur pour le tourisme ; garder les noms de plats et de lieux en turc et expliquer dessous ce que c’est ; indiquer la composition (fruits à coque, lait, gluten, épicé, type de viande) ; enfin retraduire chaque version en turc et signaler les glissements de sens."
 }

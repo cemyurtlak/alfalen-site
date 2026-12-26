@@ -1025,5 +1025,9 @@
  "Bilmeniz gereken": "Gut zu wissen",
  "Ücretsiz planların sınırları zamanla değişebilir; kaydolmadan önce aracın fiyat sayfasına bir göz atın. Müşteri e-posta listesine yalnızca izin veren kişileri ekleyin.": "Die Grenzen kostenloser Pläne können sich ändern; prüfen Sie vor der Anmeldung die Preisseite. Nehmen Sie nur Kunden mit Einwilligung in Ihre E-Mail-Liste auf.",
  "Cal.com ve tawk.to’yu web sitenize eklemek birkaç dakikalık iştir. Bizim yaptığımız sitelerde randevu ve canlı destek, kurulumun parçasıdır.": "Cal.com und tawk.to auf Ihrer Website einzubinden dauert wenige Minuten. Bei den Websites, die wir bauen, gehören Terminbuchung und Live-Chat zur Einrichtung.",
- "Yapay zekâ komut oluşturucu": "KI-Prompt-Generator"
+ "Yapay zekâ komut oluşturucu": "KI-Prompt-Generator",
+ "Menü / oda açıklaması çevirisi (5 dil)": "Übersetzung von Speisekarte / Zimmerbeschreibung (5 Sprachen)",
+ "Çevrilecek metin (menü, oda açıklaması…)": "Zu übersetzender Text (Speisekarte, Zimmerbeschreibung…)",
+ "Menü ve oda açıklaması çevirisi": "Speisekarten und Zimmerbeschreibungen übersetzen",
+ "“Ne yazdırmak istiyorsunuz?” listesinden çeviriyi seçin, menünüzü ya da oda açıklamanızı yapıştırın. Komut yapay zekâya dört şeyi söyler: turistik çevirmen rolü; yemek ve yer adlarını Türkçe bırakıp altına ne olduğunu açıklaması; içindekileri (kuruyemiş, süt, gluten, acı, et türü) belirtmesi; sonunda her çeviriyi tekrar Türkçeye çevirip anlamı kayan yerleri işaretlemesi.": "Wählen Sie in der Liste „Was möchten Sie schreiben lassen?“ die Übersetzung und fügen Sie Ihre Speisekarte oder Zimmerbeschreibung ein. Der Prompt sagt der KI vier Dinge: Rolle eines Tourismus-Übersetzers; Gerichte und Ortsnamen auf Türkisch lassen und darunter erklären; Zutaten angeben (Nüsse, Milch, Gluten, scharf, Fleischart); am Ende jede Fassung ins Türkische zurückübersetzen und Sinnverschiebungen markieren."
 }

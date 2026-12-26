@@ -251,6 +251,18 @@
    "bildir": true
   },
   {
+   "id": "d03-cevir",
+   "zaman": "2027-01-11T13:00:00+03:00",
+   "tur": "reels",
+   "baslik": "Reels · Yapay Zekâ Dersi 3: Menünü 5 dile doğru çevir",
+   "aciklama": "“Adana Status”, “Garbage Kebab”… Menü sözlükle çevrilince turist ne yediğini anlamıyor. 🤔\n\nYapay zekâyla doğru çevirinin 4 adımı:\n1️⃣ Rol verin: “Sen turistik bir restoranın menü çevirmenisin.”\n2️⃣ Yemek adını çevirtmeyin: Adı Türkçe kalsın, altına ne olduğu yazılsın.\n3️⃣ İçindekileri ekletin: kuruyemiş, acı, et türü.\n4️⃣ Kontrol ettirin: “Bunu tekrar Türkçeye çevir” deyin; anlam kaydıysa hemen görürsünüz.\n\nOtellerde oda açıklaması ve tanıtım metni için de aynı yöntem çalışır. ChatGPT, Gemini ya da Claude'un ücretsiz sürümleri yeterli.\n\nHazır çeviri komutu için yorumlara ÇEVİR yaz 📩\nKaydet, lazım olacak 📌\n\n#yapayzeka #chatgpt #restoran #otel #menü #turizm #antalya #işletme #alfalen",
+   "medya": [
+    "menu-cevir.mp4"
+   ],
+   "kapak": "kapak.jpg",
+   "bildir": true
+  },
+  {
    "id": "p07-vitrin-dis",
    "zaman": "2027-01-11T20:30:00+03:00",
    "tur": "carousel",

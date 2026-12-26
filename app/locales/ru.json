@@ -1025,5 +1025,9 @@
  "Bilmeniz gereken": "Полезно знать",
  "Ücretsiz planların sınırları zamanla değişebilir; kaydolmadan önce aracın fiyat sayfasına bir göz atın. Müşteri e-posta listesine yalnızca izin veren kişileri ekleyin.": "Лимиты бесплатных тарифов со временем меняются; перед регистрацией загляните на страницу цен. Добавляйте в список рассылки только тех клиентов, кто дал согласие.",
  "Cal.com ve tawk.to’yu web sitenize eklemek birkaç dakikalık iştir. Bizim yaptığımız sitelerde randevu ve canlı destek, kurulumun parçasıdır.": "Добавить Cal.com и tawk.to на сайт — дело нескольких минут. На сайтах, которые мы делаем, запись и онлайн-чат входят в настройку.",
- "Yapay zekâ komut oluşturucu": "Конструктор промптов для ИИ"
+ "Yapay zekâ komut oluşturucu": "Конструктор промптов для ИИ",
+ "Menü / oda açıklaması çevirisi (5 dil)": "Перевод меню / описания номера (5 языков)",
+ "Çevrilecek metin (menü, oda açıklaması…)": "Текст для перевода (меню, описание номера…)",
+ "Menü ve oda açıklaması çevirisi": "Перевод меню и описаний номеров",
+ "“Ne yazdırmak istiyorsunuz?” listesinden çeviriyi seçin, menünüzü ya da oda açıklamanızı yapıştırın. Komut yapay zekâya dört şeyi söyler: turistik çevirmen rolü; yemek ve yer adlarını Türkçe bırakıp altına ne olduğunu açıklaması; içindekileri (kuruyemiş, süt, gluten, acı, et türü) belirtmesi; sonunda her çeviriyi tekrar Türkçeye çevirip anlamı kayan yerleri işaretlemesi.": "Выберите перевод в списке «Что вы хотите написать?» и вставьте меню или описание номера. Промпт сообщает ИИ четыре вещи: роль переводчика для туризма; названия блюд и мест оставить на турецком и пояснить ниже, что это; указать состав (орехи, молочное, глютен, острота, вид мяса); в конце перевести каждую версию обратно на турецкий и отметить, где смысл исказился."
 }

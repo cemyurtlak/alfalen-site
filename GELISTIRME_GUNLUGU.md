@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 40 – Yapay Zekâ Dersi 3 (menüyü 5 dile çevir) + komut oluşturucuya çeviri görevi + ÇEVİR kuralı (26.12.2026)
+**İstek:** Cem Ders 3'ü ve serinin devamını onay beklemeden yapmamı istedi (“Onay sormana gerek yok hepsini yap”).
+
+**Yapılanlar:**
+- Komut oluşturucuya yeni görev “Menü / oda açıklaması çevirisi (5 dil)”: rol (turistik çevirmen), yemek/oda/yer adları Türkçe kalır + kısa açıklama, içindekiler (kuruyemiş, süt, gluten, acı, et türü), sonunda geri çeviri ile kontrol. Bu görevde ton/uzunluk gizlenir, bilgi alanı “Çevrilecek metin” olur. Adres parametresi: `?gorev=ceviri` (ve `?tur=`) seçimi önceden yapar. Sayfaya “Menü ve oda açıklaması çevirisi” kutusu eklendi; 4 yeni metin 6 dilde.
+- Instagram ÇEVİR kuralı (ÇEVİR/CEVIR/ÇEVİRİ/CEVIRI) → `/rehber/komut-olusturucu?gorev=ceviri` DM'i.
+- Reels d03-cevir (11.01.2027 13:00): sözlük çevirisi menü (Adana Status, Garbage Kebab, Ezo the Bride Soup) → 1/4…4/4 adımlar, “Çöp Şiş” kartı adım adım doluyor (açıklama, içindekiler çipleri, geri çeviri + “Anlam aynı”) → aynı satır 5 dilde (EN, DE, RU, AR, FR) + ücretsiz ChatGPT/Gemini/Claude → yorum kutusuna ÇEVİR. ElevenLabs 37,5 sn + kapanış. Arapça için konteynere Noto yazı tipleri kuruldu.
+
+**Değişen dosyalar:** app/views/rehber2.php, app/locales/{en,ru,de,es,fr,ar}.json, app/ig-kurallar.json, app/ig-plan.json, GELISTIRME_GUNLUGU.md, CLAUDE.md (video: Claude outputs/instagram/plan/d03-cevir).
+
+**Test:** Yerelde TR ve DE sayfasında `?gorev=ceviri` komutu doğru üretiliyor, ton/uzunluk gizli; çeviri denetimi 0 eksik; video 8 kare incelendi (taşma düzeltildi).
+
+---
+
 ## Aşama 39 – Yapay Zekâ Dersi 2 (ücretsiz 5 araç) + rehber /rehber/ucretsiz-araclar + ARAÇ kuralı (26.12.2026)
 **İstek:** Cem: içeriklerde hiçbir zaman ücretli araç önerilmesin, insanlar çok iş gören ücretsiz araçlar istiyor. Ders 2 metni (yalnızca ücretsiz araçlar) onaylandı.
 

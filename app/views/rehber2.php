@@ -203,11 +203,12 @@ function rehber_komut_olusturucu(): string {
         'kampanya' => ['pazarlama uzmanı', 'kampanyamız için üç duyuru metni yaz: site şeridi için 1 cümle, Instagram hikâyesi için 2 cümle, SMS için 1 cümle', 'Üç ayrı başlık altında; son tarihi açıkça yaz'],
         'eposta' => ['profesyonel bir yazışma asistanı', 'müşteriye gönderilecek bir e-posta yaz', 'Konu satırı, selamlama, kısa gövde ve net bir sonraki adım'],
         'sss' => ['web sitesi içerik editörü', 'web sitemiz için 10 sık sorulan soru ve kısa cevaplarını yaz', 'Soru kalın, cevap 1–2 cümle'],
+        'ceviri' => ['turistik işletmelerin menü ve tanıtım metinlerini çeviren bir çevirmen', 'aşağıdaki metni İngilizce, Almanca, Rusça, Arapça ve Fransızcaya çevir', 'Her dil ayrı başlık altında. Yemek, oda ve yer adlarını çevirme, Türkçe bırak; altına ne olduğunu bir kısa cümleyle yaz. Yemeklerde içindekileri belirt: fıstık/kuruyemiş, süt, gluten, acı, et türü (kuzu, dana, tavuk…). Sonunda her çeviriyi tekrar Türkçeye çevir ve anlamı kayan yerleri işaretle'],
       ],
       'tur' => ['otel' => 'otel / pansiyon', 'restoran' => 'restoran / kafe', 'klinik' => 'sağlık kliniği', 'guzellik' => 'güzellik salonu', 'emlak' => 'emlak ofisi', 'spor' => 'spor / pilates stüdyosu', 'magaza' => 'mağaza', 'diger' => 'işletme'],
       'ton' => ['samimi' => 'samimi ve sıcak; “siz” diye hitap et', 'kurumsal' => 'kurumsal ve güven veren', 'kisa' => 'kısa, net ve süssüz'],
       'uzun' => ['kisa' => 'yaklaşık 50 kelime', 'orta' => 'yaklaşık 120 kelime', 'uzun' => 'yaklaşık 250 kelime'],
-      'l' => ['Sen %s olarak çalışıyorsun.', 'Görev: %s.', 'İşletme: %s.', 'Bilmen gerekenler: %s', '[fiyat, çalışma saatleri, adres, kampanya gibi önemli bilgileri buraya yazın]', 'Biçim: %s.', 'Ton: %s. Uzunluk: %s.', 'Kurallar: Bilmediğin bilgiyi uydurma, köşeli parantezle boşluk bırak. Abartılı ifade ve emoji yığını kullanma. Kişisel müşteri bilgisi isteme.', 'Yazmaya başlamadan önce eksik bir bilgi varsa bana en fazla 2 soru sor.', 'Türkçe yaz.', '[işletme adı ve şehir]', 'Yorum metni: %s', '[yorumu buraya yapıştırın]'],
+      'l' => ['Sen %s olarak çalışıyorsun.', 'Görev: %s.', 'İşletme: %s.', 'Bilmen gerekenler: %s', '[fiyat, çalışma saatleri, adres, kampanya gibi önemli bilgileri buraya yazın]', 'Biçim: %s.', 'Ton: %s. Uzunluk: %s.', 'Kurallar: Bilmediğin bilgiyi uydurma, köşeli parantezle boşluk bırak. Abartılı ifade ve emoji yığını kullanma. Kişisel müşteri bilgisi isteme.', 'Yazmaya başlamadan önce eksik bir bilgi varsa bana en fazla 2 soru sor.', 'Türkçe yaz.', '[işletme adı ve şehir]', 'Yorum metni: %s', '[yorumu buraya yapıştırın]', 'Çevrilecek metin: %s', '[menünüzü ya da oda açıklamanızı buraya yapıştırın]'],
     ],
     'en' => [
       'gorev' => [
@@ -218,11 +219,12 @@ function rehber_komut_olusturucu(): string {
         'kampanya' => ['a marketing specialist', 'write three announcements for our campaign: 1 sentence for the website banner, 2 sentences for an Instagram story, 1 sentence for an SMS', 'Under three separate headings; state the end date clearly'],
         'eposta' => ['a professional correspondence assistant', 'write an email to a customer', 'Subject line, greeting, short body and a clear next step'],
         'sss' => ['a website content editor', 'write 10 frequently asked questions with short answers for our website', 'Question in bold, answer in 1–2 sentences'],
+        'ceviri' => ['a menu and promotional-text translator for tourism businesses', 'translate the text below into English, German, Russian, Arabic and French', 'Each language under its own heading. Do not translate dish, room or place names; keep them in Turkish and add one short sentence explaining what they are. For dishes, list what is inside: nuts, dairy, gluten, spicy, type of meat (lamb, beef, chicken…). At the end, translate each version back into Turkish and mark any place where the meaning shifted'],
       ],
       'tur' => ['otel' => 'hotel / guesthouse', 'restoran' => 'restaurant / café', 'klinik' => 'health clinic', 'guzellik' => 'beauty salon', 'emlak' => 'real estate office', 'spor' => 'gym / pilates studio', 'magaza' => 'shop', 'diger' => 'business'],
       'ton' => ['samimi' => 'friendly and warm', 'kurumsal' => 'professional and trustworthy', 'kisa' => 'short, clear and plain'],
       'uzun' => ['kisa' => 'about 50 words', 'orta' => 'about 120 words', 'uzun' => 'about 250 words'],
-      'l' => ['You are working as %s.', 'Task: %s.', 'Business: %s.', 'What you need to know: %s', '[write key details here: prices, opening hours, address, offers]', 'Format: %s.', 'Tone: %s. Length: %s.', 'Rules: Do not make up information you do not know; leave a gap in square brackets. Avoid exaggeration and piles of emojis. Do not ask for personal customer data.', 'If any information is missing, ask me at most 2 questions before you start writing.', 'Write the answer in %s.', '[business name and city]', 'Review text: %s', '[paste the review here]'],
+      'l' => ['You are working as %s.', 'Task: %s.', 'Business: %s.', 'What you need to know: %s', '[write key details here: prices, opening hours, address, offers]', 'Format: %s.', 'Tone: %s. Length: %s.', 'Rules: Do not make up information you do not know; leave a gap in square brackets. Avoid exaggeration and piles of emojis. Do not ask for personal customer data.', 'If any information is missing, ask me at most 2 questions before you start writing.', 'Write the answer in %s.', '[business name and city]', 'Review text: %s', '[paste the review here]', 'Text to translate: %s', '[paste your menu or room description here]'],
     ],
   ];
   $dilAd = ['en' => 'English', 'ru' => 'Russian', 'de' => 'German', 'es' => 'Spanish', 'fr' => 'French', 'ar' => 'Arabic'];
@@ -230,19 +232,20 @@ function rehber_komut_olusturucu(): string {
   $sec = fn($ad, $ops) => '<label class="ko-alan"><span>' . esc($ad[0]) . '</span><select id="ko-' . $ad[1] . '">' . implode('', array_map(fn($k, $v) => '<option value="' . $k . '">' . esc($v) . '</option>', array_keys($ops), $ops)) . '</select></label>';
   $form = '<div class="ko">'
     . $sec(['İşletme türü', 'tur'], ['otel' => 'Otel / pansiyon', 'restoran' => 'Restoran / kafe', 'klinik' => 'Sağlık kliniği', 'guzellik' => 'Güzellik salonu', 'emlak' => 'Emlak ofisi', 'spor' => 'Spor / pilates stüdyosu', 'magaza' => 'Mağaza', 'diger' => 'Diğer'])
-    . $sec(['Ne yazdırmak istiyorsunuz?', 'gorev'], ['instagram' => 'Instagram gönderi metni', 'yorum' => 'Google yorumuna cevap', 'whatsapp' => 'WhatsApp hazır cevapları', 'hizmet' => 'Web sitesi hizmet açıklaması', 'kampanya' => 'Kampanya duyurusu', 'eposta' => 'Müşteriye e-posta', 'sss' => 'Sık sorulan sorular'])
+    . $sec(['Ne yazdırmak istiyorsunuz?', 'gorev'], ['instagram' => 'Instagram gönderi metni', 'yorum' => 'Google yorumuna cevap', 'whatsapp' => 'WhatsApp hazır cevapları', 'hizmet' => 'Web sitesi hizmet açıklaması', 'kampanya' => 'Kampanya duyurusu', 'eposta' => 'Müşteriye e-posta', 'sss' => 'Sık sorulan sorular', 'ceviri' => 'Menü / oda açıklaması çevirisi (5 dil)'])
     . $sec(['Ton', 'ton'], ['samimi' => 'Samimi', 'kurumsal' => 'Kurumsal', 'kisa' => 'Kısa ve net'])
     . $sec(['Uzunluk', 'uzun'], ['kisa' => 'Kısa', 'orta' => 'Orta', 'uzun' => 'Uzun'])
     . '<label class="ko-alan ko-tam"><span>İşletme adı ve şehir</span><input id="ko-ad" type="text" maxlength="80" placeholder="Örnek: Mavi Ev Pansiyon, Kaleiçi / Antalya"></label>'
-    . '<label class="ko-alan ko-tam"><span id="ko-e1">Önemli bilgiler (isteğe bağlı)</span><span id="ko-e2" hidden>Yorumun metni</span><textarea id="ko-bilgi" rows="3" maxlength="1500" placeholder="Fiyatlar, çalışma saatleri, kampanya, adres…"></textarea></label>'
+    . '<label class="ko-alan ko-tam"><span id="ko-e1">Önemli bilgiler (isteğe bağlı)</span><span id="ko-e2" hidden>Yorumun metni</span><span id="ko-e3" hidden>Çevrilecek metin (menü, oda açıklaması…)</span><textarea id="ko-bilgi" rows="3" maxlength="1500" placeholder="Fiyatlar, çalışma saatleri, kampanya, adres…"></textarea></label>'
     . '<div class="ko-tam"><b>Hazır komutunuz</b><pre id="ko-cikti" class="komut" aria-live="polite"></pre><button type="button" class="btn" id="ko-kopyala">Komutu kopyala</button> <span id="ko-tamam" hidden>Kopyalandı ✓</span></div>'
     . '</div>';
   $js = '<script>(function(){var V=' . json_encode($veri, JSON_UNESCAPED_UNICODE) . ';function g(i){return document.getElementById("ko-"+i)}function f(s,a){return s.replace("%s",a)}'
-    . 'function yap(){var k=V.gorev[g("gorev").value],L=V.l,ad=g("ad").value.trim()||L[10],b=g("bilgi").value.trim(),yorum=g("gorev").value==="yorum";'
+    . 'function yap(){var k=V.gorev[g("gorev").value],L=V.l,ad=g("ad").value.trim()||L[10],b=g("bilgi").value.trim(),yorum=g("gorev").value==="yorum",cev=g("gorev").value==="ceviri";'
     . 'var s=[f(L[0],k[0]),f(L[1],k[1]),f(L[2],ad+" ("+V.tur[g("tur").value]+")")];'
-    . 'if(yorum){s.push(f(L[11],b||L[12]))}else{s.push(f(L[3],b||L[4]))}'
-    . 's.push(f(L[5],k[2]),f(f(L[6],V.ton[g("ton").value]),V.uzun[g("uzun").value]),L[7],L[8],V.dilAd?f(L[9],V.dilAd):L[9]);g("cikti").textContent=s.join("\n");'
-    . 'g("e1").hidden=yorum;g("e2").hidden=!yorum;}'
+    . 'if(yorum){s.push(f(L[11],b||L[12]))}else if(cev){s.push(f(L[13],b||L[14]))}else{s.push(f(L[3],b||L[4]))}'
+    . 's.push(f(L[5],k[2]));if(!cev)s.push(f(f(L[6],V.ton[g("ton").value]),V.uzun[g("uzun").value]));s.push(L[7],L[8]);if(!cev)s.push(V.dilAd?f(L[9],V.dilAd):L[9]);g("cikti").textContent=s.join("\n");'
+    . 'g("e1").hidden=yorum||cev;g("e2").hidden=!yorum;g("e3").hidden=!cev;g("ton").closest("label").hidden=cev;g("uzun").closest("label").hidden=cev;}'
+    . 'var q=new URLSearchParams(location.search);["tur","gorev"].forEach(function(i){var v=q.get(i);if(v&&g(i).querySelector("option[value=\""+v+"\"]"))g(i).value=v});'
     . '["tur","gorev","ton","uzun","ad","bilgi"].forEach(function(i){g(i).addEventListener("input",yap);g(i).addEventListener("change",yap)});'
     . 'g("kopyala").addEventListener("click",function(){var t=g("cikti").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var r=document.createRange();r.selectNodeContents(g("cikti"));var x=getSelection();x.removeAllRanges();x.addRange(r);document.execCommand("copy")}).finally(function(){g("tamam").hidden=false;setTimeout(function(){g("tamam").hidden=true},2500)})});yap();})();</script>';
   $css = '<style>.komut{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:#F6F5FB;border-radius:10px;padding:.8rem .9rem;white-space:pre-wrap;word-break:break-word}'
@@ -261,6 +264,7 @@ function rehber_komut_olusturucu(): string {
     . '<h2>Komut oluşturucu</h2><p>Seçimleri yapın, işletmenizin bilgilerini yazın; hazır komutu kopyalayıp ChatGPT, Claude ya da Gemini’ye yapıştırın.</p>'
     . $css . $form . $js
     . rehber_kutu('Kötü ve iyi komut', 'Kötü: “Otelim için Instagram yazısı yaz.” İyi: rolü, görevi, işletmenizin bilgilerini, istediğiniz biçimi ve sınırları söyleyen yukarıdaki gibi bir komut. İkisini aynı araca yazıp sonuçları karşılaştırın; fark hemen görünür.')
+    . rehber_kutu('Menü ve oda açıklaması çevirisi', '“Ne yazdırmak istiyorsunuz?” listesinden çeviriyi seçin, menünüzü ya da oda açıklamanızı yapıştırın. Komut yapay zekâya dört şeyi söyler: turistik çevirmen rolü; yemek ve yer adlarını Türkçe bırakıp altına ne olduğunu açıklaması; içindekileri (kuruyemiş, süt, gluten, acı, et türü) belirtmesi; sonunda her çeviriyi tekrar Türkçeye çevirip anlamı kayan yerleri işaretlemesi.')
     . rehber_kutu('Güvenlik', 'Müşterilerinizin adını, telefonunu, sağlık ya da ödeme bilgisini yapay zekâ araçlarına yapıştırmayın. Yapay zekânın yazdığı fiyat, tarih ve yasal bilgileri yayınlamadan önce mutlaka kontrol edin.')
     . '<p><a href="/rehber/yapay-zeka-komutlari">İşletmeler için 10 hazır yapay zekâ komutu</a></p>'
   );
