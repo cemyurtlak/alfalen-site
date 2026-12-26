@@ -4,6 +4,21 @@
 
 ---
 
+## Aşama 49 – Yapay Zekâ Dersi 6: Telefon fotoğrafını vitrin fotoğrafına çevir + FOTO kuralı (27.12.2026)
+**İstek:** Cem: Ders 6'yı fotoğrafı da bularak kendin yap, onay sorma. (Öncesinde sanal sunucu / kendi yüzüyle konuşan video fikri konuşuldu; Cem eski sistemle devam dedi.)
+
+**Yapılanlar:**
+- Ders gerçekten uygulanarak hazırlandı: Gemini'de (Nano Banana 2; ücretsiz kullanıcıda da var) önce garsonun telefonla çektiği izlenimi veren kötü bir künefe fotoğrafı üretildi (sarı ışık, telefon gölgesi, peçete, kablo, çay bardağı), sonra bu fotoğraf Gemini'ye yüklenip “yemeği değiştirme, gölge ve dağınıklığı kaldır, gün ışığı” komutuyla düzenlendi. Tabak ve porsiyon aynı kaldı.
+- Yeni tarz (önce/sonra + büyük kinetik altyazı): sorunlar kırmızı ✕ ile işaretleniyor, fotoğraf Gemini sohbetine yükleniyor, komut yazılıyor, perde açılıp SONRA görünüyor, kaydırıcı yarıda durup ikisi yan yana, “Tek kural: yemeği asla değiştirme”, yorum kutusuna FOTO. Altyazı ekranın altında en çok 3 kelimelik büyük, o anki kelime sarı (Cem'in örneğindeki tarz). Seslendirme 27 sn (üçüncü ElevenLabs hesabı, Ercüment).
+- Reels d06-foto 14.01.2027 13:00 (perşembe), @cemyurtlak ortak, AI etiketi otomatik.
+- Instagram FOTO kuralı (FOTO/FOTOĞRAF): DM'de tam düzenleme komutu (ürün geneline uyarlanmış) + “ürünü güzelleştirme, yalnız ışık/arka plan” kuralı + 100 komut arşivi bağlantısı.
+
+**Değişen dosyalar:** app/ig-plan.json, app/ig-kurallar.json, GELISTIRME_GUNLUGU.md, CLAUDE.md. Sunucuda: /ig-medya/d06-foto/ (vitrin-fotograf.mp4, kapak.jpg).
+
+**Test:** 13 önizleme karesi incelendi (etiket yerleri ÖNCE/SONRA düzeltildi), tam render 31,3 sn; JSON dosyaları geçerli.
+
+---
+
 ## Aşama 48 – Açıklamalarda “takip et ve yorumlara X yaz” (27.12.2026)
 **İstek:** Cem örnek Reels gönderdi (öğrenmem için). Örnekte “🎁 Takip et ve EDİTÖR yaz, sana göndereyim” açıklaması 1.705 beğeniye karşı 6.050 yorum almış: hediye + takip koşulu yorumu ve takibi birlikte artırıyor.
 

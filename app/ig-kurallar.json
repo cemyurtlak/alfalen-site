@@ -249,6 +249,20 @@
       ]
     },
     {
+      "ad": "FOTO",
+      "kelimeler": [
+        "FOTO",
+        "FOTOĞRAF",
+        "FOTOGRAF"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nİstediğin vitrin fotoğrafı komutu burada. Telefonla çektiğin fotoğrafı ücretsiz Gemini'ye (gemini.google.com) yükle ve şunu yapıştır 👇\n\n“Bu fotoğrafı menüde ya da sitede kullanılacak profesyonel bir ürün fotoğrafına çevir. Ürünü değiştirme: şekli, rengi, porsiyonu, tabağı ya da ambalajı aynı kalsın. Telefonun gölgesini ve arkadaki dağınıklığı kaldır. Işığı yandan gelen yumuşak gün ışığı yap, renkleri doğal tut. Arka plan sade ve ürüne uygun olsun. Dikey 4:5.”\n\n⚠️ Tek kural: Ürünü güzelleştirme, yalnızca ışığı ve arka planı düzelt. Müşteri fotoğrafta ne görürse onu alsın.\n\nİşletmen için 100 hazır komut da burada 👇\n{site}/rehber/komut-arsivi?utm_source=instagram&utm_medium=dm&utm_campaign=foto",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Komut DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
       "ad": "REHBER",
       "kelimeler": [
         "REHBER",
