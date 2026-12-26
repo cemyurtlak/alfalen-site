@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 37 – Rehber: Yapay zekâ komut oluşturucu (26.12.2026)
+**İstek:** Cem: rehbere insanların doğru prompt girmesini sağlayan bir bölüm eklensin; eğitim videosu serisinin (Yapay Zekâ Dersi) ilk konusu “iyi komutun 5 parçası” ile bağlansın. “Her şeyi onaylıyorum.”
+
+**Yapılanlar:**
+- Yeni rehber `/rehber/komut-olusturucu` (`rehber_komut_olusturucu()` rehber2.php; REHBERLER, SITE_HARITASI): iyi komutun 5 parçası (rol, görev, bağlam, biçim, sınırlar) + etkileşimli araç. Seçimler: işletme türü (8), görev (Instagram metni, Google yorumuna cevap, WhatsApp hazır cevapları, hizmet açıklaması, kampanya duyurusu, e-posta, SSS), ton, uzunluk; işletme adı/şehir ve bilgi alanı. “Komutu kopyala” düğmesi.
+- Komut Türkçe sayfada Türkçe; diğer 6 dilde İngilizce komut + “Write the answer in <dil>” satırı (araçlar İngilizce komutu en iyi anlar). Form metinleri çeviri sözlüğüyle 7 dilde (49 metin, 6 dil).
+- 10 hazır komut sayfasının başına komut oluşturucu bağlantısı. Instagram KOMUT kuralının DM'i iki bağlantı gönderiyor: komut oluşturucu + 10 hazır komut.
+
+**Değişen dosyalar:** app/views/rehber2.php, app/views/rehber.php, app/views/pages.php, app/locales/{en,ru,de,es,fr,ar}.json, app/ig-kurallar.json, GELISTIRME_GUNLUGU.md.
+
+**Test:** Yerelde /rehber/komut-olusturucu, /en/… 200; rehber listesi ve site haritasında var; Türkçe ve Almanca sayfada yorum cevabı komutu üretildi (Almanca sayfada İngilizce komut + “Write the answer in German”); çeviri denetimi 6 dilde 0 eksik; php -l temiz.
+
+---
+
 ## Aşama 36 – Kodla çizilen 3 animasyon Reels'i (otel/pansiyon) (26.12.2026)
 **İstek:** Cem bir örnek reel gönderdi (video kredisi harcamadan kodla çizilen animasyon stilleri); Alfalen için böyle videolar istedi. Önerilen üç konunun üçünü de istedi, diş kliniği yerine otel/pansiyon üzerinden gidilmesini söyledi, metinleri onayladı.
 

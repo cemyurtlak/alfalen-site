@@ -17,6 +17,7 @@ const REHBERLER = [
   'google-da-cikmiyor' => ['Siteniz Google’da neden çıkmıyor? 8 sebep', 'Web siteniz var ama Google’da bulunmuyor mu? 1 dakikalık test ve sitenin aramalarda görünmemesinin en sık 8 sebebi.'],
   'yapay-zeka-komutlari' => ['İşletmeler için 10 hazır yapay zekâ komutu', 'Yorum cevabı, hizmet açıklaması, menü çevirisi, hızlı yanıtlar, teklif e-postası ve daha fazlası için kopyalayıp kullanabileceğiniz 10 komut.'],
   'google-ayarlari' => ['Google aramalarında görünmek için 12 site ayarı', 'Search Console kurulumu, site haritası, robots.txt, noindex, yönlendirmeler, soft 404, yapılandırılmış veri ve dizine ekleme isteği: Google’da görünmek için kontrol etmeniz gereken 12 ayar.'],
+  'komut-olusturucu' => ['Yapay zekâ komut oluşturucu: iyi komutun 5 parçası', 'ChatGPT, Claude ya da Gemini’den işletmeniz için doğru metni almanın formülü: rol, görev, bağlam, biçim ve sınırlar. Seçimleri yapın, hazır komutu kopyalayın.'],
   'direkt-rezervasyon' => ['Otelde komisyonsuz doğrudan rezervasyonu artırmanın 6 yolu', 'Sizi zaten bulan misafirin rezervasyonu platform yerine doğrudan sizden yapması için web sitesi, Google, dil ve gece gelen sorular üzerine 6 adım.'],
 ];
 

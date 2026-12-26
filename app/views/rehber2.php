@@ -138,7 +138,8 @@ function rehber_yapay_zeka_komutlari(): string {
   $h = '';
   foreach ($k as $i => [$b, $p]) $h .= '<li><h3>' . esc($b) . '</h3><p class="komut">' . esc($p) . '</p></li>';
   return rehber_blok(
-    '<p>ChatGPT, Claude ya da Gemini gibi yapay zekâ araçları, iyi bir komutla işletmenizin günlük yazı işlerini dakikalara indirir. Köşeli parantezli yerleri kendi bilgilerinizle doldurup kopyalayın. Kişisel müşteri bilgilerini (ad, telefon, sağlık bilgisi) bu araçlara yapıştırmayın.</p>'
+    '<p class="rehber-not"><a href="/rehber/komut-olusturucu">Komut oluşturucu</a>: işletmenize özel komutu birkaç seçimle hazırlayın.</p>'
+    . '<p>ChatGPT, Claude ya da Gemini gibi yapay zekâ araçları, iyi bir komutla işletmenizin günlük yazı işlerini dakikalara indirir. Köşeli parantezli yerleri kendi bilgilerinizle doldurup kopyalayın. Kişisel müşteri bilgilerini (ad, telefon, sağlık bilgisi) bu araçlara yapıştırmayın.</p>'
     . '<style>.komut{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:#F6F5FB;border-radius:10px;padding:.7rem .8rem}</style>'
     . '<ol class="rehber-adim">' . $h . '</ol>'
     . rehber_kutu('İpucu', 'Cevap beğenmezseniz baştan yazdırmak yerine “daha kısa”, “daha resmi”, “madde madde” gibi tek bir düzeltme isteyin. Yapay zekânın yazdığı fiyat, tarih ve yasal bilgileri yayınlamadan önce mutlaka kontrol edin.')
@@ -184,5 +185,83 @@ function rehber_google_ayarlari(): string {
     . rehber_kutu('Raporda korkutan ama çoğu zaman normal olanlar', '“Keşfedildi, şu anda dizine eklenmiş değil” yeni sayfalarda normaldir, Google sırayla tarar. “Yönlendirmeli sayfa” çoğunlukla http ve www yönlendirmeleridir. “Doğru standart etikete sahip alternatif sayfa” ise Google’ın kopyayı değil asıl sayfayı seçtiğini gösterir. Bunlar için bir şey yapmanız gerekmez.')
     . rehber_kutu('Ayda bir 5 dakika', 'Search Console’un e-posta bildirimlerini açık tutun ve ayda bir Güvenlik Sorunları ile Manuel İşlemler bölümlerine bakın; ikisinde de “sorun algılanmadı” yazmalı. Sağ üstteki zil simgesindeki iletileri okuyun.')
     . '<p>Bu ayarlar bizim yaptığımız sitelerde kurulumun parçasıdır. Sitenizin Search Console raporlarına birlikte bakmamızı isterseniz WhatsApp’tan yazın.</p><p><a href="/rehber/google-da-cikmiyor">Siteniz Google’da neden çıkmıyor? 8 sebep</a> · <a href="/rehber/google">Google’da “yakınımdaki” aramalarında öne çıkmak</a></p>'
+  );
+}
+
+/* ---------- Yapay zekâ komut oluşturucu (Aşama 37) ---------- */
+// Form metinleri HTML'de (çeviri sözlüğüyle 7 dile çevrilir); oluşturulan komut JS'te: Türkçe sayfada Türkçe,
+// diğer dillerde İngilizce komut + "cevabı şu dilde yaz" satırı (yapay zekâ araçları İngilizce komutu en iyi anlar).
+function rehber_komut_olusturucu(): string {
+  $dil = I18n::lang();
+  $T = [
+    'tr' => [
+      'gorev' => [
+        'instagram' => ['deneyimli bir sosyal medya içerik yazarı', 'işletmemiz için bir Instagram gönderi açıklaması yaz', 'İlk cümle merak uyandıran bir kanca olsun; 3–5 kısa paragraf; sonda tek bir çağrı (ör. “WhatsApp’tan yazın”); en fazla 5 hashtag'],
+        'yorum' => ['müşteri ilişkileri uzmanı', 'aşağıdaki Google yorumuna işletme adına bir cevap yaz', '3–4 cümle; teşekkürle ya da özürle başla; somut bir çözüm söyle; savunmaya geçme, müşteriyi suçlama; kişisel bilgi isteme'],
+        'whatsapp' => ['müşteri hizmetleri yöneticisi', 'müşterilerin en sık sorduğu 8 soruyu ve WhatsApp’ta kullanacağım hazır cevaplarını yaz', 'Soru – cevap listesi; her cevap en fazla 2 cümle'],
+        'hizmet' => ['web sitesi metin yazarı', 'web sitemiz için bir hizmet ya da ürün açıklaması yaz', 'Kısa bir başlık, 2 kısa paragraf, 3 maddelik fayda listesi ve tek cümlelik bir çağrı'],
+        'kampanya' => ['pazarlama uzmanı', 'kampanyamız için üç duyuru metni yaz: site şeridi için 1 cümle, Instagram hikâyesi için 2 cümle, SMS için 1 cümle', 'Üç ayrı başlık altında; son tarihi açıkça yaz'],
+        'eposta' => ['profesyonel bir yazışma asistanı', 'müşteriye gönderilecek bir e-posta yaz', 'Konu satırı, selamlama, kısa gövde ve net bir sonraki adım'],
+        'sss' => ['web sitesi içerik editörü', 'web sitemiz için 10 sık sorulan soru ve kısa cevaplarını yaz', 'Soru kalın, cevap 1–2 cümle'],
+      ],
+      'tur' => ['otel' => 'otel / pansiyon', 'restoran' => 'restoran / kafe', 'klinik' => 'sağlık kliniği', 'guzellik' => 'güzellik salonu', 'emlak' => 'emlak ofisi', 'spor' => 'spor / pilates stüdyosu', 'magaza' => 'mağaza', 'diger' => 'işletme'],
+      'ton' => ['samimi' => 'samimi ve sıcak; “siz” diye hitap et', 'kurumsal' => 'kurumsal ve güven veren', 'kisa' => 'kısa, net ve süssüz'],
+      'uzun' => ['kisa' => 'yaklaşık 50 kelime', 'orta' => 'yaklaşık 120 kelime', 'uzun' => 'yaklaşık 250 kelime'],
+      'l' => ['Sen %s olarak çalışıyorsun.', 'Görev: %s.', 'İşletme: %s.', 'Bilmen gerekenler: %s', '[fiyat, çalışma saatleri, adres, kampanya gibi önemli bilgileri buraya yazın]', 'Biçim: %s.', 'Ton: %s. Uzunluk: %s.', 'Kurallar: Bilmediğin bilgiyi uydurma, köşeli parantezle boşluk bırak. Abartılı ifade ve emoji yığını kullanma. Kişisel müşteri bilgisi isteme.', 'Yazmaya başlamadan önce eksik bir bilgi varsa bana en fazla 2 soru sor.', 'Türkçe yaz.', '[işletme adı ve şehir]', 'Yorum metni: %s', '[yorumu buraya yapıştırın]'],
+    ],
+    'en' => [
+      'gorev' => [
+        'instagram' => ['an experienced social media copywriter', 'write an Instagram post caption for our business', 'Start with a curiosity hook; 3–5 short paragraphs; one call to action at the end (e.g. “message us on WhatsApp”); at most 5 hashtags'],
+        'yorum' => ['a customer relations specialist', 'write a reply on behalf of the business to the Google review below', '3–4 sentences; start with thanks or an apology; offer a concrete solution; do not get defensive or blame the customer; do not ask for personal data'],
+        'whatsapp' => ['a customer service manager', 'write the 8 questions customers ask most often and ready-made WhatsApp replies for each', 'Question–answer list; each answer at most 2 sentences'],
+        'hizmet' => ['a website copywriter', 'write a service or product description for our website', 'A short headline, 2 short paragraphs, a 3-item benefit list and a one-sentence call to action'],
+        'kampanya' => ['a marketing specialist', 'write three announcements for our campaign: 1 sentence for the website banner, 2 sentences for an Instagram story, 1 sentence for an SMS', 'Under three separate headings; state the end date clearly'],
+        'eposta' => ['a professional correspondence assistant', 'write an email to a customer', 'Subject line, greeting, short body and a clear next step'],
+        'sss' => ['a website content editor', 'write 10 frequently asked questions with short answers for our website', 'Question in bold, answer in 1–2 sentences'],
+      ],
+      'tur' => ['otel' => 'hotel / guesthouse', 'restoran' => 'restaurant / café', 'klinik' => 'health clinic', 'guzellik' => 'beauty salon', 'emlak' => 'real estate office', 'spor' => 'gym / pilates studio', 'magaza' => 'shop', 'diger' => 'business'],
+      'ton' => ['samimi' => 'friendly and warm', 'kurumsal' => 'professional and trustworthy', 'kisa' => 'short, clear and plain'],
+      'uzun' => ['kisa' => 'about 50 words', 'orta' => 'about 120 words', 'uzun' => 'about 250 words'],
+      'l' => ['You are working as %s.', 'Task: %s.', 'Business: %s.', 'What you need to know: %s', '[write key details here: prices, opening hours, address, offers]', 'Format: %s.', 'Tone: %s. Length: %s.', 'Rules: Do not make up information you do not know; leave a gap in square brackets. Avoid exaggeration and piles of emojis. Do not ask for personal customer data.', 'If any information is missing, ask me at most 2 questions before you start writing.', 'Write the answer in %s.', '[business name and city]', 'Review text: %s', '[paste the review here]'],
+    ],
+  ];
+  $dilAd = ['en' => 'English', 'ru' => 'Russian', 'de' => 'German', 'es' => 'Spanish', 'fr' => 'French', 'ar' => 'Arabic'];
+  $veri = $dil === 'tr' ? $T['tr'] : $T['en'] + ['dilAd' => $dilAd[$dil] ?? 'English'];
+  $sec = fn($ad, $ops) => '<label class="ko-alan"><span>' . esc($ad[0]) . '</span><select id="ko-' . $ad[1] . '">' . implode('', array_map(fn($k, $v) => '<option value="' . $k . '">' . esc($v) . '</option>', array_keys($ops), $ops)) . '</select></label>';
+  $form = '<div class="ko">'
+    . $sec(['İşletme türü', 'tur'], ['otel' => 'Otel / pansiyon', 'restoran' => 'Restoran / kafe', 'klinik' => 'Sağlık kliniği', 'guzellik' => 'Güzellik salonu', 'emlak' => 'Emlak ofisi', 'spor' => 'Spor / pilates stüdyosu', 'magaza' => 'Mağaza', 'diger' => 'Diğer'])
+    . $sec(['Ne yazdırmak istiyorsunuz?', 'gorev'], ['instagram' => 'Instagram gönderi metni', 'yorum' => 'Google yorumuna cevap', 'whatsapp' => 'WhatsApp hazır cevapları', 'hizmet' => 'Web sitesi hizmet açıklaması', 'kampanya' => 'Kampanya duyurusu', 'eposta' => 'Müşteriye e-posta', 'sss' => 'Sık sorulan sorular'])
+    . $sec(['Ton', 'ton'], ['samimi' => 'Samimi', 'kurumsal' => 'Kurumsal', 'kisa' => 'Kısa ve net'])
+    . $sec(['Uzunluk', 'uzun'], ['kisa' => 'Kısa', 'orta' => 'Orta', 'uzun' => 'Uzun'])
+    . '<label class="ko-alan ko-tam"><span>İşletme adı ve şehir</span><input id="ko-ad" type="text" maxlength="80" placeholder="Örnek: Mavi Ev Pansiyon, Kaleiçi / Antalya"></label>'
+    . '<label class="ko-alan ko-tam"><span id="ko-e1">Önemli bilgiler (isteğe bağlı)</span><span id="ko-e2" hidden>Yorumun metni</span><textarea id="ko-bilgi" rows="3" maxlength="1500" placeholder="Fiyatlar, çalışma saatleri, kampanya, adres…"></textarea></label>'
+    . '<div class="ko-tam"><b>Hazır komutunuz</b><pre id="ko-cikti" class="komut" aria-live="polite"></pre><button type="button" class="btn" id="ko-kopyala">Komutu kopyala</button> <span id="ko-tamam" hidden>Kopyalandı ✓</span></div>'
+    . '</div>';
+  $js = '<script>(function(){var V=' . json_encode($veri, JSON_UNESCAPED_UNICODE) . ';function g(i){return document.getElementById("ko-"+i)}function f(s,a){return s.replace("%s",a)}'
+    . 'function yap(){var k=V.gorev[g("gorev").value],L=V.l,ad=g("ad").value.trim()||L[10],b=g("bilgi").value.trim(),yorum=g("gorev").value==="yorum";'
+    . 'var s=[f(L[0],k[0]),f(L[1],k[1]),f(L[2],ad+" ("+V.tur[g("tur").value]+")")];'
+    . 'if(yorum){s.push(f(L[11],b||L[12]))}else{s.push(f(L[3],b||L[4]))}'
+    . 's.push(f(L[5],k[2]),f(f(L[6],V.ton[g("ton").value]),V.uzun[g("uzun").value]),L[7],L[8],V.dilAd?f(L[9],V.dilAd):L[9]);g("cikti").textContent=s.join("\n");'
+    . 'g("e1").hidden=yorum;g("e2").hidden=!yorum;}'
+    . '["tur","gorev","ton","uzun","ad","bilgi"].forEach(function(i){g(i).addEventListener("input",yap);g(i).addEventListener("change",yap)});'
+    . 'g("kopyala").addEventListener("click",function(){var t=g("cikti").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){var r=document.createRange();r.selectNodeContents(g("cikti"));var x=getSelection();x.removeAllRanges();x.addRange(r);document.execCommand("copy")}).finally(function(){g("tamam").hidden=false;setTimeout(function(){g("tamam").hidden=true},2500)})});yap();})();</script>';
+  $css = '<style>.komut{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:#F6F5FB;border-radius:10px;padding:.8rem .9rem;white-space:pre-wrap;word-break:break-word}'
+    . '.ko{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem;padding:1.1rem;border-radius:18px;background:#fff;box-shadow:0 2px 14px rgba(30,27,75,.08);margin:1.2rem 0}'
+    . '.ko-alan{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.92rem}.ko-alan select,.ko-alan input,.ko-alan textarea{font:inherit;font-weight:400;padding:.6rem .7rem;border:1px solid #DDD8EE;border-radius:10px;background:#fff}'
+    . '.ko-tam{grid-column:1/-1}.ko-tam .btn{margin-top:.6rem}#ko-tamam{color:#178A4C;font-weight:600}</style>';
+  return rehber_blok(
+    '<p>Yapay zekâdan aldığınız cevap, verdiğiniz komut kadar iyidir. “Otelim için Instagram yazısı yaz” gibi tek cümlelik bir istek genel ve süslü bir metin getirir. İyi bir komut beş parçadan oluşur; aşağıdaki araç bu beş parçayı sizin için birleştirir.</p>'
+    . rehber_adimlar([
+      ['Rol: kim olarak yazsın?', '“Deneyimli bir sosyal medya içerik yazarı olarak çalışıyorsun” gibi bir rol, yapay zekânın hangi bilgiyi ve üslubu kullanacağını belirler.'],
+      ['Görev: tam olarak ne istiyorsunuz?', '“Bir şey yaz” yerine işi tek cümleyle ve somut olarak söyleyin: “Google’daki şu yoruma işletme adına cevap yaz.”'],
+      ['Bağlam: işletmeniz hakkında ne bilmeli?', 'İşletme türü, şehir, fiyat, çalışma saatleri, kampanya. Yapay zekâ bilmediği bilgiyi uydurmaya meyillidir; bağlam ne kadar netse metin o kadar doğru olur.'],
+      ['Biçim: çıktı nasıl görünsün?', 'Uzunluk, paragraf sayısı, madde listesi, hashtag sayısı, ton. “Yaklaşık 120 kelime, 3 kısa paragraf, sonda tek bir çağrı” gibi.'],
+      ['Sınırlar: neyi yapmasın?', '“Bilmediğin bilgiyi uydurma, köşeli parantezle boşluk bırak”, “abartılı ifade kullanma”, “eksik bilgi varsa önce bana sor.” Bu satır en çok unutulan ve en çok fark yaratan parçadır.'],
+    ])
+    . '<h2>Komut oluşturucu</h2><p>Seçimleri yapın, işletmenizin bilgilerini yazın; hazır komutu kopyalayıp ChatGPT, Claude ya da Gemini’ye yapıştırın.</p>'
+    . $css . $form . $js
+    . rehber_kutu('Kötü ve iyi komut', 'Kötü: “Otelim için Instagram yazısı yaz.” İyi: rolü, görevi, işletmenizin bilgilerini, istediğiniz biçimi ve sınırları söyleyen yukarıdaki gibi bir komut. İkisini aynı araca yazıp sonuçları karşılaştırın; fark hemen görünür.')
+    . rehber_kutu('Güvenlik', 'Müşterilerinizin adını, telefonunu, sağlık ya da ödeme bilgisini yapay zekâ araçlarına yapıştırmayın. Yapay zekânın yazdığı fiyat, tarih ve yasal bilgileri yayınlamadan önce mutlaka kontrol edin.')
+    . '<p><a href="/rehber/yapay-zeka-komutlari">İşletmeler için 10 hazır yapay zekâ komutu</a></p>'
   );
 }
