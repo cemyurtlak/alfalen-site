@@ -4,6 +4,24 @@
 
 ---
 
+## Aşama 36 – Kodla çizilen 3 animasyon Reels'i (otel/pansiyon) (26.12.2026)
+**İstek:** Cem bir örnek reel gönderdi (video kredisi harcamadan kodla çizilen animasyon stilleri); Alfalen için böyle videolar istedi. Önerilen üç konunun üçünü de istedi, diş kliniği yerine otel/pansiyon üzerinden gidilmesini söyledi, metinleri onayladı.
+
+**Yapılanlar:**
+- Seslendirme: ElevenLabs (ikinci hesap), Ercüment sesi, eleven_v4; kelime zamanlarıyla altyazı.
+- Görsel dil: açık krem zemin, turuncu ışık, Fraunces başlık + Poppins (videoya özel ortak.css/ortak.js, Claude outputs dışında: vid/anim). HTML zaman çizelgesi → render.py, 1080x1920 30 fps; sonda 3 sn Alfalen kapanışı.
+- r02-misafir-yolu (14.01.2027): “Kaleiçi pansiyon” araması → izometrik harita → 4 duraklı yol (harita, profil, site, rezervasyon); kopunca platform + komisyon (%15–20 örnek oran), düzgün sitede doğrudan rezervasyon. Kelime REZERVASYON.
+- r03-100-kisi (19.01.2027): 100 çubuk adam; Google verisi (1→3 sn hemen çıkma ihtimali +%32, 1→5 sn +%90 — “ihtimal artışı” olarak anlatıldı), fiyat/boş oda, 9 alanlı form; kişi sayıları “Örnek canlandırma” etiketli. Kelime SİTEM.
+- r04-parcalar (23.01.2027): katman katman ayrılan site (alan adı, sunucu, SSL, yedek, form, Google profili) — her parçanın “kimin elinde” sorusu, sonda 6 soruluk liste. Kelime LİSTE.
+- r01-site-icinde açıklamasındaki SİTEM vaadi DM ile uyumlu hâle getirildi (“listeyi gönderelim” → “sitenize bakıp gözümüze çarpanları yazalım”).
+- Görseller ve videolar Claude outputs/instagram/plan/<id>; sunucuya /yonetim/instagram'dan zip ile yüklendi.
+
+**Değişen dosyalar:** app/ig-plan.json, GELISTIRME_GUNLUGU.md.
+
+**Test:** Her videodan 8–12 kare incelendi (taşma, çakışma düzeltildi); ses −20 dB ortalama, altyazılar kelime zamanlarıyla eşleşiyor. Açıklamalardaki “yorumlara X yaz” kalıbı Aşama 35 eşleştirmesiyle denendi: “link atar mısın”, “ben de istiyorum” her gönderide kendi kelimesine gidiyor.
+
+---
+
 ## Aşama 35 – Instagram yorum kelimeleri: ekli hâller ve gönderiye özel rehber (26.12.2026)
 **İstek:** Cem: "rehber" yazan hangi gönderinin altına yazdıysa o konunun rehberini mi alıyor, "rehberi gönder" yazarsa da gider mi? Cevap: hayır — kelime gönderiden bağımsızdı ve yalnız tam hâli tanınıyordu. Cem: "Evet yap, en baştan böyle olmalıydı."
 
