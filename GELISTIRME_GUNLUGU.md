@@ -4,6 +4,22 @@
 
 ---
 
+## Aşama 44 – Paylaşım takvimi yeniden sıralandı (26.12.2026)
+**İstek:** Cem: gönderiler yapılış sırasına göre eklendi; daha geniş kitle çekmek için sıra doğru mu, kontrol et.
+
+**Yapılanlar:**
+- İlk hafta referans (Balkar, Hedef, vitrin) yerine paylaşılma ihtimali yüksek, herkese yarayan içerikle açılıyor: 26.12 a01 (yapay zekâya yazmaman gereken 8 bilgi), 27.12 c05 (5 site hatası), 28.12 p03 (Google'da rakip), 30.12 a03 (yapay zekâ uydurur mu).
+- Referanslar seyreltildi: c03 Balkar 03.01, c04 Hedef 08.01, c06 vitrin 16.01 (sonra p19 01.02, p23 08.02).
+- a01 yılbaşı gecesinden (31.12) alındı; 31.12 boş (erişimin en düşük olduğu akşam).
+- a02 “komutun 6 parçası” takvimden çıkarıldı: Ders 1 “5 parça” diyor, çelişiyordu (görselleri sunucuda duruyor; git geçmişinden geri alınabilir).
+- p04 04.01'e, a05 05.01'e kaydı. p24 açıklaması 10 komut yerine 100 komut arşivine (ARŞİV) yönlendiriyor.
+
+**Değişen dosyalar:** app/ig-plan.json, GELISTIRME_GUNLUGU.md, CLAUDE.md.
+
+**Test:** JSON sıralı ve geçerli; 26.12 20:30'da a01 yayınlanacak.
+
+---
+
 ## Aşama 43 – Yapay Zekâ Dersi 4: Hangi yapay zekâ hangi iş için (Reels) (26.12.2026)
 **İstek:** Cem üçüncü ElevenLabs hesabını bağladı (“ucuncu elevenlas”); Ders 4 seslendirildi ve üretildi.
 
