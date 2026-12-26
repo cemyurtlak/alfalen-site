@@ -30,6 +30,18 @@
    "bildir": true
   },
   {
+   "id": "d01-komut-5-parca",
+   "zaman": "2026-12-28T13:00:00+03:00",
+   "tur": "reels",
+   "baslik": "Reels · Yapay Zekâ Dersi 1: İyi komutun 5 parçası",
+   "aciklama": "Yapay zekâ neden size herkesin yazdığı metni veriyor? Çünkü komut tek cümle. 🤖\n\nİyi bir komutun 5 parçası:\n1️⃣ Rol: Kim olarak yazsın? (ör. deneyimli bir sosyal medya yazarı)\n2️⃣ Görev: Ne istediğinizi tek cümleyle, net söyleyin.\n3️⃣ Bağlam: İşletmenizin yeri, odası, fiyatı… Bilmediğini uydurur, siz söyleyin.\n4️⃣ Biçim: Kaç kelime, kaç paragraf, sonda ne yazsın.\n5️⃣ Sınırlar: “Bilmediğin bilgiyi uydurma, eksik varsa önce bana sor.”\n\nBu 5 parçayı sizin için birleştiren komut oluşturucuyu hazırladık: işletme türünü ve ne yazdırmak istediğinizi seçin, hazır komutu kopyalayın.\n\nBağlantı için yorumlara KOMUT yaz 📩\nKaydet, lazım olacak 📌\n\n#yapayzeka #chatgpt #claude #gemini #prompt #işletme #kobi #otel #dijitalpazarlama #alfalen",
+   "medya": [
+    "komut-5-parca.mp4"
+   ],
+   "kapak": "kapak.jpg",
+   "bildir": true
+  },
+  {
    "id": "c05-5-hata",
    "zaman": "2026-12-28T20:30:00+03:00",
    "tur": "carousel",

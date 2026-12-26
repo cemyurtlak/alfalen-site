@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 38 – Yapay Zekâ Dersi 1: İyi komutun 5 parçası (Reels) + Search Console Instagram mülkü (26.12.2026)
+**İstek:** Cem eğitim serisini ve ilk videonun metnini onayladı; ayrıca Search Console'a Instagram hesabının eklenmesini istedi (gönderdiği örnek reel).
+
+**Yapılanlar:**
+- Search Console'a platform mülkü olarak **@alfalen.web** (Instagram) eklendi (Cem izni açtı). Veriler 48 saat içinde görünmeye başlar.
+- Reels d01-komut-5-parca (28.12.2026 13:00; aynı gün 20:30'daki karuselden ayrı saat): kötü komut → “herkes bunu yazıyor” damgası → 5 satırlık komut kutusu (rol, görev, bağlam, biçim, sınırlar; üstte 1/5 ilerleme çubuğu) → önce/sonra cevap → komut oluşturucu adresi + yorum kutusuna KOMUT yazılması. Kelime kelime altyazı (söylenen kelime beyaz, sıradakiler soluk). ElevenLabs Ercüment, 48 sn + 3 sn kapanış.
+- Açıklama 5 parçayı listeliyor, “yorumlara KOMUT yaz”; KOMUT DM'i komut oluşturucu + 10 komut bağlantılarını gönderiyor (Aşama 37).
+
+**Değişen dosyalar:** app/ig-plan.json, GELISTIRME_GUNLUGU.md (video: Claude outputs/instagram/plan/d01-komut-5-parca).
+
+**Test:** 9 kare incelendi (taşma ve altyazı hatası düzeltildi); “KOMUT”, “komutu gönder”, “link”, “ben de istiyorum”, “rehber” yorumları bu gönderide KOMUT kuralına gidiyor.
+
+---
+
 ## Aşama 37 – Rehber: Yapay zekâ komut oluşturucu (26.12.2026)
 **İstek:** Cem: rehbere insanların doğru prompt girmesini sağlayan bir bölüm eklensin; eğitim videosu serisinin (Yapay Zekâ Dersi) ilk konusu “iyi komutun 5 parçası” ile bağlansın. “Her şeyi onaylıyorum.”
 
