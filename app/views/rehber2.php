@@ -265,3 +265,23 @@ function rehber_komut_olusturucu(): string {
     . '<p><a href="/rehber/yapay-zeka-komutlari">İşletmeler için 10 hazır yapay zekâ komutu</a></p>'
   );
 }
+
+/* ---------- Ücretli abonelik yerine ücretsiz 5 araç (Aşama 39) ---------- */
+function rehber_ucretsiz_araclar(): string {
+  $a = [
+    ['Cal.com', 'https://cal.com', 'Calendly yerine: randevu', 'Tek kullanıcılık plan süresiz ücretsiz: sınırsız randevu bağlantısı ve takvim, e-posta ve SMS hatırlatmaları, Google Takvim ve Zoom bağlantıları.', 'İlk adım: Google takviminizi bağlayın, “30 dakikalık görüşme” gibi bir etkinlik türü açın ve bağlantıyı Instagram profilinize ya da WhatsApp otomatik mesajınıza koyun.'],
+    ['tawk.to', 'https://www.tawk.to', 'Intercom yerine: sitede canlı destek', 'Canlı sohbet, ortak gelen kutusu, destek talepleri ve bilgi bankası ücretsiz; temsilci, sohbet ve site sayısında sınır yok. Yalnızca logoyu kaldırmak ve yapay zekâ eklentisi ücretli.', 'İlk adım: verdiği kısa kodu sitenizin altına ekleyin, telefonunuza tawk.to uygulamasını kurun; ziyaretçi yazınca bildirim gelir.'],
+    ['Brevo', 'https://www.brevo.com', 'Mailchimp yerine: e-posta bülteni', 'Günde 300 e-posta gönderimi ve 100.000 kişiye kadar kayıt ücretsiz; kredi kartı istemez. Sürükle-bırak e-posta editörü ve hazır şablonlar var.', 'İlk adım: yalnızca size izin veren müşterilerin listesini yükleyin; kampanya ya da sezon açılışında tek bir kısa duyuru gönderin.'],
+    ['Tally', 'https://tally.so', 'Typeform yerine: form ve anket', 'Sınırsız form ve sınırsız yanıt ücretsiz (adil kullanım kuralları içinde); koşullu sorular ve hesaplama da ücretsiz planda.', 'İlk adım: “memnuniyet anketi” ya da “ön kayıt formu” açın; yanıtlar e-postanıza gelsin, bağlantıyı QR koda çevirip kasaya koyun.'],
+    ['Jitsi Meet', 'https://meet.jit.si', 'Zoom yerine: görüntülü görüşme', 'meet.jit.si ücretsiz; uygulama kurmadan tarayıcıdan açılır, toplantı açmak için Google, Facebook ya da GitHub hesabı yeterli.', 'İlk adım: sabit bir toplantı adı belirleyin (ör. isletmeadi-gorusme) ve bağlantıyı randevu onay mesajınıza ekleyin.'],
+  ];
+  $li = '';
+  foreach ($a as [$ad, $url, $yer, $ne, $ilk])
+    $li .= '<li><h3>' . esc($ad) . ' <span style="font-weight:500;opacity:.75">· ' . esc($yer) . '</span></h3><p>' . esc($ne) . '</p><p><b>' . esc($ilk) . '</b></p><p><a href="' . $url . '" target="_blank" rel="noopener nofollow">' . esc(preg_replace('#^https?://(www\.)?#', '', $url)) . '</a></p></li>';
+  return rehber_blok(
+    '<p>Küçük bir işletme için her ay dolarla ödenen abonelikler hızla birikir. Aşağıdaki beş araç, en çok kullanılan ücretli araçların işini ücretsiz planlarıyla görür; hepsine hesap açıp hemen kullanmaya başlayabilirsiniz, kurulum için sunucu gerekmez.</p>'
+    . '<ol class="rehber-adim">' . $li . '</ol>'
+    . rehber_kutu('Bilmeniz gereken', 'Ücretsiz planların sınırları zamanla değişebilir; kaydolmadan önce aracın fiyat sayfasına bir göz atın. Müşteri e-posta listesine yalnızca izin veren kişileri ekleyin.')
+    . '<p>Cal.com ve tawk.to’yu web sitenize eklemek birkaç dakikalık iştir. Bizim yaptığımız sitelerde randevu ve canlı destek, kurulumun parçasıdır.</p><p><a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a> · <a href="/rehber/yapay-zeka-komutlari">İşletmeler için 10 hazır yapay zekâ komutu</a></p>'
+  );
+}

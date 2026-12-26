@@ -180,6 +180,21 @@
       ]
     },
     {
+      "ad": "ARAÇ",
+      "kelimeler": [
+        "ARAÇ",
+        "ARAC",
+        "ARAÇLAR",
+        "ARACLAR"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nÜcretli abonelik yerine ücretsiz kullanabileceğin 5 araç ve her biri için ilk adım burada 👇\n{site}/rehber/ucretsiz-araclar?utm_source=instagram&utm_medium=dm&utm_campaign=arac\n\nSitene randevu ya da canlı destek eklemek istersen buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Liste DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
       "ad": "REHBER",
       "kelimeler": [
         "REHBER",

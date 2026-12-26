@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 39 – Yapay Zekâ Dersi 2 (ücretsiz 5 araç) + rehber /rehber/ucretsiz-araclar + ARAÇ kuralı (26.12.2026)
+**İstek:** Cem: içeriklerde hiçbir zaman ücretli araç önerilmesin, insanlar çok iş gören ücretsiz araçlar istiyor. Ders 2 metni (yalnızca ücretsiz araçlar) onaylandı.
+
+**Yapılanlar:**
+- Yeni rehber `/rehber/ucretsiz-araclar` (`rehber_ucretsiz_araclar()` rehber2.php; REHBERLER, SITE_HARITASI): Calendly→Cal.com, Intercom→tawk.to, Mailchimp→Brevo, Typeform→Tally, Zoom→Jitsi Meet; her biri için ücretsiz planda ne olduğu, ilk adım ve bağlantı (nofollow). Ücretsiz planlar araçların kendi sayfalarından doğrulandı (Aralık 2026). 31 metin 6 dile çevrildi (denetim: 0 eksik).
+- Instagram ARAÇ kuralı (ARAÇ/ARAC/ARAÇLAR) → rehber bağlantısı DM'i (REHBER'den önce).
+- Reels d02-arac (04.01.2027 13:00): kart ekstresi (5 dolar aboneliği) → “5'inin ücretsiz karşılığı var” → 1/5…5/5 takas kartları (ücretli üstü çiziliyor, ücretsiz yeşil kart + rozet) → 5 araç çipi + yorum kutusuna ARAÇ. ElevenLabs Ercüment 40 sn + kapanış, kelime kelime altyazı.
+
+**Değişen dosyalar:** app/views/rehber2.php, app/views/rehber.php, app/views/pages.php, app/locales/{en,ru,de,es,fr,ar}.json, app/ig-kurallar.json, app/ig-plan.json, GELISTIRME_GUNLUGU.md, CLAUDE.md (video: Claude outputs/instagram/plan/d02-arac).
+
+**Test:** Yerel 200 (TR ve FR), site haritasında var; video 9 kare incelendi (taşma düzeltildi).
+
+---
+
 ## Aşama 38 – Yapay Zekâ Dersi 1: İyi komutun 5 parçası (Reels) + Search Console Instagram mülkü (26.12.2026)
 **İstek:** Cem eğitim serisini ve ilk videonun metnini onayladı; ayrıca Search Console'a Instagram hesabının eklenmesini istedi (gönderdiği örnek reel).
 
