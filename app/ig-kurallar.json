@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Instagram yorum → DM kuralları (@alfalen.web). Yorumda 'kelimeler'den biri ayrı kelime olarak geçerse kişiye 'dm' metni Instagram DM'den gönderilir (yorum başına 1 mesaj, 7 gün içinde), yorumun altına 'yorum_cevaplari'ndan biri yazılır. Büyük/küçük harf ve i/ı/İ farkı önemsizdir. 'bildir': true ise Cem'e WhatsApp bildirimi gider. 'medya': [gönderi kimlikleri] yazılırsa kural yalnız o gönderilerde çalışır. 'kapali': true kuralı durdurur. {kullanici} → @kullaniciadi, {site} → https://alfalen.com Kelime ekleriyle de tanınır (rehberi, ayarları, fiyatı…). 'genel': true olan kural (REHBER) gönderinin açıklamasında 'yorumlara X yaz' varsa o X'in kuralına döner; 'gönder', 'link', 'ben de istiyorum' gibi genel istekler de öyle.",
+  "_aciklama": "Instagram yorum → DM kuralları (@alfalen.web). Yorumda 'kelimeler'den biri ayrı kelime olarak geçerse kişiye 'dm' metni Instagram DM'den gönderilir (yorum başına 1 mesaj, 7 gün içinde), yorumun altına 'yorum_cevaplari'ndan biri yazılır. Büyük/küçük harf ve i/ı/İ farkı önemsizdir. 'bildir': true ise Cem'e WhatsApp bildirimi gider. 'medya': [gönderi kimlikleri] yazılırsa kural yalnız o gönderilerde çalışır. 'kapali': true kuralı durdurur. {kullanici} → @kullaniciadi, {site} → https://alfalen.com Kelime ekleriyle de tanınır (rehberi, ayarları, fiyatı…). 'genel': true olan kural (REHBER) gönderinin açıklamasında 'yorumlara X yaz' varsa o X'in kuralına döner; 'gönder', 'link', 'ben de istiyorum' gibi genel istekler de öyle. 'aciklamada': [ifadeler] yazılırsa açıklamasında bu ifade geçen gönderideki her yorum (başka bir anahtar kelime yoksa) bu kurala gider; {ad} yorumdaki işletme adı, {ad_url} adresi için kodlanmış hâli, ad yoksa 'dm_adsiz' gider.",
   "kurallar": [
     {
       "ad": "GOOGLE",
@@ -261,6 +261,24 @@
         "Komut DM’de 📩",
         "Mesajlara bak 📩"
       ]
+    },
+    {
+      "ad": "İŞLETME ADI",
+      "kelimeler": [],
+      "aciklamada": [
+        "yorumlara işletmenin adını yaz",
+        "yorumlara işletmenizin adını yazın",
+        "yorumlara işletmenin adını yazın"
+      ],
+      "dm": "Merhaba {kullanici} 👋\n“{ad}” için örnek siteleriniz hazır. Sektörünüzü seçin, sitenin işletmenizin adıyla nasıl görüneceğine hemen bakın 👇\n{site}/siteni-gor?ad={ad_url}&utm_source=instagram&utm_medium=dm&utm_campaign=isletme-adi\n\nBeğendiğiniz bir tasarım olursa buradan yazmanız yeterli; içerikleri, fotoğrafları ve renkleri işletmenize göre birlikte hazırlayalım. 🙌",
+      "dm_adsiz": "Merhaba {kullanici} 👋\nİşletmenizin adını yazıp sektörünüzü seçin, örnek sitenin sizin adınızla nasıl görüneceğine hemen bakın 👇\n{site}/siteni-gor?utm_source=instagram&utm_medium=dm&utm_campaign=isletme-adi\n\nBeğendiğiniz bir tasarım olursa buradan yazmanız yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Siteniz DM’de 📩",
+        "Mesajlara bakın 📩"
+      ],
+      "bildir": true,
+      "bildirim_notu": "Olası müşteri: işletme adını yazıp örnek site istedi."
     },
     {
       "ad": "REHBER",

@@ -68,6 +68,10 @@ final class Instagram {
     foreach ($kurallar as $k) if (self::kuralKelime($n, $k)) { $bulunan = $k; break; }
     if ($bulunan && empty($bulunan['genel'])) return $bulunan;      // belirli bir kelime yazılmış
     if ($aciklama === null && $medya !== null) $aciklama = self::aciklama($medya);
+    // Aşama 51: açıklamasında kuralın 'aciklamada' ifadesi geçen gönderide her yorum o kurala gider (ör. "yorumlara işletmenin adını yaz")
+    $na = ' ' . self::normal((string)$aciklama) . ' ';
+    foreach ($kurallar as $k) foreach ((array)($k['aciklamada'] ?? []) as $ifade)
+      if ($ifade !== '' && str_contains($na, ' ' . self::normal((string)$ifade) . ' ')) return $k;
     $istek = $bulunan !== null;
     if (!$istek) foreach (self::ISTEK as $w) if (self::kelimeVar($n, $w)) { $istek = true; break; }
     if ($istek && ($g = self::gonderiKurali((string)$aciklama, $kurallar))) return $g;
@@ -185,7 +189,14 @@ final class Instagram {
     $k = self::eslesen((string)($y['text'] ?? ''), $mid);
     if (!$k) return class_exists('IgDm') && IgDm::yorumCevap($y, $link);
     $ad = $kadi !== '' ? '@' . $kadi : '';
-    $dm = strtr((string)$k['dm'], ['{kullanici}' => $ad, '{site}' => site_url()]);
+    $isim = '';
+    if (!empty($k['aciklamada']) && function_exists('demo_ad_temizle')) {          // yorumdaki işletme adı (Aşama 51)
+      $isim = demo_ad_temizle((string)($y['text'] ?? ''));
+      $ni = ' ' . self::normal($isim) . ' ';
+      foreach (self::ISTEK as $w) if (self::kelimeVar($ni, $w)) { $isim = ''; break; }  // "gönder", "link" gibi genel istekler ad sayılmaz
+    }
+    $dmMetin = (string)(($isim === '' && !empty($k['dm_adsiz'])) ? $k['dm_adsiz'] : $k['dm']);
+    $dm = strtr($dmMetin, ['{kullanici}' => $ad, '{site}' => site_url(), '{ad}' => $isim, '{ad_url}' => rawurlencode($isim)]);
     $d = self::api('POST', env('IG_USER_ID') . '/messages', [], ['recipient' => ['comment_id' => $cid], 'message' => ['text' => $dm]]);
     $cevaplar = (array)($k['yorum_cevaplari'] ?? []);
     $c = ['ok' => false, 'error' => 'yok'];

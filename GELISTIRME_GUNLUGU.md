@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 51 – İşletmenin adıyla örnek site (Instagram yorum → DM) ve gözlüklü karakter (27.12.2026)
+**İstek:** Cem @appandcapital'ın “İşletmenizin adını yorumlara yazın, size özel vitrin sitenizi hazırlayalım” gönderisini gönderdi: Alfalen için bunun gibi bir şey kullanabiliriz. Ayrıca karaktere siyah gözlük takılsın, şu hâli çok aptalca duruyor.
+
+**Yapılanlar:**
+- `/siteni-gor?ad=…` (noindex, tek dil): işletme adı başlıkta; 13 sektörün kurumsal örneği “<ad> ile açın” kartlarıyla; ad yoksa form. Örnek sitelerde `?ad=` (ya da 3 gün saklanan `demo_ad` çerezi) işletme adını, logoyu ve “Örnek site” şeridini o adla değiştirir. Ad temizlenir (etiket/bağlantı/emoji atılır, en çok 40 karakter, kaçışlı yazılır); hiçbir şey kaydedilmez.
+- Instagram: kurallara `aciklamada` alanı eklendi. Açıklamasında “yorumlara işletmenin adını yaz” geçen gönderide her yorum (başka anahtar kelime yoksa) İŞLETME ADI kuralına gider; DM'de `{ad}` ve `{ad_url}` ile kişisel bağlantı, ad çıkmazsa `dm_adsiz`. Her yorumda Cem'e bildirim (olası müşteri).
+- Karakter yeniden üretildi: siyah çerçeveli gözlük, sakin ve özgüvenli ifade; 3 poz (gösteren, başparmak, telefon gösteren). Örnek kare yenilendi.
+
+**Değişen dosyalar:** app/views/demolar.php, app/views/ornekler.php, app/router.php, app/lib/instagram.php, app/ig-kurallar.json, CLAUDE.md, GELISTIRME_GUNLUGU.md. Cihazda: Claude outputs/karakter/.
+
+**Test:** Yerel sunucu: `/siteni-gor?ad=Deniz Kafe <script>` → etiketler atıldı, kartlar “ile açın”; çerezle /ornek/kordon-butik-otel'de ad 5 yerde değişti, çerezsiz değişmedi. Kural eşleşmesi: işaretli gönderide “Deniz Kafe ☕” → İŞLETME ADI, “FOTO” → FOTO, başka gönderide eşleşme yok. Gönderisi (Reels) henüz yok; metni Cem'le netleşecek.
+
+---
+
 ## Aşama 50 – Örnek Reels incelemesi ve Alfalen karakteri (27.12.2026)
 **İstek:** Cem @online.ai.dersim'in Reels'ini gönderdi: tarzı ve kendine özel karakteri güzel, eğitim içeriğinden işimize yarayanları al, video tarzını incele.
 

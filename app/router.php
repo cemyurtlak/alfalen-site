@@ -55,6 +55,7 @@ switch (true) {
   case $route === 'GET /sosyal-medya-danismanligi': html(page_sosyal()); break;
   case $route === 'GET /egitici-oyun-tasarimi': html(page_oyun()); break;
   case $route === 'GET /ornek-siteler': html(page_ornek_siteler()); break;
+  case $route === 'GET /siteni-gor': header('X-Robots-Tag: noindex'); html(page_siteni_gor()); break;
   // Rehberler (7 dilli; Instagram DM'lerinde de gönderilir)
   case $route === 'GET /rehber': html(rehber_liste()); break;
   case preg_match('#^GET /rehber/([a-z-]+)$#', $route, $rm) === 1: $h = rehber_sayfa($rm[1]); $h === null ? html(page_404(), 404) : html($h); break;

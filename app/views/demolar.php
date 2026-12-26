@@ -309,7 +309,35 @@ function demo_yonlendir(string $path): ?string {
   if (!preg_match('#^/ornek/([a-z0-9-]+)(?:/([a-z0-9-]+))?/?$#', $path, $m)) return null;
   $s = demo_site($m[1]);
   if (!$s) return null;
-  return demo_sayfa($m[1], $m[2] ?? '');
+  $h = demo_sayfa($m[1], $m[2] ?? '');
+  return $h === null ? null : demo_kisisel($s, $h);
+}
+
+/* ---------- İşletmenin adıyla örnek (Aşama 51) ----------
+   Instagram'da "yorumlara işletmenin adını yaz" gönderisine yorum yazana DM'den /siteni-gor?ad=… gider.
+   ?ad= (ya da 3 gün saklanan demo_ad çerezi) örnek sitedeki işletme adını ve logoyu bu adla değiştirir. Yalnız görünüm; hiçbir şey kaydedilmez. */
+function demo_ad_temizle(string $a): string {
+  $a = preg_replace('/@\S+|#\S+|https?:\/\/\S+/u', ' ', $a);
+  $a = preg_replace('/[^\p{L}\p{N} &.\'’\-]+/u', ' ', (string)$a);
+  $a = trim(preg_replace('/\s+/u', ' ', (string)$a), " .-'’");
+  if (mb_strlen($a) < 2 || !preg_match('/\p{L}/u', $a)) return '';
+  return mb_substr($a, 0, 40);
+}
+function demo_kisi(): string {
+  if (isset($_GET['ad'])) {
+    $a = demo_ad_temizle((string)$_GET['ad']);
+    if (!headers_sent()) setcookie('demo_ad', $a, ['expires' => $a === '' ? time() - 3600 : time() + 3 * 86400, 'path' => '/', 'samesite' => 'Lax', 'secure' => true, 'httponly' => true]);
+    return $a;
+  }
+  return demo_ad_temizle((string)($_COOKIE['demo_ad'] ?? ''));
+}
+function demo_kisisel(array $s, string $h): string {
+  $k = demo_kisi();
+  if ($k === '' || ($s['slug'] ?? '') === '') return $h;
+  $e = esc($k);
+  $h = str_replace($s['logo'], '<span class="logo-yazi">' . $e . '</span>', $h);
+  $h = str_replace([esc($s['ad']), $s['ad']], $e, $h);
+  return str_replace('<b>Örnek site</b>', '<b>' . $e . ' için örnek site</b>', $h);
 }
 
 // Fiyatlar sayfası ve örnek siteler listesi için: [paket => [[sektör, ad, url, görsel], ...]]

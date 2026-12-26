@@ -71,6 +71,25 @@ function page_ornek_siteler(): string {
       . $bolum . '<section class="blok"><div class="wrap"><p class="blok-alt"><a href="/fiyatlar">Paketleri ve ek hizmetleri karşılaştırın</a></p>' . sektor_baglantilar() . '</div></section>' . cta_bant()]);
 }
 
+/* ---------- İşletmenin adıyla örnek siteler (Aşama 51; Instagram DM'den gelinir, noindex) ---------- */
+function page_siteni_gor(): string {
+  $k = demo_kisi();
+  $q = $k === '' ? '' : '?ad=' . rawurlencode($k);
+  $kart = '';
+  foreach (DEMO_HARITA['kurumsal'] as $sektor => $slug) {
+    $kart .= '<a class="ors-kart" href="/ornek/' . $slug . $q . '" target="_blank" rel="noopener"><div class="tarayici"><div class="tarayici-bar"><i></i><i></i><i></i></div><img src="/images/demo/kart-' . $slug . '.webp" width="1200" height="750" alt="" loading="lazy"></div>'
+      . '<b>' . esc(DEMO_SEKTORLER[$sektor]) . '</b><span class="ors-ac">' . ($k === '' ? 'Örneği açın' : esc($k) . ' ile açın') . '</span></a>';
+  }
+  $bas = $k === '' ? '<h1>İşletmenizin adıyla örnek site</h1><p class="lead">İşletmenizin adını yazın, sektörünüzü seçin; örnek sitenin sizin adınızla nasıl görüneceğine hemen bakın.</p>'
+    : '<h1>' . esc($k) . ' için örnek siteler</h1><p class="lead">Sektörünüzü seçin, sitenin <b>' . esc($k) . '</b> adıyla nasıl görüneceğine bakın. Örnekler yeni sekmede açılır; metinler ve fotoğraflar örnektir, gerçek sitenizde sizin bilgileriniz olur.</p>';
+  $form = '<form class="sg-form" method="get" action="/siteni-gor"><label for="sg-ad">İşletmenizin adı</label><input id="sg-ad" name="ad" maxlength="40" value="' . esc($k) . '" placeholder="Örn. Deniz Kafe" required><button class="btn" type="submit">Göster</button></form>';
+  $body = '<!--i18n-off--><section class="sayfa-bas"><div class="wrap">' . $bas . $form . '</div></section>'
+    . '<section class="ors-paket"><div class="wrap"><div class="ors-kartlar">' . $kart . '</div></div></section>'
+    . '<section class="blok"><div class="wrap"><p class="blok-alt">Beğendiğiniz bir tasarım varsa <a href="/iletisim">bize yazın</a> ya da Instagram\'da <b>@alfalen.web</b> hesabına DM atın; içerikleri, fotoğrafları ve renkleri işletmenize göre birlikte hazırlayalım. <a href="/fiyatlar">Paketler ve fiyatlar</a></p></div></section><!--i18n-on-->'
+    . '<style>.sg-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}.sg-form label{width:100%;font-weight:600}.sg-form input{flex:1;min-width:220px;padding:12px 14px;border:1px solid #d6d0c6;border-radius:12px;font:inherit}</style>';
+  return layout(['path' => '/siteni-gor', 'title' => 'İşletmenizin adıyla örnek site', 'description' => 'İşletmenizin adını yazın, sektörünüzü seçin; örnek sitenin sizin adınızla nasıl görüneceğine bakın.', 'noindex' => true, 'tek_dil' => true, 'body' => $body]);
+}
+
 /* ---------- Restoran demosu sayfası (kendi tasarımı; Alfalen çevirisinden geçmez) ---------- */
 function page_ornek_restoran(string $L): string {
   $L = $L === 'tr' ? 'tr' : 'en';
