@@ -138,7 +138,7 @@ function rehber_yapay_zeka_komutlari(): string {
   $h = '';
   foreach ($k as $i => [$b, $p]) $h .= '<li><h3>' . esc($b) . '</h3><p class="komut">' . esc($p) . '</p></li>';
   return rehber_blok(
-    '<p class="rehber-not"><a href="/rehber/komut-olusturucu">Komut oluşturucu</a>: işletmenize özel komutu birkaç seçimle hazırlayın.</p>'
+    '<p class="rehber-not"><a href="/rehber/komut-olusturucu">Komut oluşturucu</a>: işletmenize özel komutu birkaç seçimle hazırlayın. <a href="/rehber/komut-arsivi">100 komut arşivi</a>: 10 başlıkta hazır komutlar.</p>'
     . '<p>ChatGPT, Claude ya da Gemini gibi yapay zekâ araçları, iyi bir komutla işletmenizin günlük yazı işlerini dakikalara indirir. Köşeli parantezli yerleri kendi bilgilerinizle doldurup kopyalayın. Kişisel müşteri bilgilerini (ad, telefon, sağlık bilgisi) bu araçlara yapıştırmayın.</p>'
     . '<style>.komut{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:#F6F5FB;border-radius:10px;padding:.7rem .8rem}</style>'
     . '<ol class="rehber-adim">' . $h . '</ol>'
@@ -287,5 +287,50 @@ function rehber_ucretsiz_araclar(): string {
     . '<ol class="rehber-adim">' . $li . '</ol>'
     . rehber_kutu('Bilmeniz gereken', 'Ücretsiz planların sınırları zamanla değişebilir; kaydolmadan önce aracın fiyat sayfasına bir göz atın. Müşteri e-posta listesine yalnızca izin veren kişileri ekleyin.')
     . '<p>Cal.com ve tawk.to’yu web sitenize eklemek birkaç dakikalık iştir. Bizim yaptığımız sitelerde randevu ve canlı destek, kurulumun parçasıdır.</p><p><a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a> · <a href="/rehber/yapay-zeka-komutlari">İşletmeler için 10 hazır yapay zekâ komutu</a></p>'
+  );
+}
+
+/* ---------- Hangi yapay zekâ hangi iş için (Aşama 41) ---------- */
+function rehber_yapay_zeka_secimi(): string {
+  return rehber_blok(
+    '<p>“ChatGPT mi, Gemini mi, Claude mu?” sorusunun tek bir cevabı yok. Üçünün de ücretsiz sürümü var ve her biri farklı bir işte öne çıkıyor. Doğru soru “hangisi en iyi” değil, “bu iş için hangisi”.</p>'
+    . rehber_adimlar([
+      ['Günlük işler ve sesli sohbet: ChatGPT', 'En çok kişinin kullandığı, her işe yetişen araç. Hızlı soru, fikir listesi, kısa metin ve telefonda sesli konuşarak çalışmak için iyi bir başlangıç.'],
+      ['Google hesabınızla çalışmak: Gemini', 'Gmail, Google Drive ve Google Dokümanlar ile birlikte çalışabilir; e-postalarınızı özetlemek ya da bir YouTube videosunun özetini çıkarmak için pratiktir.'],
+      ['Uzun ve doğal metin: Claude', 'Web sitesi yazısı, hizmet açıklaması, müşteriye uzun e-posta gibi işlerde daha doğal ve yapay durmayan metin yazmasıyla bilinir; kendi üslubunuzu örnek verirseniz ona uyar.'],
+      ['Fotoğraftan okumak: üçü de', 'Menünün, fiyat listesinin ya da bir belgenin fotoğrafını yükleyip “bunu metne çevir” ya da “bunu 5 dile çevir” diyebilirsiniz; üç araç da fotoğraftaki yazıyı okur.'],
+      ['Önemli metinde: ikisine yazdırın', 'Web sitesi metni ya da kampanya duyurusu gibi önemli bir yazıyı aynı komutla iki araca yazdırın, iyi olanı seçin ya da ikisinden en iyi cümleleri birleştirin.'],
+    ])
+    . rehber_kutu('Ücretsiz sürümler', 'Ücretsiz sürümlerde günlük kullanım sınırı ve kullanılan model zamanla değişebilir. Bir araçta sınıra takılırsanız aynı komutu diğerine yapıştırmanız yeterli.')
+    . rehber_kutu('Güvenlik', 'Müşterilerinizin adını, telefonunu, sağlık ya da ödeme bilgisini yapay zekâ araçlarına yapıştırmayın. Yazılan fiyat, tarih ve yasal bilgileri yayınlamadan önce kontrol edin.')
+    . '<p>Hangisini seçerseniz seçin, sonucu belirleyen komuttur: <a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a> · <a href="/rehber/yapay-zeka-komutlari">İşletmeler için 10 hazır yapay zekâ komutu</a></p>'
+  );
+}
+
+/* ---------- İşletmeler için 100 komut arşivi (Aşama 41) ---------- */
+// Komutlar app/veri/komut-arsivi.json'da: Türkçe sayfada Türkçe, diğer dillerde İngilizce komut (komut oluşturucu ile aynı kural).
+function rehber_komut_arsivi(): string {
+  $v = json_decode((string)@file_get_contents(__DIR__ . '/../veri/komut-arsivi.json'), true) ?: ['tr' => [], 'en' => []];
+  $kom = I18n::lang() === 'tr' ? $v['tr'] : $v['en'];
+  $kat = ['sosyal' => 'Instagram ve sosyal medya', 'yorum' => 'Google yorumları ve itibar', 'mesaj' => 'WhatsApp ve müşteri mesajları', 'site' => 'Web sitesi metinleri', 'satis' => 'Kampanya, satış ve fiyat', 'otel' => 'Otel ve pansiyon', 'restoran' => 'Restoran ve kafe', 'saglik' => 'Güzellik, sağlık ve spor', 'emlak' => 'Emlak ve hizmet işletmeleri', 'yonetim' => 'Yönetim, planlama ve günlük işler'];
+  $btn = '<button type="button" class="ka-b on" data-k="">Tümü</button>';
+  foreach ($kat as $k => $ad) $btn .= '<button type="button" class="ka-b" data-k="' . $k . '">' . esc($ad) . '</button>';
+  $css = '<style>.ka-ust{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.ka-b{font:inherit;font-size:.86rem;border:1px solid #DDD8EE;background:#fff;border-radius:999px;padding:.38rem .8rem;cursor:pointer}.ka-b.on{background:#1E1B4B;color:#fff;border-color:#1E1B4B}'
+    . '#ka-ara{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid #DDD8EE;border-radius:10px}.ka-l{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem}'
+    . '.ka-l li{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(30,27,75,.07);padding:.85rem 1rem}.ka-l small{display:block;font-weight:600;color:#8A84A3;font-size:.78rem;margin-bottom:.3rem}'
+    . '.ka-l p{margin:0 0 .5rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;white-space:pre-wrap}.ka-l button{font:inherit;font-size:.82rem;border:0;background:#F1EEFB;border-radius:8px;padding:.32rem .7rem;cursor:pointer}</style>';
+  $js = '<script>(function(){var V=' . json_encode($kom, JSON_UNESCAPED_UNICODE) . ',A={},s=document.getElementById("ka-sec"),l=document.getElementById("ka-l"),ara=document.getElementById("ka-ara"),K=document.getElementById("ka-k").textContent,T=document.getElementById("ka-t").textContent,n=0;'
+    . 'document.querySelectorAll(".ka-b").forEach(function(b){A[b.dataset.k]=b.textContent});'
+    . 'Object.keys(V).forEach(function(k){V[k].forEach(function(m){n++;var li=document.createElement("li");li.dataset.k=k;li.innerHTML="<small>"+n+" · "+A[k]+"</small><p></p><button type=\\"button\\"></button>";li.querySelector("p").textContent=m;var b=li.querySelector("button");b.textContent=K;b.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(function(){}).finally(function(){b.textContent=T;setTimeout(function(){b.textContent=K},2000)})};l.appendChild(li)})});'
+    . 'var sec="";function suz(){var q=ara.value.toLocaleLowerCase();l.querySelectorAll("li").forEach(function(li){li.hidden=(sec&&li.dataset.k!==sec)||(q&&li.textContent.toLocaleLowerCase().indexOf(q)<0)})}'
+    . 'document.querySelectorAll(".ka-b").forEach(function(b){b.onclick=function(){sec=b.dataset.k;document.querySelectorAll(".ka-b").forEach(function(x){x.classList.toggle("on",x===b)});suz()}});ara.oninput=suz;'
+    . 'var q=new URLSearchParams(location.search).get("kategori");if(q&&V[q]){document.querySelector(\'.ka-b[data-k="\'+q+\'"]\').click()}})();</script>';
+  return rehber_blok(
+    '<p>İşletmenizde her gün kullanabileceğiniz 100 hazır yapay zekâ komutu, 10 başlık altında. Köşeli parantezli yerleri kendi bilgilerinizle değiştirip ChatGPT, Gemini ya da Claude’un ücretsiz sürümüne yapıştırmanız yeterli.</p>'
+    . $css . '<input id="ka-ara" type="search" placeholder="Komutlarda ara: yorum, menü, kampanya…"><div class="ka-ust" id="ka-sec">' . $btn . '</div>'
+    . '<span id="ka-k" hidden>Kopyala</span><span id="ka-t" hidden>Kopyalandı ✓</span><ol class="ka-l" id="ka-l"></ol>' . $js
+    . rehber_kutu('Daha iyi sonuç için', 'Komutun sonuna işletmenizle ilgili 2–3 bilgi ekleyin (şehir, fiyat aralığı, müşteri kitlesi). Cevabı beğenmezseniz “daha kısa yaz”, “daha samimi olsun” gibi tek cümlelik düzeltmeler isteyin.')
+    . rehber_kutu('Güvenlik', 'Müşterilerinizin adını, telefonunu, sağlık ya da ödeme bilgisini yapay zekâ araçlarına yapıştırmayın. Yapay zekânın yazdığı fiyat, tarih ve yasal bilgileri yayınlamadan önce mutlaka kontrol edin.')
+    . '<p><a href="/rehber/komut-olusturucu">Kendi komutunuzu oluşturun</a> · <a href="/rehber/yapay-zeka-secimi">Hangi yapay zekâ hangi iş için?</a></p>'
   );
 }

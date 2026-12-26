@@ -210,6 +210,33 @@
       ]
     },
     {
+      "ad": "HANGİSİ",
+      "kelimeler": [
+        "HANGİSİ",
+        "HANGISI"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nChatGPT, Gemini ve Claude: hangi iş için hangisi, kısa özet burada 👇\n{site}/rehber/yapay-zeka-secimi?utm_source=instagram&utm_medium=dm&utm_campaign=hangisi\n\nSeçtiğin araçla kullanabileceğin hazır komut oluşturucu da burada 👇\n{site}/rehber/komut-olusturucu?utm_source=instagram&utm_medium=dm&utm_campaign=hangisi\n\nTakıldığın yer olursa buradan yazman yeterli. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Özet DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
+      "ad": "ARŞİV",
+      "kelimeler": [
+        "ARŞİV",
+        "ARSIV",
+        "ARŞIV"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nİşletmen için 100 hazır yapay zekâ komutu burada; 10 başlık altında, arayıp kopyalayabilirsin 👇\n{site}/rehber/komut-arsivi?utm_source=instagram&utm_medium=dm&utm_campaign=arsiv\n\nKöşeli parantezli yerleri kendi bilgilerinle değiştirmen yeterli. Takıldığın yer olursa buradan yaz. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Arşiv DM’de 📩",
+        "Mesajlara bak 📩"
+      ]
+    },
+    {
       "ad": "REHBER",
       "kelimeler": [
         "REHBER",

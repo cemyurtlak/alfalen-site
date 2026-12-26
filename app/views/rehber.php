@@ -18,6 +18,8 @@ const REHBERLER = [
   'yapay-zeka-komutlari' => ['İşletmeler için 10 hazır yapay zekâ komutu', 'Yorum cevabı, hizmet açıklaması, menü çevirisi, hızlı yanıtlar, teklif e-postası ve daha fazlası için kopyalayıp kullanabileceğiniz 10 komut.'],
   'google-ayarlari' => ['Google aramalarında görünmek için 12 site ayarı', 'Search Console kurulumu, site haritası, robots.txt, noindex, yönlendirmeler, soft 404, yapılandırılmış veri ve dizine ekleme isteği: Google’da görünmek için kontrol etmeniz gereken 12 ayar.'],
   'komut-olusturucu' => ['Yapay zekâ komut oluşturucu: iyi komutun 5 parçası', 'ChatGPT, Claude ya da Gemini’den işletmeniz için doğru metni almanın formülü: rol, görev, bağlam, biçim ve sınırlar. Seçimleri yapın, hazır komutu kopyalayın.'],
+  'komut-arsivi' => ['İşletmeler için 100 yapay zekâ komutu', 'Instagram, Google yorumları, WhatsApp, web sitesi, kampanya, otel, restoran, güzellik, emlak ve yönetim için 100 hazır komut; arayın, kopyalayın, kullanın.'],
+  'yapay-zeka-secimi' => ['ChatGPT, Gemini, Claude: hangi iş için hangisi?', 'Üç yapay zekâ aracının ücretsiz sürümleri hangi işte öne çıkıyor: günlük işler, Google hesabıyla çalışmak, uzun ve doğal metin, fotoğraftan okumak.'],
   'ucretsiz-araclar' => ['Ücretli abonelik yerine ücretsiz 5 araç', 'Calendly, Intercom, Mailchimp, Typeform ve Zoom yerine ücretsiz planıyla hemen kullanılabilen 5 araç: Cal.com, tawk.to, Brevo, Tally ve Jitsi Meet; her biri için ilk adım.'],
   'direkt-rezervasyon' => ['Otelde komisyonsuz doğrudan rezervasyonu artırmanın 6 yolu', 'Sizi zaten bulan misafirin rezervasyonu platform yerine doğrudan sizden yapması için web sitesi, Google, dil ve gece gelen sorular üzerine 6 adım.'],
 ];

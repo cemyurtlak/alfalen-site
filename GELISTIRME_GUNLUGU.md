@@ -4,6 +4,22 @@
 
 ---
 
+## Aşama 41 – Rehberler: hangi yapay zekâ hangi iş için (HANGİSİ) + 100 komut arşivi (ARŞİV); açıklamalara “gönder” satırı (26.12.2026)
+**İstek:** Cem araba kullanırken “boş durma, bir şeyler öğren” dedi; ElevenLabs kredisi bittiği için ses gerektirmeyen işler yapıldı.
+
+**Yapılanlar:**
+- Instagram Reels sıralaması ve tutan eğitim videoları üzerine araştırma; öğrenilenler CLAUDE.md'ye yazıldı (DM ile gönderilme sinyali, 15–30 sn ideal uzunluk, ilk 3 sn konuşma + ekranda kanca, özgünlük, deneme Reels'i, Seri özelliği).
+- Takvimdeki 53 bekleyen gönderinin açıklamasına hashtaglerden önce “Bu bilgiye ihtiyacı olan bir işletme sahibine gönder 📤” eklendi.
+- Yeni rehber `/rehber/yapay-zeka-secimi` (ChatGPT, Gemini, Claude: hangi iş için hangisi; yalnızca ücretsiz sürümler). Instagram HANGİSİ kuralı (Ders 4 için; “seç” yanlış eşleşmeye açık olduğu için değiştirildi).
+- Yeni rehber `/rehber/komut-arsivi`: 10 başlıkta 100 hazır komut, arama, başlık süzgeci, `?kategori=` parametresi, her komutta kopyala düğmesi. Komutlar `app/veri/komut-arsivi.json`'da (TR + EN). Instagram ARŞİV kuralı. 10 komut sayfasına arşiv bağlantısı.
+- 7 dil: 39 yeni metin (denetim 0 eksik).
+
+**Değişen dosyalar:** app/views/rehber2.php, app/views/rehber.php, app/views/pages.php, app/veri/komut-arsivi.json (yeni), app/locales/{en,ru,de,es,fr,ar}.json, app/ig-kurallar.json, app/ig-plan.json, CLAUDE.md, GELISTIRME_GUNLUGU.md.
+
+**Test:** Yerelde iki sayfa TR/EN/AR/RU 200; arşivde 100 komut, otel süzgecinde 10, “review” aramasında 2 sonuç, JS hatası yok; site haritasında var.
+
+---
+
 ## Aşama 40 – Yapay Zekâ Dersi 3 (menüyü 5 dile çevir) + komut oluşturucuya çeviri görevi + ÇEVİR kuralı (26.12.2026)
 **İstek:** Cem Ders 3'ü ve serinin devamını onay beklemeden yapmamı istedi (“Onay sormana gerek yok hepsini yap”).
 
