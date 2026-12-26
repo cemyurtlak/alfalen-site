@@ -158,15 +158,22 @@ final class IgYayin {
     foreach ((array)$g['medya'] as $f) if (!is_file(self::medyaDir() . '/' . $g['id'] . '/' . $f)) return false;
     return true;
   }
-  static function durum(): array { return Store::read('ig-yayin', []); }
+  // Aşama 45: durum eskiden 'ig-yayin' deposundaydı; deponun kilit dosyası (.ig-yayin.lock) tara() kilidiyle aynıydı ve
+  // tara() içinden yapılan ilk yazma kendini sonsuza dek bekletiyordu (ilk gönderi hiç yayınlanmadı). Depo ve kilit ayrıldı.
+  const DEPO = 'ig-yayin-durum';
+  static function durum(): array {
+    $d = Store::read(self::DEPO, null);
+    return is_array($d) ? $d : Store::read('ig-yayin', []);   // eski depodaki kayıtlar okunur (kilitsiz)
+  }
   private static function set(string $id, array $v): void {
-    Store::update('ig-yayin', [], function ($s) use ($id, $v) { $s[$id] = $v + ($s[$id] ?? []); return $s; });
+    $eski = Store::read('ig-yayin', []);
+    Store::update(self::DEPO, null, function ($s) use ($id, $v, $eski) { $s = is_array($s) ? $s : $eski; $s[$id] = $v + ($s[$id] ?? []); return $s; });
   }
 
   // Zamanı gelen gönderileri yayınlar. Reels'te konteyner hazır olana kadar sonraki çalışmalarda bekler.
   static function tara(?string $zorla = null): array {
     if (!self::on()) return ['ok' => false, 'not' => 'kapalı'];
-    $kilit = fopen(DATA_DIR . '/.ig-yayin.lock', 'c');
+    $kilit = fopen(DATA_DIR . '/.ig-yayin-tara.lock', 'c');
     if (!flock($kilit, LOCK_EX | LOCK_NB)) return ['ok' => true, 'not' => 'zaten çalışıyor'];
     $sonuc = [];
     try {
@@ -287,7 +294,7 @@ final class IgYayin {
   static function atla(string $id, bool $geri = false): void { self::set($id, ['durum' => $geri ? 'bekliyor' : 'atlandi', 'at' => time(), 'konteyner' => '', 'deneme' => 0]); }
 
   // Yönetimden "Sil": gönderi takvimde gizlenir, hiç yayınlanmaz ve sunucudaki görsel/videoları silinir.
-  // ig-plan.json git'ten geldiği için kayıt dosyadan çıkarılmaz; durum (data/ig-yayin.json) kalıcıdır.
+  // ig-plan.json git'ten geldiği için kayıt dosyadan çıkarılmaz; durum (data/ig-yayin-durum.json) kalıcıdır.
   static function sil(string $id): void {
     $id = preg_replace('/[^a-z0-9\-]/', '', strtolower($id)); if ($id === '') return;
     $dir = self::medyaDir() . "/$id";

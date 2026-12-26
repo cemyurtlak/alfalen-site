@@ -4,6 +4,18 @@
 
 ---
 
+## Aşama 45 – Otomatik yayın kilitlenme hatası düzeltildi (26.12.2026)
+**Sorun:** 26.12 20:30'da yayınlanması gereken ilk API gönderisi (a01) “bekliyor”da kaldı; “Şimdi tara” “zaten çalışıyor” dedi. Sebep: `IgYayin::tara()` kilidi `.ig-yayin.lock` ile durum deposu `Store::update('ig-yayin')` kilidi aynı dosyaydı. tara() kilidi tutarken ilk `set()` çağrısı aynı dosyaya ikinci kez kilit istedi ve süreç kendini sonsuza dek bekledi; kilit hiç bırakılmadığı için sonraki tüm çalışmalar da durdu. Önceki gönderiler Chrome ile elle paylaşıldığı için bu kod yolu ilk kez bugün çalıştı.
+
+**Yapılanlar:**
+- tara() kilidi `.ig-yayin-tara.lock` oldu; durum deposu `ig-yayin-durum` oldu (eski kilit takılı kalan süreçte durduğu için depo adı da değişti). Eski `ig-yayin.json` kayıtları ilk yazmada yeni depoya taşınır.
+- Yerelde test: tara kilidi tutulurken `set()` iki kez yazdı, takılmadı.
+- a01 (Yapay zekâya yazmaman gereken 8 bilgi) gecikmeli olarak yayınlandı (bkz. kontrol).
+
+**Değişen dosyalar:** app/lib/igotomat.php, GELISTIRME_GUNLUGU.md, CLAUDE.md.
+
+---
+
 ## Aşama 44 – Paylaşım takvimi yeniden sıralandı (26.12.2026)
 **İstek:** Cem: gönderiler yapılış sırasına göre eklendi; daha geniş kitle çekmek için sıra doğru mu, kontrol et.
 
