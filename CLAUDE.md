@@ -71,6 +71,6 @@ GitHub Desktop → Commit → Push (depo: cemyurtlak/alfalen-site, dal: main) �
 - İlk 3 saniyede konuşma başlamalı ve kanca ekranda yazıyla da görünmeli (çoğu kişi sessiz izliyor). Kanca fiille ya da “bunu yapmayın” kalıbıyla başlasın; yuvarlak sayılı övünme kancaları zayıf.
 - Özgünlük ödüllendiriliyor: başka platform filigranı, yeniden yükleme yok (bizim videolar kendi çizimimiz, uygun).
 - “Deneme Reels'i” (trial reels) yeni bir biçimi önce takip etmeyenlerde dener; API'de destekleniyor mu bakılmalı (IgYayin'e seçenek olarak eklenebilir).
-- Instagram Reels'i konuya göre gruplayan “Seri” özelliği üzerinde çalışıyor; “Yapay Zekâ Dersi” buna uygun. Yapay zekâ içeriğini etiketlemeyi teşvik ediyor — seslendirme yapay zekâ sesi; etiket kararı Cem'e soruldu.
+- Instagram Reels'i konuya göre gruplayan “Seri” özelliği üzerinde çalışıyor; “Yapay Zekâ Dersi” buna uygun. Gerçekçi yapay zekâ sesi/görüntüsü etiketsizse içerik yeni kitlelere önerilmiyor (2.12.2026); Cem onayıyla Reels `is_ai_generated=true` ile yayınlanıyor (Aşama 42; çizim/animasyon tek başına etiket gerektirmez, ElevenLabs sesi gerektirir).
 - Ders 4 (SEÇ yerine **HANGİSİ**; “seç” kelimesi seçim/seçenek gibi yorumlarla yanlış eşleşebilirdi) ElevenLabs kredisi bekliyor; rehberi ve kuralı hazır.
 

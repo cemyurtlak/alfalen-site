@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 42 – Reels'e otomatik yapay zekâ etiketi (26.12.2026)
+**İstek:** Instagram 2 Aralık 2026'dan beri gerçekçi yapay zekâ sesi/görüntüsü içeren ama etiketlenmemiş içeriği yeni kitlelere önermiyor. Reels seslendirmelerimiz ElevenLabs ile yapıldığı için Cem etiket eklenmesini onayladı.
+
+**Yapılanlar:**
+- `IgYayin` Reels konteynerine `is_ai_generated=true` gönderiyor (Content Publishing API, Haziran 2026'dan beri destekli). Gönderide `"yapay_zeka": false` ile kapatılır; karusellerde varsayılan kapalı, `"yapay_zeka": true` ile açılır.
+- API parametreyi reddederse gönderi etiketsiz yayınlanır ve Cem'e “etiketi uygulamadan elle ekleyin” uyarısı gider (yayın aksamasın diye).
+- ig-plan.json açıklamasına kural eklendi.
+
+**Değişen dosyalar:** app/lib/igotomat.php, app/ig-plan.json, GELISTIRME_GUNLUGU.md, CLAUDE.md.
+
+**Test:** php -l temiz. Canlı doğrulama ilk Reels yayınında (d01, 28.12.2026 13:00): yayın sonrası medyanın `is_ai_generated` alanı kontrol edilecek.
+
+---
+
 ## Aşama 41 – Rehberler: hangi yapay zekâ hangi iş için (HANGİSİ) + 100 komut arşivi (ARŞİV); açıklamalara “gönder” satırı (26.12.2026)
 **İstek:** Cem araba kullanırken “boş durma, bir şeyler öğren” dedi; ElevenLabs kredisi bittiği için ses gerektirmeyen işler yapıldı.
 

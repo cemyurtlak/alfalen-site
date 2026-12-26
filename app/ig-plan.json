@@ -1,5 +1,5 @@
 {
- "_aciklama": "Instagram paylaşım takvimi (@alfalen.web). Üretim: Claude outputs/instagram/plan (uret.py). Medya sunucuda /ig-medya/<id>/ altında; /yonetim/instagram’dan yüklenir. kapali: true → video henüz hazır değil; video /ig-medya/<id>/ altına yüklenince yayınlanır.",
+ "_aciklama": "Instagram paylaşım takvimi (@alfalen.web). Üretim: Claude outputs/instagram/plan (uret.py). Medya sunucuda /ig-medya/<id>/ altında; /yonetim/instagram’dan yüklenir. kapali: true → video henüz hazır değil; video /ig-medya/<id>/ altına yüklenince yayınlanır. Reels varsayılan olarak Instagram’ın yapay zekâ etiketiyle (is_ai_generated) yayınlanır, çünkü seslendirme ElevenLabs ile yapılıyor; kapatmak için gönderiye \"yapay_zeka\": false. Karusellerde etiket için \"yapay_zeka\": true.",
  "gonderiler": [
   {
    "id": "c03-balkar",

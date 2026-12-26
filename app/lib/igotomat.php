@@ -210,7 +210,15 @@ final class IgYayin {
       if ($tur === 'reels') {
         $q = ['media_type' => 'REELS', 'video_url' => self::url($g, $m[0]), 'caption' => $kap, 'share_to_feed' => 'true'];
         if (!empty($g['kapak'])) $q['cover_url'] = self::url($g, (string)$g['kapak']);
+        // Yapay zekâ etiketi (Aşama 42): Reels'lerimizin seslendirmesi ElevenLabs ile üretiliyor; Instagram gerçekçi
+        // yapay zekâ sesini etiketsiz paylaşanların yeni kitlelere önerilmesini kısıtlıyor. Planda "yapay_zeka": false ile kapatılır.
+        if (($g['yapay_zeka'] ?? true) !== false) $q['is_ai_generated'] = 'true';
         $r = Instagram::api('POST', "$me/media", $q);
+        if (!$r['ok'] && isset($q['is_ai_generated']) && stripos((string)$r['error'], 'is_ai_generated') !== false) {
+          unset($q['is_ai_generated']);   // API parametreyi reddederse etiketsiz yayınla, Cem'e haber ver
+          $r = Instagram::api('POST', "$me/media", $q);
+          if ($r['ok']) Instagram::uyar('ℹ️ Instagram yapay zekâ etiketi API ile eklenemedi: ' . ($g['baslik'] ?? $id), 'Gönderi etiketsiz yayınlanıyor; uygulamadan “Yapay zekâ bilgisi” etiketini elle ekleyin.');
+        }
       } elseif ($tur === 'carousel' && count($m) > 1) {
         $ch = [];
         foreach (array_slice($m, 0, 10) as $f) {
@@ -218,7 +226,9 @@ final class IgYayin {
           if (!$c['ok']) return $hata('carousel öğesi: ' . $c['error']);
           $ch[] = $c['data']['id'];
         }
-        $r = Instagram::api('POST', "$me/media", ['media_type' => 'CAROUSEL', 'children' => implode(',', $ch), 'caption' => $kap]);
+        $q = ['media_type' => 'CAROUSEL', 'children' => implode(',', $ch), 'caption' => $kap];
+        if (!empty($g['yapay_zeka'])) $q['is_ai_generated'] = 'true';   // karuseller varsayılan olarak etiketsiz (ekran görüntüsü/tasarım)
+        $r = Instagram::api('POST', "$me/media", $q);
       } else {
         $r = Instagram::api('POST', "$me/media", ['image_url' => self::url($g, $m[0]), 'caption' => $kap]);
       }
