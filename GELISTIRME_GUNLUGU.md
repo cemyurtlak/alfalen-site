@@ -4,6 +4,19 @@
 
 ---
 
+## Aşama 43 – Yapay Zekâ Dersi 4: Hangi yapay zekâ hangi iş için (Reels) (26.12.2026)
+**İstek:** Cem üçüncü ElevenLabs hesabını bağladı (“ucuncu elevenlas”); Ders 4 seslendirildi ve üretildi.
+
+**Yapılanlar:**
+- Reels d04-hangisi (18.01.2027 13:00): üç araç kartı + “Hangisi en iyi?” üstü çiziliyor → “Hangi iş için?”; iş → araç eşleştirmesi (günlük işler/sesli sohbet → ChatGPT, Google hesabı → Gemini, uzun doğal metin → Claude); iki taslak, iyisi seçiliyor; “üçünün de ücretsiz sürümü var”; yorum kutusuna HANGİSİ. Öğrenilenlere uygun olarak seslendirme 24 sn (toplam 28 sn), konuşma ilk saniyede başlıyor.
+- Açıklamada HANGİSİ kancası ve “gönder” satırı; DM → /rehber/yapay-zeka-secimi + komut oluşturucu (Aşama 41).
+
+**Değişen dosyalar:** app/ig-plan.json, GELISTIRME_GUNLUGU.md (video: Claude outputs/instagram/plan/d04-hangisi).
+
+**Test:** 6 kare incelendi; panel yüklemesi sonrası “bekliyor”.
+
+---
+
 ## Aşama 42 – Reels'e otomatik yapay zekâ etiketi (26.12.2026)
 **İstek:** Instagram 2 Aralık 2026'dan beri gerçekçi yapay zekâ sesi/görüntüsü içeren ama etiketlenmemiş içeriği yeni kitlelere önermiyor. Reels seslendirmelerimiz ElevenLabs ile yapıldığı için Cem etiket eklenmesini onayladı.
 
