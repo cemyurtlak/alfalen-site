@@ -4,6 +4,17 @@
 
 ---
 
+## Aşama 50 – Örnek Reels incelemesi ve Alfalen karakteri (27.12.2026)
+**İstek:** Cem @online.ai.dersim'in Reels'ini gönderdi: tarzı ve kendine özel karakteri güzel, eğitim içeriğinden işimize yarayanları al, video tarzını incele.
+
+**Yapılanlar:** Videonun 7 karesi ve açıklaması, profil incelendi; öğrenilenler CLAUDE.md'ye yazıldı (karikatür karakter, sonucu gösteren kanca + döngü, numaralı rozet + yüzen ekran kartı, baştan sona “Yorumlara X yaz” hapı, dürüstlük notu). Cem'in fotoğrafından Gemini'de Pixar tarzı karakteri üretildi (3 poz), yeşil zeminden saydam PNG'ye kesildi, Ders 6 görseliyle örnek kare hazırlandı.
+
+**Değişen dosyalar:** CLAUDE.md, GELISTIRME_GUNLUGU.md. Cihazda: Claude outputs/karakter/ (poz1-3.png, karakter-pozlar.jpg, ornek-kare.jpg).
+
+**Test:** Saydam kesim üç pozda da temiz (yeşil taşma giderildi); örnek kare 1080×1920 render edildi.
+
+---
+
 ## Aşama 49 – Yapay Zekâ Dersi 6: Telefon fotoğrafını vitrin fotoğrafına çevir + FOTO kuralı (27.12.2026)
 **İstek:** Cem: Ders 6'yı fotoğrafı da bularak kendin yap, onay sorma. (Öncesinde sanal sunucu / kendi yüzüyle konuşan video fikri konuşuldu; Cem eski sistemle devam dedi.)
 
