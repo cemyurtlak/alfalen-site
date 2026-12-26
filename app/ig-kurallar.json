@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Instagram yorum → DM kuralları (@alfalen.web). Yorumda 'kelimeler'den biri ayrı kelime olarak geçerse kişiye 'dm' metni Instagram DM'den gönderilir (yorum başına 1 mesaj, 7 gün içinde), yorumun altına 'yorum_cevaplari'ndan biri yazılır. Büyük/küçük harf ve i/ı/İ farkı önemsizdir. 'bildir': true ise Cem'e WhatsApp bildirimi gider. 'medya': [gönderi kimlikleri] yazılırsa kural yalnız o gönderilerde çalışır. 'kapali': true kuralı durdurur. {kullanici} → @kullaniciadi, {site} → https://alfalen.com",
+  "_aciklama": "Instagram yorum → DM kuralları (@alfalen.web). Yorumda 'kelimeler'den biri ayrı kelime olarak geçerse kişiye 'dm' metni Instagram DM'den gönderilir (yorum başına 1 mesaj, 7 gün içinde), yorumun altına 'yorum_cevaplari'ndan biri yazılır. Büyük/küçük harf ve i/ı/İ farkı önemsizdir. 'bildir': true ise Cem'e WhatsApp bildirimi gider. 'medya': [gönderi kimlikleri] yazılırsa kural yalnız o gönderilerde çalışır. 'kapali': true kuralı durdurur. {kullanici} → @kullaniciadi, {site} → https://alfalen.com Kelime ekleriyle de tanınır (rehberi, ayarları, fiyatı…). 'genel': true olan kural (REHBER) gönderinin açıklamasında 'yorumlara X yaz' varsa o X'in kuralına döner; 'gönder', 'link', 'ben de istiyorum' gibi genel istekler de öyle.",
   "kurallar": [
     {
       "ad": "GOOGLE",
@@ -189,7 +189,8 @@
       "yorum_cevaplari": [
         "DM'den gönderdim 📩",
         "Mesajlara bak 📩"
-      ]
+      ],
+      "genel": true
     }
   ]
 }

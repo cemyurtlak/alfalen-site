@@ -33,17 +33,57 @@ final class Instagram {
     return trim(preg_replace('/[^A-Z0-9]+/u', ' ', $s));
   }
 
-  // Yorum hangi kurala uyuyor? Kelime yorumun içinde ayrı bir kelime olarak geçmeli (ör. "GOOGLE lütfen" olur, "googlemaps" olmaz)
-  static function eslesen(string $yorum, ?string $medya = null): ?array {
-    $n = ' ' . self::normal($yorum) . ' ';
-    foreach (self::kurallar() as $k) {
-      if (!empty($k['medya']) && $medya !== null && !in_array($medya, (array)$k['medya'], true)) continue;
-      foreach ((array)($k['kelimeler'] ?? []) as $w) {
-        $w = self::normal((string)$w);
-        if ($w !== '' && str_contains($n, " $w ")) return $k;
-      }
+  // Yorum hangi kurala uyuyor? (Aşama 35)
+  // 1) Anahtar kelime ayrı kelime olarak ya da Türkçe ekiyle geçer: "REHBER", "rehberi gönder", "ayarları atar mısın", "fiyatı nedir".
+  //    Ek yalnız bilinen hâl/çoğul/iyelik eklerinden olabilir; böylece "görüntü" GÖRÜN'ü, "sitemiz" SİTEM'i tetiklemez.
+  // 2) Gönderiye özel: yorum genel bir istekse ("rehber", "gönder", "link", "ben de istiyorum"…) gönderinin açıklamasındaki
+  //    "yorumlara X yaz" kelimesinin rehberi gider; genel REHBER (tüm rehberler) yalnız gönderide kelime yoksa gider.
+  const EKLER = '/^(LAR|LER)?(I|U|E|A|IN|UN|NI|NU|YI|YU|YA|YE|NA|NE|DA|DE|TA|TE|DAN|DEN|TAN|TEN|INI|UNU|INIZ|UNUZ|NIZ|NUZ|IMIZ|UMUZ|M|IM|UM|MI|MU|N|NIN|NUN)?$/';
+  const ISTEK = ['REHBER', 'GONDER', 'YOLLA', 'AT', 'ATAR', 'ATARMISIN', 'ATARMISINIZ', 'ATIN', 'ATABILIR', 'ATABILIRMISIN', 'LINK', 'BAGLANTI', 'DM', 'ISTIYORUM', 'ISTERIM', 'BENDE', 'BEN DE', 'ILETIR'];
+  static function kelimeVar(string $n, string $w): bool {
+    if ($w === '' ) return false;
+    if (str_contains($n, " $w ")) return true;                      // tam kelime (çok kelimeliler dahil: "ALAN ADI")
+    if (str_contains($w, ' ') || mb_strlen($w) < 4) return false;  // kısa kelimelere ek eşleşmesi yok
+    foreach (explode(' ', trim($n)) as $t)
+      if (str_starts_with($t, $w) && preg_match(self::EKLER, substr($t, strlen($w)))) return true;
+    return false;
+  }
+  static function kuralKelime(string $n, array $k): bool {
+    foreach ((array)($k['kelimeler'] ?? []) as $w) if (self::kelimeVar($n, self::normal((string)$w))) return true;
+    return false;
+  }
+  // Gönderi açıklamasındaki "yorumlara X yaz" kelimesinin kuralı
+  static function gonderiKurali(string $aciklama, array $kurallar): ?array {
+    if ($aciklama === '' || !preg_match_all('/YORUMLARA ([A-Z0-9]+(?: [A-Z0-9]+)?) YAZ/', self::normal($aciklama), $m)) return null;
+    foreach (array_reverse($m[1]) as $x) {          // açıklamadaki son çağrı esas
+      $x = ' ' . $x . ' ';
+      foreach ($kurallar as $k) if (empty($k['genel']) && self::kuralKelime($x, $k)) return $k;
     }
     return null;
+  }
+  static function eslesen(string $yorum, ?string $medya = null, ?string $aciklama = null): ?array {
+    $n = ' ' . self::normal($yorum) . ' ';
+    $kurallar = array_values(array_filter(self::kurallar(), fn($k) => empty($k['medya']) || $medya === null || in_array($medya, (array)$k['medya'], true)));
+    $bulunan = null;
+    foreach ($kurallar as $k) if (self::kuralKelime($n, $k)) { $bulunan = $k; break; }
+    if ($bulunan && empty($bulunan['genel'])) return $bulunan;      // belirli bir kelime yazılmış
+    if ($aciklama === null && $medya !== null) $aciklama = self::aciklama($medya);
+    $istek = $bulunan !== null;
+    if (!$istek) foreach (self::ISTEK as $w) if (self::kelimeVar($n, $w)) { $istek = true; break; }
+    if ($istek && ($g = self::gonderiKurali((string)$aciklama, $kurallar))) return $g;
+    return $bulunan;                                                // genel REHBER ya da hiçbiri
+  }
+  // Gönderi açıklaması (önbellekli; tarama sırasında doldurulur, webhook'ta gerekirse API'den alınır)
+  static function aciklama(string $mid): string {
+    if ($mid === '') return '';
+    $c = Store::read('ig-aciklama', []);
+    if (isset($c[$mid])) return (string)$c[$mid];
+    if (!self::on()) return '';
+    $r = self::api('GET', $mid, ['fields' => 'caption']);
+    if (!$r['ok']) return '';
+    $t = (string)($r['data']['caption'] ?? '');
+    $c[$mid] = $t; Store::write('ig-aciklama', array_slice($c, -150, null, true));
+    return $t;
   }
 
   static function api(string $method, string $path, array $q = [], ?array $json = null): array {
@@ -98,7 +138,7 @@ final class Instagram {
     try {
       @touch(DATA_DIR . '/.ig-tick');
       self::tokenYenile();
-      $r = self::api('GET', env('IG_USER_ID') . '/media', ['fields' => 'id,timestamp,comments_count,permalink', 'limit' => 25]);
+      $r = self::api('GET', env('IG_USER_ID') . '/media', ['fields' => 'id,timestamp,comments_count,permalink,caption', 'limit' => 25]);
       $durum = Store::read('ig-durum', []);
       $durum['son_tarama'] = time();
       if (!$r['ok']) {
@@ -110,7 +150,9 @@ final class Instagram {
       unset($durum['son_hata']);
       $sayac = $durum['sayac'] ?? [];
       $islenen = Store::read('ig-islenen', []);
-      $yeni = 0; $yanit = 0;
+      $yeni = 0; $yanit = 0; $acik = Store::read('ig-aciklama', []);
+      foreach ($r['data']['data'] ?? [] as $m) if (isset($m['caption'])) $acik[(string)$m['id']] = (string)$m['caption'];
+      Store::write('ig-aciklama', array_slice($acik, -150, null, true));
       foreach ($r['data']['data'] ?? [] as $m) {
         $mid = (string)$m['id'];
         if (strtotime((string)($m['timestamp'] ?? '')) < time() - self::MEDYA_GUN * 86400) continue;

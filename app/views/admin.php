@@ -97,7 +97,7 @@ function admin_instagram(): string {
   $h .= '<form method="post" action="/yonetim/instagram/tara"><button class="btn" type="submit">Şimdi tara</button></form>';
   $k = '';
   foreach (Instagram::kurallar() as $r) $k .= '<li><b>' . esc($r['ad'] ?? '') . '</b> · kelimeler: ' . esc(implode(', ', (array)($r['kelimeler'] ?? []))) . (!empty($r['bildir']) ? ' · WhatsApp bildirimi' : '') . '<br><small style="white-space:pre-line;color:#555">' . esc((string)($r['dm'] ?? '')) . '</small></li>';
-  $kurallar = '<p style="font-size:.85rem;color:#666">Kurallar app/ig-kurallar.json dosyasında. Yorumda kelime geçince kişiye DM gider (yorum başına bir kez, yorumdan sonraki 7 gün içinde) ve yorumun altına kısa cevap yazılır.</p><ul class="durum">' . $k . '</ul>';
+  $kurallar = '<p style="font-size:.85rem;color:#666">Kurallar app/ig-kurallar.json dosyasında. Yorumda kelime geçince kişiye DM gider (yorum başına bir kez, yorumdan sonraki 7 gün içinde) ve yorumun altına kısa cevap yazılır. Kelime ekli hâliyle de tanınır (rehberi, ayarları, fiyatı). “Rehber”, “gönder”, “link”, “ben de istiyorum” gibi genel isteklerde o gönderinin açıklamasındaki kelimenin rehberi gider.</p><ul class="durum">' . $k . '</ul>';
   $l = '';
   foreach (array_slice($d['kayit'], 0, 100) as $e) $l .= '<li>' . esc($tarih((int)$e['at'])) . ' · ' . (($e['ok'] ?? false) ? '✅' : '⚠️') . ' ' . (!empty($e['kullanici']) ? '<a href="https://instagram.com/' . esc($e['kullanici']) . '" target="_blank" rel="noopener">@' . esc($e['kullanici']) . '</a> · ' : '')
     . esc($e['kural'] ?? $e['tur'] ?? '') . ' · ' . esc($e['not'] ?? '') . (!empty($e['yorum']) ? '<br><small>“' . esc($e['yorum']) . '”</small>' : '') . '</li>';

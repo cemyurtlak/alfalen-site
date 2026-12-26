@@ -4,6 +4,21 @@
 
 ---
 
+## Aşama 35 – Instagram yorum kelimeleri: ekli hâller ve gönderiye özel rehber (26.12.2026)
+**İstek:** Cem: "rehber" yazan hangi gönderinin altına yazdıysa o konunun rehberini mi alıyor, "rehberi gönder" yazarsa da gider mi? Cevap: hayır — kelime gönderiden bağımsızdı ve yalnız tam hâli tanınıyordu. Cem: "Evet yap, en baştan böyle olmalıydı."
+
+**Yapılanlar (app/lib/instagram.php):**
+- Kelimeler Türkçe ekleriyle de tanınır: "rehberi", "ayarları", "fiyatı nedir", "komutları gönder", "googleda". Ek yalnız bilinen hâl/çoğul/iyelik eklerinden olabilir (EKLER düzenli ifadesi); 4 harften kısa kelimelerde ek aranmaz. Böylece "görüntü" GÖRÜN'ü, "sitemiz" SİTEM'i, "harika paylaşım" hiçbir kuralı tetiklemez.
+- Gönderiye özel rehber: yorum genel bir istekse (REHBER kelimesi ya da gönder, yolla, at/atar mısın, link, bağlantı, DM, istiyorum, ben de…) gönderinin açıklamasındaki son "yorumlara X yaz" kelimesinin kuralı çalışır. Örn. AYAR gönderisinin altına "rehberi gönder" → 12 site ayarı rehberi. Gönderide kelime yoksa "rehber" eskisi gibi tüm rehberler sayfasını gönderir.
+- REHBER kuralına `"genel": true` eklendi. Gönderi açıklamaları tarama sırasında `data/ig-aciklama` önbelleğine yazılır (webhook'ta gerekirse API'den alınır).
+- Yönetim panelindeki Kurallar açıklaması güncellendi.
+
+**Değişen dosyalar:** app/lib/instagram.php, app/ig-kurallar.json, app/views/admin.php, GELISTIRME_GUNLUGU.md, CLAUDE.md.
+
+**Test:** 18 örnek yorumla yerelde: "REHBER"/"rehberi gönder"/"ben de istiyorum" (AYAR gönderisi) → AYAR; "link atar mısın" (GÖRÜN gönderisi) → GÖRÜN; "rehber" (kelimesiz gönderi) → REHBER; "ayarları atar mısın" → AYAR; "fiyatı nedir" → FİYAT; "görüntü çok güzel", "sitemiz var zaten", "harika paylaşım" → eşleşme yok. php -l temiz.
+
+---
+
 ## Aşama 34 – Yeni rehber: Google aramalarında görünmek için 12 site ayarı + AYAR carousel'i (26.12.2026)
 **İstek:** Cem: Search Console'da öğrendiklerimizle rehbere Google aramalarında görünmek için gereken site ayarlarını anlatan bir sayfa eklensin; Instagram'da "yorumlara yaz, gönderelim" diye paylaşılsın.
 
