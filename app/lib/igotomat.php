@@ -154,6 +154,11 @@ final class IgYayin {
     return $j['gonderiler'] ?? [];
   }
   static function medyaDir(): string { return PUBLIC_DIR . '/ig-medya'; }
+  // Ortak çalışan (collab) daveti (Aşama 46): planda "ortak": ["cemyurtlak"]. Instagram en fazla 3 kullanıcı kabul eder.
+  static function ortak(array $g): string {
+    $l = array_slice(array_values(array_filter(array_map(fn($u) => preg_replace('/[^a-z0-9._]/', '', strtolower(ltrim((string)$u, '@'))), (array)($g['ortak'] ?? [])))), 0, 3);
+    return implode(',', $l);
+  }
   static function medyaVar(array $g): bool {
     foreach ((array)$g['medya'] as $f) if (!is_file(self::medyaDir() . '/' . $g['id'] . '/' . $f)) return false;
     return true;
@@ -220,7 +225,13 @@ final class IgYayin {
         // Yapay zekâ etiketi (Aşama 42): Reels'lerimizin seslendirmesi ElevenLabs ile üretiliyor; Instagram gerçekçi
         // yapay zekâ sesini etiketsiz paylaşanların yeni kitlelere önerilmesini kısıtlıyor. Planda "yapay_zeka": false ile kapatılır.
         if (($g['yapay_zeka'] ?? true) !== false) $q['is_ai_generated'] = 'true';
+        if ($ort = self::ortak($g)) $q['collaborators'] = $ort;
         $r = Instagram::api('POST', "$me/media", $q);
+        if (!$r['ok'] && isset($q['collaborators']) && stripos((string)$r['error'], 'collaborat') !== false) {
+          unset($q['collaborators']);   // ortak çalışan eklenemezse gönderi ortaksız yayınlanır
+          $r = Instagram::api('POST', "$me/media", $q);
+          if ($r['ok']) Instagram::uyar('ℹ️ Ortak çalışan eklenemedi: ' . ($g['baslik'] ?? $id), 'Gönderi yalnızca @alfalen.web’de yayınlanıyor.');
+        }
         if (!$r['ok'] && isset($q['is_ai_generated']) && stripos((string)$r['error'], 'is_ai_generated') !== false) {
           unset($q['is_ai_generated']);   // API parametreyi reddederse etiketsiz yayınla, Cem'e haber ver
           $r = Instagram::api('POST', "$me/media", $q);
@@ -235,9 +246,12 @@ final class IgYayin {
         }
         $q = ['media_type' => 'CAROUSEL', 'children' => implode(',', $ch), 'caption' => $kap];
         if (!empty($g['yapay_zeka'])) $q['is_ai_generated'] = 'true';   // karuseller varsayılan olarak etiketsiz (ekran görüntüsü/tasarım)
+        if ($ort = self::ortak($g)) $q['collaborators'] = $ort;
         $r = Instagram::api('POST', "$me/media", $q);
       } else {
-        $r = Instagram::api('POST', "$me/media", ['image_url' => self::url($g, $m[0]), 'caption' => $kap]);
+        $q = ['image_url' => self::url($g, $m[0]), 'caption' => $kap];
+        if ($ort = self::ortak($g)) $q['collaborators'] = $ort;
+        $r = Instagram::api('POST', "$me/media", $q);
       }
       if (!$r['ok']) return $hata($r['error']);
       $kon = (string)$r['data']['id'];
@@ -255,6 +269,7 @@ final class IgYayin {
     self::set($id, ['durum' => 'yayinda', 'medya_id' => $mid, 'link' => (string)($l['data']['permalink'] ?? ''), 'at' => time(), 'hata' => '']);
     Instagram::kaydet(['tur' => 'yayin', 'kural' => $g['baslik'] ?? $id, 'medya' => (string)($l['data']['permalink'] ?? ''), 'ok' => true, 'not' => 'Gönderi yayınlandı']);
     if (!empty($g['bildir'])) Instagram::uyar('✅ Instagram’da yayınlandı: ' . ($g['baslik'] ?? $id), (string)($l['data']['permalink'] ?? ''));
+    if ($ort = self::ortak($g)) Instagram::uyar('🤝 Ortak gönderi daveti: ' . ($g['baslik'] ?? $id), 'Bağlantıyı @' . str_replace(',', ', @', $ort) . ' hesabıyla açın ve gönderideki daveti kabul edin (bildirim gelmeyebilir): ' . (string)($l['data']['permalink'] ?? ''));
     return 'yayinda';
   }
 

@@ -4,6 +4,20 @@
 
 ---
 
+## Aşama 46 – Seçili gönderiler @cemyurtlak ile ortak (collab) yayınlanıyor (26.12.2026)
+**İstek:** Cem, @cemyurtlak takipçilerini @alfalen.web'e yönlendirmek için gönderilere ortak çalışan eklenmesini istedi; öneri üzerine yalnızca güçlü gönderilerde (Yapay Zekâ Dersi + animasyonlu Reels) yapılması kararlaştırıldı.
+
+**Yapılanlar:**
+- `IgYayin::ortak()`; planda `"ortak": ["cemyurtlak"]` olan gönderinin konteynerine `collaborators` eklenir (Reels, karusel, tek görsel). API reddederse gönderi ortaksız yayınlanır ve uyarı gider.
+- Yayından sonra Cem'e WhatsApp: “Ortak gönderi daveti … bağlantıyı açıp kabul edin” (API ile gönderilen davetlerde Instagram bildirimi gelmeyebiliyor).
+- d01–d04 ve r01–r04'e `ortak` eklendi.
+
+**Değişen dosyalar:** app/lib/igotomat.php, app/ig-plan.json, GELISTIRME_GUNLUGU.md.
+
+**Test:** php -l temiz; `ortak()` kullanıcı adını temizliyor ve 3 ile sınırlıyor. Canlı doğrulama 28.12 13:00 Ders 1 yayınında.
+
+---
+
 ## Aşama 45 – Otomatik yayın kilitlenme hatası düzeltildi (26.12.2026)
 **Sorun:** 26.12 20:30'da yayınlanması gereken ilk API gönderisi (a01) “bekliyor”da kaldı; “Şimdi tara” “zaten çalışıyor” dedi. Sebep: `IgYayin::tara()` kilidi `.ig-yayin.lock` ile durum deposu `Store::update('ig-yayin')` kilidi aynı dosyaydı. tara() kilidi tutarken ilk `set()` çağrısı aynı dosyaya ikinci kez kilit istedi ve süreç kendini sonsuza dek bekledi; kilit hiç bırakılmadığı için sonraki tüm çalışmalar da durdu. Önceki gönderiler Chrome ile elle paylaşıldığı için bu kod yolu ilk kez bugün çalıştı.
 

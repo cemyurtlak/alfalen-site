@@ -1,5 +1,5 @@
 {
- "_aciklama": "Instagram paylaşım takvimi (@alfalen.web). Üretim: Claude outputs/instagram/plan (uret.py). Medya sunucuda /ig-medya/<id>/ altında; /yonetim/instagram’dan yüklenir. kapali: true → video henüz hazır değil; video /ig-medya/<id>/ altına yüklenince yayınlanır. Reels varsayılan olarak Instagram’ın yapay zekâ etiketiyle (is_ai_generated) yayınlanır, çünkü seslendirme ElevenLabs ile yapılıyor; kapatmak için gönderiye \"yapay_zeka\": false. Karusellerde etiket için \"yapay_zeka\": true.",
+ "_aciklama": "Instagram paylaşım takvimi (@alfalen.web). Üretim: Claude outputs/instagram/plan (uret.py). Medya sunucuda /ig-medya/<id>/ altında; /yonetim/instagram’dan yüklenir. kapali: true → video henüz hazır değil; video /ig-medya/<id>/ altına yüklenince yayınlanır. Reels varsayılan olarak Instagram’ın yapay zekâ etiketiyle (is_ai_generated) yayınlanır, çünkü seslendirme ElevenLabs ile yapılıyor; kapatmak için gönderiye \"yapay_zeka\": false. Karusellerde etiket için \"yapay_zeka\": true. \"ortak\": [\"cemyurtlak\"] → gönderi @cemyurtlak ile ortak (collab) yayınlanır; davet Cem tarafından kabul edilmeli (WhatsApp’a bağlantı gelir). Yalnızca Yapay Zekâ Dersi ve animasyonlu Reels’te kullanılır.",
  "gonderiler": [
   {
    "id": "a01-yazma",
@@ -40,7 +40,10 @@
     "komut-5-parca.mp4"
    ],
    "kapak": "kapak.jpg",
-   "bildir": true
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
   },
   {
    "id": "p03-google-rakip",
@@ -109,7 +112,10 @@
     "site-icinde-ne-var.mp4"
    ],
    "kapak": "kapak.jpg",
-   "bildir": true
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
   },
   {
    "id": "c03-balkar",
@@ -135,7 +141,10 @@
     "ucretsiz-arac.mp4"
    ],
    "kapak": "kapak.jpg",
-   "bildir": true
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
   },
   {
    "id": "p04-yildiz",
@@ -245,7 +254,10 @@
     "menu-cevir.mp4"
    ],
    "kapak": "kapak.jpg",
-   "bildir": true
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
   },
   {
    "id": "p07-vitrin-dis",
@@ -302,7 +314,10 @@
     "misafir-yolu.mp4"
    ],
    "kapak": "kapak.jpg",
-   "bildir": true
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
   },
   {
    "id": "p09-dis",
@@ -349,7 +364,10 @@
     "hangisi.mp4"
    ],
    "kapak": "kapak.jpg",
-   "bildir": true
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
   },
   {
    "id": "p11-vitrin-restoran",
@@ -375,7 +393,10 @@
     "100-kisi.mp4"
    ],
    "kapak": "kapak.jpg",
-   "bildir": true
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
   },
   {
    "id": "p12-whatsapp",
@@ -433,7 +454,10 @@
     "kimin-elinde.mp4"
    ],
    "kapak": "kapak.jpg",
-   "bildir": true
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
   },
   {
    "id": "p14-domain",
