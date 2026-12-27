@@ -4,6 +4,12 @@
 
 ---
 
+## Aşama 54 – Yönetim panelinden mesaj silme (27.12.2026)
+- **İstek:** Panelde bekleyen gereksiz mesajları silebilmek.
+- **Yapılanlar:** Her mesaj kartının altına "Sil" düğmesi (onay sorar, kalıcı siler; gelen mesajlarda da spam sekmesinde de). Spam sekmesine "Tüm spam mesajları sil (N)" düğmesi. Yeni rotalar `POST /yonetim/mesaj-sil` ve `POST /yonetim/spam-temizle`. Eski kayıtlarda `id` olmayabildiği için `mesaj_anahtar()` (id yoksa tarih+telefon+metin özetinden anahtar).
+- **Değişen dosyalar:** `app/views/admin.php`, `app/router.php`, `css/site.css` (`.btn-sil`).
+- **Test:** Yerel: id'li ve id'siz mesaj silindi, toplu spam temizliği yalnız spamları sildi, sözdizimi temiz.
+
 ## Aşama 53 – Yönetim panelinde spam mesajları ayrı bölüme alındı (27.12.2026)
 - **İstek:** Mesajlar sayfasında spam çok birikmiş ve karışık görünüyor; Mesajlar'da yalnız normal mesajlar, alt başlık "Spam"e girilince spam mesajlar görünsün.
 - **Yapılanlar:** `/yonetim` artık yalnız spam olmayan mesajları listeliyor. Başlığın altına "Gelen mesajlar (N) / Spam (N)" alt sekmeleri eklendi. Yeni `/yonetim/spam` sayfası spam olarak ayrılan mesajları ("Spam değil" düğmesiyle) ve engelli adres listesini gösteriyor. "Spam değil" denince mesaj gelen mesajlara geçiyor; "Kaldır" (engel kaldırma) sonrası spam sayfasına dönülüyor.

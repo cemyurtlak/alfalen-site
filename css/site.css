@@ -538,6 +538,7 @@ html,body{overflow-x:clip}
 .yonetim .wrap.dar{max-width:1200px}
 .yon-nav{display:flex;gap:1.2rem;padding:1rem 0;border-bottom:1px solid #ddd;margin-bottom:1rem}
 .yon-nav a{font-weight:600;color:var(--ink)}.yon-nav a[aria-current]{color:var(--violet)}
+.msg-kart form{margin:.4rem 0 0}.btn-sil{background:#fff;color:#b42318;border:1px solid #f1b5ae;font-size:.8rem;padding:.3rem .8rem}.btn-sil:hover{background:#fdecea}
 .yon-alt{display:flex;gap:.5rem;margin:.2rem 0 1rem}.yon-alt a{font-size:.9rem;font-weight:600;padding:.35rem .8rem;border-radius:999px;background:#F1EEFB;color:var(--ink);text-decoration:none}.yon-alt a[aria-current]{background:var(--violet);color:#fff}
 .yonetim .uyari{background:#fff4d6;border-radius:10px;padding:.7rem 1rem}
 .tarama{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}.tarama summary{font-weight:700;cursor:pointer}

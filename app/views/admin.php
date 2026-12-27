@@ -9,6 +9,9 @@ function admin_login(string $err = ''): string {
     . ($err ? '<p class="uyari hata" role="alert">' . esc($err) . '</p>' : '')
     . '<form class="form" method="post" action="/yonetim/giris"><div class="alan alan-tam"><label for="sifre">Şifre</label><input id="sifre" name="sifre" type="password" autocomplete="current-password" required></div><div class="alan-tam"><button class="btn" type="submit">Giriş</button></div></form>');
 }
+// Eski kayıtlarda id olmayabilir: silme için kalıcı bir anahtar
+function mesaj_anahtar(array $m): string { return (string)($m['id'] ?? '') !== '' ? (string)$m['id'] : 'k' . substr(md5(($m['at'] ?? '') . '|' . ($m['phone'] ?? '') . '|' . ($m['message'] ?? '')), 0, 12); }
+
 // Aşama 53: /yonetim yalnız normal mesajları, /yonetim/spam spam olarak ayrılanları ve engelli adresleri gösterir
 function admin_messages(bool $spamMi = false): string {
   $hepsi = array_reverse(Store::read('messages', []));
@@ -20,11 +23,13 @@ function admin_messages(bool $spamMi = false): string {
     $spam = !empty($m['spam']) ? '<p style="margin:.4rem 0;padding:.5rem .7rem;border-radius:8px;background:#fff3cd;color:#7a5a00;font-size:.85rem">🚫 <b>Spam olarak ayrıldı</b> (bildirim gönderilmedi, gönderen adres engellendi): ' . esc($m['spam'])
       . ' <form method="post" action="/yonetim/spam-degil" style="display:inline"><input type="hidden" name="id" value="' . esc($m['id'] ?? '') . '"><button class="btn" type="submit" style="margin-left:.4rem">Spam değil</button></form></p>' : '';
     $rows .= '<article class="msg-kart' . (!empty($m['done']) ? ' bitti' : '') . '"><header><b>' . esc($m['name'] ?? '') . '</b>' . (!empty($m['company']) ? ' · ' . esc($m['company']) : '')
-      . ' · <a href="https://wa.me/' . esc($tel) . '" target="_blank" rel="noopener">' . esc($m['phone'] ?? '') . '</a><small>' . esc(date('d.m.Y H:i', strtotime((string)($m['at'] ?? '')) ?: 0)) . ' · ' . esc($m['topic'] ?? '') . '</small></header>' . $spam . '<p>' . nl2br(esc($m['message'] ?? '')) . '</p></article>';
+      . ' · <a href="https://wa.me/' . esc($tel) . '" target="_blank" rel="noopener">' . esc($m['phone'] ?? '') . '</a><small>' . esc(date('d.m.Y H:i', strtotime((string)($m['at'] ?? '')) ?: 0)) . ' · ' . esc($m['topic'] ?? '') . '</small></header>' . $spam . '<p>' . nl2br(esc($m['message'] ?? '')) . '</p>'
+      . '<form method="post" action="/yonetim/mesaj-sil" onsubmit="return confirm(\'Bu mesaj kalıcı olarak silinsin mi?\')"><input type="hidden" name="id" value="' . esc(mesaj_anahtar($m)) . '"><input type="hidden" name="geri" value="' . ($spamMi ? 'spam' : '') . '"><button class="btn btn-sil" type="submit">Sil</button></form></article>';
   }
   $alt = '<nav class="yon-alt"><a href="/yonetim"' . ($spamMi ? '' : ' aria-current="page"') . '>Gelen mesajlar (' . (count($hepsi) - $spamSay) . ')</a><a href="/yonetim/spam"' . ($spamMi ? ' aria-current="page"' : '') . '>Spam (' . $spamSay . ')</a></nav>';
   if ($spamMi) return admin_page(admin_nav('/yonetim') . '<h1>Spam</h1>' . $alt
     . '<p style="font-size:.85rem;color:#666">Spam kalkanının ayırdığı mesajlar. Gerçek bir müşteri buraya düştüyse “Spam değil” deyin; mesaj gelen mesajlara taşınır ve size bildirim gider.</p>'
+    . ($spamSay ? '<form method="post" action="/yonetim/spam-temizle" onsubmit="return confirm(\'' . $spamSay . ' spam mesajın hepsi kalıcı olarak silinsin mi?\')" style="margin:0 0 1rem"><button class="btn btn-sil" type="submit">Tüm spam mesajları sil (' . $spamSay . ')</button></form>' : '')
     . ($rows ?: '<p>Spam mesaj yok.</p>') . admin_engelliler());
   $st = Asistan::status();
   $durum = '<ul class="durum"><li>WhatsApp hattı: ' . ($st['whatsapp'] ? 'bağlı' : 'ayarlı değil') . '</li><li>Yapay zekâ: ' . ($st['claude'] ? 'açık' : 'anahtar yok') . '</li><li>Bu ay asistan harcaması: $' . number_format($st['kullanim']['usd'], 2) . ' / $' . number_format($st['tavan_usd'], 2) . '</li><li>WhatsApp konuşması: ' . $st['konusma'] . '</li></ul>';

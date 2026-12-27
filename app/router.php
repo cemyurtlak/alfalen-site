@@ -193,6 +193,15 @@ switch (true) {
     if ($bul && form_wa_on()) Asistan::team('📩 Siteden yeni mesaj (alfalen.com · spam değil olarak işaretlendi)', $bul['name'] . ($bul['company'] !== '' ? ' · ' . $bul['company'] : '') . ' · ' . $bul['phone'],
       'Konu: ' . $bul['topic'] . "\n" . $bul['message'] . "\n👉 wa.me/" . tel_intl($bul['phone']));
     redirect('/yonetim', 303); break;
+  case $route === 'POST /yonetim/mesaj-sil':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    $id = (string)($_POST['id'] ?? '');
+    if ($id !== '') Store::update('messages', [], fn($l) => array_values(array_filter($l, fn($x) => mesaj_anahtar($x) !== $id)));
+    redirect(($_POST['geri'] ?? '') === 'spam' ? '/yonetim/spam' : '/yonetim', 303); break;
+  case $route === 'POST /yonetim/spam-temizle':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    Store::update('messages', [], fn($l) => array_values(array_filter($l, fn($x) => empty($x['spam']))));
+    redirect('/yonetim/spam', 303); break;
   case $route === 'POST /yonetim/engel-kaldir':
     if (!admin_ok()) { redirect('/yonetim'); break; }
     Spam::spamDegil((string)($_POST['k'] ?? '')); redirect('/yonetim/spam#engelliler', 303); break;
