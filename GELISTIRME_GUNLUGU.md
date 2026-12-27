@@ -4,6 +4,13 @@
 
 ---
 
+## Aşama 57 – Mizah serisine 3 yeni görsel (27.12.2026)
+- **İstek:** Cem: "Ara sıra paylaşabilmek için mizah görseli de oluşturalım. İnternetteki bize uyabilecek tüm mizah görsellerini araştıralım."
+- **Araştırma:** 2026'da en çok paylaşılan yapay zekâ mizahı konuları: kullanım sınırı/yenilenme saati, "kısa yaz" dediğinde uzun cevap, hata yapıp özür dileyip aynı hatayı tekrarlayan yapay zekâ, "yapay zekâ işimi alacak mı" kaygısı, "çamaşırı bulaşığı yapsın, resmi yazıyı ben yazayım" beklentisi. Markalar için mizahın paylaşımı/erişimi artırdığı kaynaklarda tekrar ediliyor. Kopyalanmadı; aynı derdi kendi karakterimizle anlattık.
+- **Yapılanlar:** Gemini "Pixar Multitasking Driver" sohbetinde yazısız 3 görsel, Türkçe yazılar Anton ile: `m02-kullanim-hakki` ("KULLANIM HAKKIM SAAT 15.00’TE YENİLENİYOR / BEN, 14.59’DA", 06.01.2027 13:00), `m03-kisa-yaz` ("YAPAY ZEKÂYA: ‘KISA YAZ, İKİ CÜMLE YETER’ / YAPAY ZEKÂNIN ‘İKİ CÜMLESİ’", 16.01.2027 13:00, açıklamada sayıyla uzunluk ipucu), `m04-ozur-dilerim` ("YAPAY ZEKÂ: ‘HAKLISINIZ, ÖZÜR DİLERİM!’ / …VE AYNI HATAYI 5. KEZ YAPIYOR", 26.01.2027 13:00, açıklamada "yeni sohbet aç" ipucu). Her açıklamada soru + arkadaşına gönder satırı.
+- **Değişen dosyalar:** `app/ig-plan.json`. Görseller panelden yüklendi; kopyalar `Claude outputs/instagram/plan/m0x-…/1.jpg`.
+- **Test:** Görseller kontrol edildi; takvim JSON geçerli.
+
 ## Aşama 56 – Mizah serisi: ilk "hayal / gerçek" görseli (27.12.2026)
 - **İstek:** Cem'in örneği (@chatgptricks, "How we thought AI would be / How it's actually going", 72,8 B beğeni, 2,7 B paylaşım): ara sıra bunun gibi Türkçe komik görseller paylaşalım.
 - **Yapılanlar:** Örnek kopyalanmadı; kendi konseptimiz: Cem'in güneş gözlüklü Pixar karakteri. Üst panel "YAPAY ZEKÂ ASİSTANI KURUNCA HAYALİM" (robot çalışıyor, karakter ince belli bardakta çay içiyor), alt panel "KURULUMU YOUTUBE’DAN İZLEYİP KENDİM YAPINCA" (robot kablolara dolanmış tütüyor, karakter telefonla bilgisayar arasında). **Cem’in düzeltmesiyle (27.12 akşam) alt panel değişti:** "YAPAY ZEKÂYLA ÇALIŞMAYA BAŞLAYINCA GERÇEK" — karakter arabada, yan koltukta açık dizüstünde Claude, bir eli klavyede, diğer elinde telefonla Claude’a sesli komut veriyor (direksiyonu dizleriyle tutuyor). Açıklamaya "araba kullanırken telefona/bilgisayara dokunmuyoruz" şaka notu eklendi. Kaynak sohbet: Gemini "Pixar Multitasking Driver" (üst paneli referans olarak yükleyip). Görsel Gemini'de yazısız üretildi (sohbet "Pixar Karakter Tasarımı"), Türkçe yazılar Anton yazı tipiyle sonradan eklendi (Gemini Türkçe harfleri bozabiliyor). 1080×1350.
