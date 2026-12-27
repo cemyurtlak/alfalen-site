@@ -4,6 +4,13 @@
 
 ---
 
+## Aşama 56 – Mizah serisi: ilk "hayal / gerçek" görseli (27.12.2026)
+- **İstek:** Cem'in örneği (@chatgptricks, "How we thought AI would be / How it's actually going", 72,8 B beğeni, 2,7 B paylaşım): ara sıra bunun gibi Türkçe komik görseller paylaşalım.
+- **Yapılanlar:** Örnek kopyalanmadı; kendi konseptimiz: Cem'in güneş gözlüklü Pixar karakteri. Üst panel "YAPAY ZEKÂ ASİSTANI KURUNCA HAYALİM" (robot çalışıyor, karakter ince belli bardakta çay içiyor), alt panel "KURULUMU YOUTUBE’DAN İZLEYİP KENDİM YAPINCA" (robot kablolara dolanmış tütüyor, karakter telefonla bilgisayar arasında). Görsel Gemini'de yazısız üretildi (sohbet "Pixar Karakter Tasarımı"), Türkçe yazılar Anton yazı tipiyle sonradan eklendi (Gemini Türkçe harfleri bozabiliyor). 1080×1350.
+- Takvim: `m01-asistan-hayal`, 31.12.2026 13:00 (yılbaşı günü hafif içerik), açıklamada "1 mi 2 mi?" yorum sorusu + arkadaşına gönder satırı.
+- **Değişen dosyalar:** `app/ig-plan.json`, `CLAUDE.md`. Görsel: `Claude outputs/instagram/plan/m01-asistan-hayal/1.jpg` (panelden yüklendi).
+- **Test:** Görsel kontrol edildi; takvim JSON geçerli.
+
 ## Aşama 55 – Yapay zekâ ekibi: sabah toplantısı paneli ve WhatsApp özeti (27.12.2026)
 - **İstek:** Cem'in örneği (@cagkan.dev, "ekibimin dördü de yapay zekâ"). "Evet başla." Ayrıca haftalık trend taramasının sonuçları bir yerde kullanılsın.
 - **Yapılanlar:** Yeni `app/lib/ekip.php` (`Ekip`): dört ajan, rakamlar yalnız gerçek kaynaklardan.
