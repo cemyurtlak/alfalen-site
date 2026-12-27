@@ -203,6 +203,9 @@ switch (true) {
   case $route === 'POST /api/ekip-trend':
     if (!hash_equals(Ekip::anahtar(), (string)($_GET['k'] ?? ''))) { http_response_code(403); json_out(['ok' => false, 'hata' => 'yetki yok']); break; }
     json_out(Ekip::trendKaydet(json_decode((string)file_get_contents('php://input'), true) ?: [])); break;
+  case $route === 'POST /yonetim/ekip/anahtar':
+    if (!admin_ok()) { http_response_code(403); json_out(['ok' => false]); break; }
+    json_out(['ok' => Ekip::anahtarAyarla((string)($_POST['k'] ?? ''))]); break;
   case $route === 'POST /yonetim/ekip/oneri':
     if (!admin_ok()) { redirect('/yonetim'); break; }
     Ekip::oneriDurum((int)($_POST['i'] ?? -1), (string)($_POST['d'] ?? '')); redirect('/yonetim/ekip#trend', 303); break;

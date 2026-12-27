@@ -94,6 +94,11 @@ final class Ekip {
     if (strlen($a) < 32) { $a = bin2hex(random_bytes(16)); Store::write('ekip-anahtar', ['k' => $a, 'at' => time()]); }
     return $a;
   }
+  // Panel oturumuyla anahtar atama (Cem'in izniyle zamanlanmış görevin anahtarı buradan kaydedilir)
+  static function anahtarAyarla(string $k): bool {
+    if (!preg_match('/^[a-f0-9]{32,64}$/', $k)) return false;
+    Store::write('ekip-anahtar', ['k' => $k, 'at' => time(), 'elle' => true]); return true;
+  }
   static function trendKaydet(array $b): array {
     $kirp = fn($v, $n = 400) => mb_substr(trim((string)$v), 0, $n);
     $ozet = array_values(array_filter(array_map(fn($x) => $kirp($x, 300), array_slice((array)($b['ozet'] ?? []), 0, 8))));

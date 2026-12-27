@@ -259,7 +259,8 @@ function admin_ekip(bool $yenile = false): string {
     $ti .= '</ol><p class="kucuk">“Üretilsin” işaretlediklerini sohbette söylemen yeterli; metin ve video seninle netleşmeden üretilmez.</p>';
     $ti .= '';
   } else $ti = '<p class="kucuk">Henüz rapor yok. Pazar 11:23’teki haftalık tarama bitince buraya yazacak.</p>';
-  $ti .= '<details class="kucuk"><summary>Tarama görevinin yazma anahtarı</summary><code data-ekip-anahtar>' . esc(Ekip::anahtar()) . '</code><br>Yalnız trend raporu yazabilir: POST /api/ekip-trend?k=…</details>';
+  $ea = Store::read('ekip-anahtar', []);
+  $ti .= '<p class="kucuk">Tarama görevinin yazma anahtarı: ' . (!empty($ea['elle']) ? 'ayarlı (' . esc(date('d.m.Y', (int)$ea['at'])) . ')' : 'ayarlanmadı') . ' · yalnız trend raporu yazabilir.</p>';
 
   $yorum = (string)($t['yorum'] ?? '');
   $ed = Store::read('ekip-durum', []);
