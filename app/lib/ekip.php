@@ -144,7 +144,7 @@ final class Ekip {
 
   static function aiYorum(array $t): string {
     if (env('ANTHROPIC_API_KEY') === '') return '';
-    $st = Asistan::status(); if ($st['kullanim']['usd'] >= $st['tavan_usd']) return '';
+    $st = Asistan::status(); if ($st['kullanim']['usd'] >= $st['tavan_usd']) { self::hata('aylık asistan tavanı doldu'); return ''; }
     $veri = ['analist' => array_intersect_key($t['analist'], array_flip(['takipci', 'takipci_dun', 'takipci_7g', 'gonderiler', 'izin_hatasi'])),
       'dagitici' => $t['dagitici'], 'yorumcu' => $t['yorumcu'], 'trend' => array_intersect_key((array)$t['trend'], array_flip(['ozet', 'oneriler']))];
     $veri['analist']['gonderiler'] = array_slice((array)($veri['analist']['gonderiler'] ?? []), 0, 10);
@@ -153,9 +153,12 @@ final class Ekip {
         'system' => 'Sen Alfalen’in (Antalya’da küçük işletmelere web sitesi ve yapay zekâ asistanı yapan, Instagram’da @alfalen.web) içerik analistisin. Sana verilen gerçek rakamlara bakıp Cem’e Türkçe, en fazla 3 kısa cümle yaz: dün ne oldu, hangi içerik türü daha iyi gidiyor, bugün tek bir somut öneri. Yalnız verilen rakamları kullan; rakam uydurma, veri yoksa “veri az” de. Emoji ve başlık kullanma.',
         'messages' => [['role' => 'user', 'content' => json_encode($veri, JSON_UNESCAPED_UNICODE)]]]);
       $x = ''; foreach ($c as $p) if (($p['type'] ?? '') === 'text') $x .= $p['text'];
+      if (trim($x) === '') self::hata('boş cevap: ' . mb_substr(json_encode($c, JSON_UNESCAPED_UNICODE), 0, 200));
       return trim($x);
-    } catch (Throwable $e) { return ''; }
+    } catch (Throwable $e) { self::hata($e->getMessage()); return ''; }
   }
+
+  private static function hata(string $m): void { Store::update('ekip-durum', [], function ($d) use ($m) { $d['yorum_hata'] = mb_substr($m, 0, 300); $d['yorum_hata_at'] = time(); return $d; }); }
 
   /* ---------- Her sabah bir kez: rapor + WhatsApp ---------- */
   static function tick(): void {

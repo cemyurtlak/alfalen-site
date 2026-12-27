@@ -262,9 +262,12 @@ function admin_ekip(bool $yenile = false): string {
   $ti .= '<details class="kucuk"><summary>Tarama görevinin yazma anahtarı</summary><code data-ekip-anahtar>' . esc(Ekip::anahtar()) . '</code><br>Yalnız trend raporu yazabilir: POST /api/ekip-trend?k=…</details>';
 
   $yorum = (string)($t['yorum'] ?? '');
+  $ed = Store::read('ekip-durum', []);
+  $yorumHata = (int)($ed['yorum_hata_at'] ?? 0) > (int)($ed['yorum_at'] ?? 0) - 5 && $yorum === '' ? (string)($ed['yorum_hata'] ?? '') : '';
   $ust = '<p class="kucuk">Dört ajan her sabah 09:00’dan sonra rakamları toplar ve WhatsApp’ına özet gönderir. Rakamlar yalnız gerçek kaynaklardan: Instagram, paylaşım takvimi, işlem kaydı, site mesajları ve haftalık trend raporu.</p>'
     . ($sonuc ? '<p class="uyari">' . ($sonuc['ok'] ? 'Özet WhatsApp’a gönderildi.' : 'Özet hazırlandı ama WhatsApp’a gönderilemedi (bildirim hattı).') . '</p>' : '')
     . ($yorum !== '' ? '<div class="ajan-yorum">🧠 <b>Ekibin yorumu:</b> ' . esc($yorum) . '</div>' : '')
+    . ($yorumHata !== '' ? '<p class="uyari">Yapay zekâ yorumu yazılamadı: ' . esc($yorumHata) . '</p>' : '')
     . '<form method="post" action="/yonetim/ekip/sabah" onsubmit="this.querySelector(\'button\').disabled=true"><button class="btn btn-cizgi-koyu" type="submit">Toplantıyı şimdi yap ve WhatsApp’a gönder</button></form>';
   $css = '<style>.ekip-izgara{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:1rem}.ajan{background:#fff;border:1px solid #e6e2f5;border-radius:16px;padding:1rem 1.1rem}.ajan header{display:flex;gap:.7rem;align-items:center;margin-bottom:.6rem}.ajan header small{display:block;color:#666;font-size:.8rem}.ajan-ikon{width:42px;height:42px;border-radius:50%;background:#F1EEFB;display:grid;place-items:center;font-size:1.3rem}'
     . '.rakamlar{display:flex;gap:.6rem;flex-wrap:wrap;margin:.3rem 0 .6rem}.rakamlar div{flex:1;min-width:90px;background:#f7f5fd;border-radius:10px;padding:.5rem .6rem}.rakamlar b{font-size:1.35rem;display:block}.rakamlar small{color:#666;font-size:.75rem}.art{color:#067647}.eks{color:#b42318}'
