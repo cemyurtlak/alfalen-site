@@ -4,6 +4,12 @@
 
 ---
 
+## Aşama 53 – Yönetim panelinde spam mesajları ayrı bölüme alındı (27.12.2026)
+- **İstek:** Mesajlar sayfasında spam çok birikmiş ve karışık görünüyor; Mesajlar'da yalnız normal mesajlar, alt başlık "Spam"e girilince spam mesajlar görünsün.
+- **Yapılanlar:** `/yonetim` artık yalnız spam olmayan mesajları listeliyor. Başlığın altına "Gelen mesajlar (N) / Spam (N)" alt sekmeleri eklendi. Yeni `/yonetim/spam` sayfası spam olarak ayrılan mesajları ("Spam değil" düğmesiyle) ve engelli adres listesini gösteriyor. "Spam değil" denince mesaj gelen mesajlara geçiyor; "Kaldır" (engel kaldırma) sonrası spam sayfasına dönülüyor.
+- **Değişen dosyalar:** `app/views/admin.php` (`admin_messages(bool $spamMi)`), `app/router.php` (`GET /yonetim/spam`, engel-kaldır yönlendirmesi), `css/site.css` (`.yon-alt`).
+- **Test:** Yerel: 1 normal + 1 spam örnek kayıtla iki sayfa ayrı ayrı doğru listelendi, sayaçlar doğru; PHP sözdizimi temiz.
+
 ## Aşama 52 – Kopya kâğıdı: Web sitene ekleyebileceğin 12 ücretsiz şey (27.12.2026)
 **İstek:** Cem @ramofflow'un “Claude'u video editörüne çeviren 15 ücretsiz GitHub reposu” gönderisini gönderdi, işe yarar bir şey var mı diye sordu; önerdiğim işletmelere uyarlanmış kopya kâğıdına “evet hazırla” dedi. Ayrıca güneş gözlüklü son karakteri beğendi.
 

@@ -158,6 +158,7 @@ switch (true) {
 
   /* ---------- Yönetim ---------- */
   case $route === 'GET /yonetim': admin_ok() ? html(admin_messages()) : html(admin_login()); break;
+  case $route === 'GET /yonetim/spam': admin_ok() ? html(admin_messages(true)) : redirect('/yonetim'); break;
   case $route === 'POST /yonetim/giris':
     admin_ok();
     $pw = env('ADMIN_PASSWORD');
@@ -194,7 +195,7 @@ switch (true) {
     redirect('/yonetim', 303); break;
   case $route === 'POST /yonetim/engel-kaldir':
     if (!admin_ok()) { redirect('/yonetim'); break; }
-    Spam::spamDegil((string)($_POST['k'] ?? '')); redirect('/yonetim#engelliler', 303); break;
+    Spam::spamDegil((string)($_POST['k'] ?? '')); redirect('/yonetim/spam#engelliler', 303); break;
   case $route === 'GET /yonetim/cikis': admin_ok(); $_SESSION = []; session_destroy(); redirect('/yonetim'); break;
 
   /* ---------- Arama motorları ---------- */
