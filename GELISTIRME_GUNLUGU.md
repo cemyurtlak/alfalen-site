@@ -15,7 +15,7 @@
 - Panel: `/yonetim/ekip` (menüde "Ekip"), dört ajan kartı; yönetim menüsü dar ekranda alt satıra geçiyor.
 - **Değişen dosyalar:** `app/lib/ekip.php` (yeni), `app/bootstrap.php`, `app/cron.php`, `app/router.php`, `app/views/admin.php` (`admin_ekip()`), `css/site.css`.
 - **Test:** Yerel: trend raporu kaydı, öneri işaretleme, özet satırları, panel 390 px ve masaüstü görünümü; Instagram bağlantısı yerelde olmadığı için Analist canlıda denenecek.
-- **Canlı test:** Analist gerçek erişim/izlenme rakamlarını okuyor (istatistik izni var). "Toplantıyı şimdi yap" ile özet WhatsApp'a gönderildi. Yapay zekâ yorumu boş geldi; sebebi panelde görünsün diye hata kaydı eklendi (`yorum_hata`). Trend görevinin istemi, raporu panel oturumuyla `/yonetim/ekip/trend`'e yazacak şekilde güncellendi.
+- **Canlı test:** Analist gerçek erişim/izlenme rakamlarını okuyor (istatistik izni var). "Toplantıyı şimdi yap" ile özet WhatsApp'a gönderildi. Yapay zekâ yorumu boş geldi; hata kaydı (`yorum_hata`) sebebi gösterdi: model önce düşünüyor ve 400 jetonluk sınır düşünmeye gidiyordu → `max_tokens` 2500. Trend görevinin istemi, raporu panel oturumuyla `/yonetim/ekip/trend`'e yazacak şekilde güncellendi.
 
 ## Aşama 54 – Yönetim panelinden mesaj silme (27.12.2026)
 - **İstek:** Panelde bekleyen gereksiz mesajları silebilmek.

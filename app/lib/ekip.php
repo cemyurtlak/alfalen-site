@@ -149,7 +149,7 @@ final class Ekip {
       'dagitici' => $t['dagitici'], 'yorumcu' => $t['yorumcu'], 'trend' => array_intersect_key((array)$t['trend'], array_flip(['ozet', 'oneriler']))];
     $veri['analist']['gonderiler'] = array_slice((array)($veri['analist']['gonderiler'] ?? []), 0, 10);
     try {
-      $c = Asistan::api(['model' => env('ASISTAN_MODEL') ?: 'claude-haiku-5-5', 'max_tokens' => 400,
+      $c = Asistan::api(['model' => env('ASISTAN_MODEL') ?: 'claude-haiku-5-5', 'max_tokens' => 2500, // model önce düşünüyor; 400 jeton düşünmeye gidip metin boş kalıyordu
         'system' => 'Sen Alfalen’in (Antalya’da küçük işletmelere web sitesi ve yapay zekâ asistanı yapan, Instagram’da @alfalen.web) içerik analistisin. Sana verilen gerçek rakamlara bakıp Cem’e Türkçe, en fazla 3 kısa cümle yaz: dün ne oldu, hangi içerik türü daha iyi gidiyor, bugün tek bir somut öneri. Yalnız verilen rakamları kullan; rakam uydurma, veri yoksa “veri az” de. Emoji ve başlık kullanma.',
         'messages' => [['role' => 'user', 'content' => json_encode($veri, JSON_UNESCAPED_UNICODE)]]]);
       $x = ''; foreach ($c as $p) if (($p['type'] ?? '') === 'text') $x .= $p['text'];
