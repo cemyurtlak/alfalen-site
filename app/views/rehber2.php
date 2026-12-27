@@ -282,9 +282,25 @@ function rehber_ucretsiz_araclar(): string {
   $li = '';
   foreach ($a as [$ad, $url, $yer, $ne, $ilk])
     $li .= '<li><h3>' . esc($ad) . ' <span style="font-weight:500;opacity:.75">· ' . esc($yer) . '</span></h3><p>' . esc($ne) . '</p><p><b>' . esc($ilk) . '</b></p><p><a href="' . $url . '" target="_blank" rel="noopener nofollow">' . esc(preg_replace('#^https?://(www\.)?#', '', $url)) . '</a></p></li>';
+  // Aşama 52: "Web sitene ekleyebileceğin 12 ücretsiz şey" kopya kâğıdının diğer araçları (yorumlara ARAÇ yazana aynı sayfa gider)
+  $b = [
+    ['WhatsApp butonu', 'https://faq.whatsapp.com', 'Ziyaretçi tek dokunuşla size yazar', 'Sitenize https://wa.me/90XXXXXXXXXX bağlantısıyla bir düğme koyun (numarayı ülke koduyla, başında 0 olmadan yazın). Mesajlar telefonunuzdaki WhatsApp’a gelir.'],
+    ['Google Haritalar', 'https://maps.google.com', 'Sitede konum haritası', 'Google Haritalar’da işletmenizi açın, Paylaş › Harita yerleştir ile verilen kodu iletişim sayfanıza ekleyin.'],
+    ['Google İşletme Profili', 'https://business.google.com', 'Haritada ve aramada görünmek', 'Ücretsiz profil açın, çalışma saatlerini, fotoğrafları ve web sitenizi ekleyin; profili telefondan da yönetebilirsiniz.'],
+    ['Google yorum bağlantısı ve QR kodu', 'https://support.google.com/business/answer/16816815', 'Daha çok yorum toplamak', 'Bilgisayarda Google’da işletmenizi açın: Yorumları oku › Daha fazla yorum al. Bağlantıyı sitenize ekleyin, QR kodu kasaya asın. Google, QR kodun şimdilik yalnızca bilgisayardan alınabildiğini söylüyor.'],
+    ['Google Analytics', 'https://analytics.google.com', 'Ziyaretçi sayısı', 'Kaç kişinin geldiğini, nereden geldiğini ve hangi sayfalara baktığını gösterir; telefon uygulaması da var.'],
+    ['Microsoft Clarity', 'https://clarity.microsoft.com', 'Isı haritası ve oturum kaydı', 'Ziyaretçilerin nereye tıkladığını, sayfanın neresinde vazgeçtiğini gösterir. Microsoft trafik sınırı olmadan, süresiz ücretsiz sunuyor.'],
+    ['Google Search Console', 'https://search.google.com/search-console', 'Google’da hangi aramayla bulunuyorsunuz', 'Sitenizin hangi kelimelerle aramada çıktığını ve Google’ın sitenizde bulduğu sorunları gösterir.'],
+    ['SSL sertifikası (Let’s Encrypt)', 'https://letsencrypt.org', 'Adres çubuğundaki güvenlik kilidi', 'Let’s Encrypt ücretsizdir; çoğu hosting firması panelinde tek tıkla kurar. Siteniz “güvenli değil” uyarısı veriyorsa önce buna bakın.'],
+  ];
+  $li2 = '';
+  foreach ($b as [$ad, $url, $yer, $ne])
+    $li2 .= '<li><h3>' . esc($ad) . ' <span style="font-weight:500;opacity:.75">· ' . esc($yer) . '</span></h3><p>' . esc($ne) . '</p><p><a href="' . $url . '" target="_blank" rel="noopener nofollow">' . esc(preg_replace('#^https?://(www\.)?#', '', $url)) . '</a></p></li>';
   return rehber_blok(
     '<p>Küçük bir işletme için her ay dolarla ödenen abonelikler hızla birikir. Aşağıdaki beş araç, en çok kullanılan ücretli araçların işini ücretsiz planlarıyla görür; hepsine hesap açıp hemen kullanmaya başlayabilirsiniz, kurulum için sunucu gerekmez.</p>'
     . '<ol class="rehber-adim">' . $li . '</ol>'
+    . '<h2>Web sitenize ekleyebileceğiniz diğer ücretsiz araçlar</h2><p>Aşağıdakilerin hepsi ücretsizdir; çoğunun kurulumu bilgisayardan yapılır, bir kısmı sonra telefondan da yönetilir.</p>'
+    . '<ol class="rehber-adim">' . $li2 . '</ol>'
     . rehber_kutu('Bilmeniz gereken', 'Ücretsiz planların sınırları zamanla değişebilir; kaydolmadan önce aracın fiyat sayfasına bir göz atın. Müşteri e-posta listesine yalnızca izin veren kişileri ekleyin.')
     . '<p>Cal.com ve tawk.to’yu web sitenize eklemek birkaç dakikalık iştir. Bizim yaptığımız sitelerde randevu ve canlı destek, kurulumun parçasıdır.</p><p><a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a> · <a href="/rehber/yapay-zeka-komutlari">İşletmeler için 10 hazır yapay zekâ komutu</a></p>'
   );

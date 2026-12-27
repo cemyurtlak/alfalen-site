@@ -4,6 +4,21 @@
 
 ---
 
+## Aşama 52 – Kopya kâğıdı: Web sitene ekleyebileceğin 12 ücretsiz şey (27.12.2026)
+**İstek:** Cem @ramofflow'un “Claude'u video editörüne çeviren 15 ücretsiz GitHub reposu” gönderisini gönderdi, işe yarar bir şey var mı diye sordu; önerdiğim işletmelere uyarlanmış kopya kâğıdına “evet hazırla” dedi. Ayrıca güneş gözlüklü son karakteri beğendi.
+
+**Yapılanlar:**
+- Tek görsel (1080×1350): 12 kart (WhatsApp butonu, Google Haritalar, Google İşletme Profili, Google yorum QR kodu, tawk.to, Cal.com, Tally, Brevo, Google Analytics, Microsoft Clarity, Search Console, SSL/Let's Encrypt), her kartta 📱 telefondan da yönetilir / 💻 kurulumu bilgisayarda işareti, köşede güneş gözlüklü karakter, altta “Bağlantılar için yorumlara ARAÇ yaz”. Bilgiler doğrulandı: Brevo günde 300 e-posta (Brevo yardım sayfası), Clarity süresiz ücretsiz ve trafik sınırsız, tawk.to telefon uygulaması, Google yorum QR kodunun şimdilik yalnız bilgisayardan alınabildiği (Google yardım sayfası).
+- /rehber/ucretsiz-araclar: “Web sitenize ekleyebileceğiniz diğer ücretsiz araçlar” bölümü (8 araç, ilk adımlarıyla) eklendi; 6 dil çevirisi, denetim 0 eksik. ARAÇ DM metni 12 aracı da kapsayacak şekilde güncellendi.
+- Takvim: k01-12-ucretsiz, 17.01.2027 13:00 (pazar, tek görsel).
+- Karakter notu düzeltildi: “siyah gözlük” = camları siyah güneş gözlüğü.
+
+**Değişen dosyalar:** app/views/rehber2.php, app/locales/{en,ru,de,es,fr,ar}.json, app/ig-kurallar.json, app/ig-plan.json, CLAUDE.md, GELISTIRME_GUNLUGU.md. Sunucuda: /ig-medya/k01-12-ucretsiz/1.jpg.
+
+**Test:** Görsel iki kez render edilip kontrol edildi (başlık taşması düzeltildi); php -l temiz; çeviri denetimi 6 dilde 0 eksik.
+
+---
+
 ## Aşama 51 – İşletmenin adıyla örnek site (Instagram yorum → DM) ve gözlüklü karakter (27.12.2026)
 **İstek:** Cem @appandcapital'ın “İşletmenizin adını yorumlara yazın, size özel vitrin sitenizi hazırlayalım” gönderisini gönderdi: Alfalen için bunun gibi bir şey kullanabiliriz. Ayrıca karaktere siyah gözlük takılsın, şu hâli çok aptalca duruyor.
 
