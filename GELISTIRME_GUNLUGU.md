@@ -4,6 +4,18 @@
 
 ---
 
+## Aşama 55 – Yapay zekâ ekibi: sabah toplantısı paneli ve WhatsApp özeti (27.12.2026)
+- **İstek:** Cem'in örneği (@cagkan.dev, "ekibimin dördü de yapay zekâ"). "Evet başla." Ayrıca haftalık trend taramasının sonuçları bir yerde kullanılsın.
+- **Yapılanlar:** Yeni `app/lib/ekip.php` (`Ekip`): dört ajan, rakamlar yalnız gerçek kaynaklardan.
+  - **Analist:** Instagram API'den takipçi (günlük geçmiş `data/ekip-takipci.json`, dün/7 gün farkı), son 20 gönderinin beğeni/yorumu; son 30 günün gönderilerinde erişim/izlenme/kaydetme/paylaşım (`/insights`; izin yoksa hata panelde gösterilir). 3 saat önbellek.
+  - **Dağıtıcı:** `ig-plan.json` + yayın durumu: son 24 saatte yayınlananlar, sıradaki 3, sorunlu gönderiler, görseli eksikler, önümüzdeki 7 günde boş gün sayısı.
+  - **Yorumcu:** `ig-kayit` son 24 saat: yorum → DM, DM cevabı, yorum altı cevap, hatalar, en çok istenen kurallar; site mesajı ve spam sayısı.
+  - **Trend Avcısı:** haftalık trend taraması raporunu panele yazar (`POST /api/ekip-trend?k=` ayrı, yalnız trend yazabilen anahtar `data/ekip-anahtar.json`; ya da panel oturumuyla `POST /yonetim/ekip/trend`). Öneriler panelde "Üretilsin / Geç" ile işaretlenir; son 26 rapor arşivde.
+  - **Sabah toplantısı:** her gün 09:00'dan sonra ilk ziyarette ya da cron'da bir kez (`Ekip::tick`): rakamlar toplanır, Claude (asistan modeli, aylık tavan içinde) yalnız verilen rakamlarla en fazla 3 cümlelik yorum yazar, özet `Asistan::team` ile Cem'e WhatsApp'tan gider. Panelde "Toplantıyı şimdi yap" düğmesi.
+- Panel: `/yonetim/ekip` (menüde "Ekip"), dört ajan kartı; yönetim menüsü dar ekranda alt satıra geçiyor.
+- **Değişen dosyalar:** `app/lib/ekip.php` (yeni), `app/bootstrap.php`, `app/cron.php`, `app/router.php`, `app/views/admin.php` (`admin_ekip()`), `css/site.css`.
+- **Test:** Yerel: trend raporu kaydı, öneri işaretleme, özet satırları, panel 390 px ve masaüstü görünümü; Instagram bağlantısı yerelde olmadığı için Analist canlıda denenecek.
+
 ## Aşama 54 – Yönetim panelinden mesaj silme (27.12.2026)
 - **İstek:** Panelde bekleyen gereksiz mesajları silebilmek.
 - **Yapılanlar:** Her mesaj kartının altına "Sil" düğmesi (onay sorar, kalıcı siler; gelen mesajlarda da spam sekmesinde de). Spam sekmesine "Tüm spam mesajları sil (N)" düğmesi. Yeni rotalar `POST /yonetim/mesaj-sil` ve `POST /yonetim/spam-temizle`. Eski kayıtlarda `id` olmayabildiği için `mesaj_anahtar()` (id yoksa tarih+telefon+metin özetinden anahtar).

@@ -49,7 +49,7 @@ function admin_engelliler(): string {
 /* ---------- İşletme bulucu (/yonetim/isletmeler) ---------- */
 function admin_nav(string $aktif): string {
   $a = fn($h, $t) => '<a href="' . $h . '"' . ($aktif === $h ? ' aria-current="page"' : '') . '>' . $t . '</a>';
-  return '<nav class="yon-nav">' . $a('/yonetim', 'Mesajlar') . $a('/yonetim/isletmeler', 'İşletme bulucu') . $a('/yonetim/instagram', 'Instagram') . '<a href="/yonetim/cikis">Çıkış</a></nav>';
+  return '<nav class="yon-nav">' . $a('/yonetim', 'Mesajlar') . $a('/yonetim/isletmeler', 'İşletme bulucu') . $a('/yonetim/instagram', 'Instagram') . $a('/yonetim/ekip', 'Ekip') . '<a href="/yonetim/cikis">Çıkış</a></nav>';
 }
 
 function admin_isletmeler(): string {
@@ -207,4 +207,73 @@ function admin_ig_stil_js(): string {
 })();
 </script>
 H;
+}
+
+/* ---------- Yapay zekâ ekibi: sabah toplantısı (/yonetim/ekip, Aşama 55) ---------- */
+function admin_ekip(bool $yenile = false): string {
+  $t = Ekip::toplanti($yenile);
+  $sonuc = $_SESSION['ekip_sonuc'] ?? null; unset($_SESSION['ekip_sonuc']);
+  $an = $t['analist']; $d = $t['dagitici']; $y = $t['yorumcu']; $tr = $t['trend'];
+  $f = fn($n) => number_format((int)$n, 0, ',', '.');
+  $isaret = fn($a, $b) => $b === null ? '' : ' <small class="' . ($a - $b >= 0 ? 'art' : 'eks') . '">' . ($a - $b >= 0 ? '+' : '') . ($a - $b) . '</small>';
+  $kart = fn($ikon, $ad, $gorev, $ic) => '<section class="ajan"><header><span class="ajan-ikon">' . $ikon . '</span><div><b>' . $ad . '</b><small>' . $gorev . '</small></div></header>' . $ic . '</section>';
+
+  // Analist
+  $ai = '';
+  if (!empty($an['hata'])) $ai .= '<p class="uyari hata">Instagram okunamadı: ' . esc($an['hata']) . '</p>';
+  if (isset($an['takipci'])) $ai .= '<div class="rakamlar"><div><b>' . $f($an['takipci']) . $isaret($an['takipci'], $an['takipci_dun'] ?? null) . '</b><small>takipçi (düne göre)</small></div><div><b>'
+    . (isset($an['takipci_7g']) && $an['takipci_7g'] !== null ? (($an['takipci'] - $an['takipci_7g']) >= 0 ? '+' : '') . ($an['takipci'] - $an['takipci_7g']) : '—') . '</b><small>7 günde</small></div><div><b>' . $f($an['gonderi_sayisi'] ?? 0) . '</b><small>gönderi</small></div></div>';
+  if (!empty($an['izin_hatasi'])) $ai .= '<p class="uyari">Erişim/kaydetme istatistikleri okunamadı (Instagram bağlantısında istatistik izni yok olabilir): ' . esc(mb_substr($an['izin_hatasi'], 0, 160)) . '. Şimdilik beğeni ve yorum sayıları gösteriliyor.</p>';
+  $satir = '';
+  foreach (array_slice((array)($an['gonderiler'] ?? []), 0, 8) as $g) $satir .= '<tr><td><a href="' . esc($g['link']) . '" target="_blank" rel="noopener">' . esc($g['baslik'] ?: '(açıklamasız)') . '</a><small>' . esc(date('d.m', $g['at'])) . ' · ' . esc(strtolower($g['tur'])) . '</small></td>'
+    . '<td>' . (isset($g['reach']) ? $f($g['reach']) : '—') . '</td><td>' . (isset($g['views']) ? $f($g['views']) : '—') . '</td><td>' . $g['begeni'] . '</td><td>' . $g['yorum'] . '</td><td>' . ($g['saved'] ?? '—') . '</td><td>' . ($g['shares'] ?? '—') . '</td></tr>';
+  if ($satir) $ai .= '<div class="tablo-kap"><table class="ekip-tablo"><thead><tr><th>Son gönderiler</th><th>Erişim</th><th>İzlenme</th><th>Beğeni</th><th>Yorum</th><th>Kaydetme</th><th>Paylaşım</th></tr></thead><tbody>' . $satir . '</tbody></table></div>';
+  $ai .= '<p class="kucuk">Güncellendi: ' . esc(date('d.m.Y H:i', (int)($an['at'] ?? time()))) . ' · <a href="/yonetim/ekip?yenile=1">şimdi yenile</a></p>';
+
+  // Dağıtıcı
+  $di = '<div class="rakamlar"><div><b>' . count($d['son24']) . '</b><small>son 24 saatte paylaşım</small></div><div><b>' . $d['sirada'] . '</b><small>sırada</small></div><div><b>' . $d['bos_gun_7'] . '</b><small>7 günde boş gün</small></div></div><ul class="durum">';
+  foreach ($d['son24'] as $x) $di .= '<li>✅ ' . ($x['link'] ? '<a href="' . esc($x['link']) . '" target="_blank" rel="noopener">' . esc($x['baslik']) . '</a>' : esc($x['baslik'])) . '</li>';
+  foreach ($d['siradaki'] as $x) $di .= '<li>🕓 ' . esc(date('d.m H:i', $x['zaman'])) . ' · ' . esc($x['baslik']) . ($x['medya'] ? '' : ' <span style="color:#b42318">· görsel yok</span>') . '</li>';
+  foreach ($d['sorun'] as $x) $di .= '<li style="color:#b42318">⚠️ ' . esc($x['baslik']) . ' · ' . esc($x['durum']) . ($x['hata'] ? ': ' . esc(mb_substr($x['hata'], 0, 100)) : '') . '</li>';
+  $di .= '</ul>' . ($d['medya_yok'] ? '<p class="uyari">Takvimde görseli/videosu yüklenmemiş ' . $d['medya_yok'] . ' gönderi var (<a href="/yonetim/instagram#plan">Instagram → takvim</a>).</p>' : '');
+
+  // Yorumcu
+  $kl = ''; foreach (array_slice($y['kurallar'], 0, 5, true) as $k => $n) $kl .= '<li>' . esc($k) . ': ' . $n . '</li>';
+  $yi = '<div class="rakamlar"><div><b>' . $y['yorum_dm'] . '</b><small>yorum → DM</small></div><div><b>' . $y['dm'] . '</b><small>DM cevabı</small></div><div><b>' . $y['site_mesaj'] . '</b><small>site mesajı</small></div></div>'
+    . ($kl ? '<p class="kucuk">En çok istenen (son 24 saat):</p><ul class="durum">' . $kl . '</ul>' : '<p class="kucuk">Son 24 saatte anahtar kelimeli yorum yok.</p>')
+    . ($y['yorum_cevap'] ? '<p class="kucuk">' . $y['yorum_cevap'] . ' soruya yorum altında cevap yazıldı.</p>' : '')
+    . ($y['hata'] ? '<p class="uyari hata">' . $y['hata'] . ' işlem hatalı (<a href="/yonetim/instagram#islemler">son işlemler</a>).</p>' : '')
+    . ($y['site_spam'] ? '<p class="kucuk">' . $y['site_spam'] . ' spam ayrıldı (<a href="/yonetim/spam">Spam</a>).</p>' : '');
+
+  // Trend Avcısı
+  if ($tr) {
+    $ti = '<p class="kucuk">Son tarama: ' . esc(date('d.m.Y H:i', (int)$tr['at'])) . '</p><ul class="durum">';
+    foreach ($tr['ozet'] as $o) $ti .= '<li>' . esc($o) . '</li>';
+    $ti .= '</ul><h3 id="trend">Öneriler</h3><ol class="oneriler">';
+    foreach ($tr['oneriler'] as $i => $o) {
+      $dur = $o['durum'] ?? 'oneri';
+      $btn = fn($v, $t2) => '<form method="post" action="/yonetim/ekip/oneri" style="display:inline"><input type="hidden" name="i" value="' . $i . '"><input type="hidden" name="d" value="' . $v . '"><button class="btn btn-kucuk' . ($dur === $v ? ' secili' : '') . '" type="submit">' . $t2 . '</button></form>';
+      $ti .= '<li class="oneri-' . esc($dur) . '"><b>' . esc($o['baslik']) . '</b><small>' . esc(trim($o['format'] . ($o['kelime'] !== '' ? ' · yorum kelimesi: ' . $o['kelime'] : '') . ($o['gun'] !== '' ? ' · ' . $o['gun'] : ''), ' ·')) . '</small>'
+        . ($o['kanca'] !== '' ? '<em>“' . esc($o['kanca']) . '”</em>' : '') . '<div>' . $btn('uretilecek', 'Üretilsin') . ' ' . $btn('gec', 'Geç') . ($dur !== 'oneri' ? ' ' . $btn('oneri', 'Geri al') : '') . '</div></li>';
+    }
+    $ti .= '</ol><p class="kucuk">“Üretilsin” işaretlediklerini sohbette söylemen yeterli; metin ve video seninle netleşmeden üretilmez.</p>';
+    $ti .= '';
+  } else $ti = '<p class="kucuk">Henüz rapor yok. Pazar 11:23’teki haftalık tarama bitince buraya yazacak.</p>';
+  $ti .= '<details class="kucuk"><summary>Tarama görevinin yazma anahtarı</summary><code data-ekip-anahtar>' . esc(Ekip::anahtar()) . '</code><br>Yalnız trend raporu yazabilir: POST /api/ekip-trend?k=…</details>';
+
+  $yorum = (string)($t['yorum'] ?? '');
+  $ust = '<p class="kucuk">Dört ajan her sabah 09:00’dan sonra rakamları toplar ve WhatsApp’ına özet gönderir. Rakamlar yalnız gerçek kaynaklardan: Instagram, paylaşım takvimi, işlem kaydı, site mesajları ve haftalık trend raporu.</p>'
+    . ($sonuc ? '<p class="uyari">' . ($sonuc['ok'] ? 'Özet WhatsApp’a gönderildi.' : 'Özet hazırlandı ama WhatsApp’a gönderilemedi (bildirim hattı).') . '</p>' : '')
+    . ($yorum !== '' ? '<div class="ajan-yorum">🧠 <b>Ekibin yorumu:</b> ' . esc($yorum) . '</div>' : '')
+    . '<form method="post" action="/yonetim/ekip/sabah" onsubmit="this.querySelector(\'button\').disabled=true"><button class="btn btn-cizgi-koyu" type="submit">Toplantıyı şimdi yap ve WhatsApp’a gönder</button></form>';
+  $css = '<style>.ekip-izgara{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:1rem}.ajan{background:#fff;border:1px solid #e6e2f5;border-radius:16px;padding:1rem 1.1rem}.ajan header{display:flex;gap:.7rem;align-items:center;margin-bottom:.6rem}.ajan header small{display:block;color:#666;font-size:.8rem}.ajan-ikon{width:42px;height:42px;border-radius:50%;background:#F1EEFB;display:grid;place-items:center;font-size:1.3rem}'
+    . '.rakamlar{display:flex;gap:.6rem;flex-wrap:wrap;margin:.3rem 0 .6rem}.rakamlar div{flex:1;min-width:90px;background:#f7f5fd;border-radius:10px;padding:.5rem .6rem}.rakamlar b{font-size:1.35rem;display:block}.rakamlar small{color:#666;font-size:.75rem}.art{color:#067647}.eks{color:#b42318}'
+    . '.tablo-kap{overflow-x:auto}.ekip-tablo{width:100%;border-collapse:collapse;font-size:.82rem}.ekip-tablo th,.ekip-tablo td{padding:.35rem .4rem;border-bottom:1px solid #eee;text-align:right;white-space:nowrap}.ekip-tablo th:first-child,.ekip-tablo td:first-child{text-align:left;white-space:normal;min-width:160px}.ekip-tablo td small{display:block;color:#888}'
+    . '.ajan-yorum{background:#fffbea;border:1px solid #f5e3a3;border-radius:12px;padding:.7rem .9rem;margin:.6rem 0}.oneriler li{margin-bottom:.7rem}.oneriler small,.oneriler em{display:block;color:#666;font-size:.82rem}.oneri-gec{opacity:.5}.oneri-uretilecek b{color:#067647}.btn-kucuk{font-size:.75rem;padding:.25rem .7rem}.btn-kucuk.secili{outline:2px solid var(--violet)}.kucuk{font-size:.82rem;color:#666}</style>';
+  return admin_page(admin_nav('/yonetim/ekip') . '<h1>Sabah toplantısı</h1>' . $ust . $css . '<div class="ekip-izgara">'
+    . $kart('📊', 'Analist', 'Instagram rakamları: takipçi, erişim, etkileşim', $ai)
+    . $kart('📮', 'Dağıtıcı', 'Paylaşım takvimi ve otomatik yayın', $di)
+    . $kart('💬', 'Yorumcu', 'Yorum → DM, DM asistanı, site mesajları (son 24 saat)', $yi)
+    . $kart('🔎', 'Trend Avcısı', 'Haftalık Instagram trend taraması ve içerik önerileri', $ti)
+    . '</div>');
 }

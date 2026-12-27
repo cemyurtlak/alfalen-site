@@ -9,4 +9,5 @@ Asistan::tick(true);
 if (Instagram::on()) { $r = Instagram::tara(); echo 'instagram: ' . json_encode($r, JSON_UNESCAPED_UNICODE) . "\n"; }
 if (IgDm::on()) echo 'dm: ' . json_encode(IgDm::tara(), JSON_UNESCAPED_UNICODE) . "\n";
 if (IgYayin::on()) echo 'yayin: ' . json_encode(IgYayin::tara(), JSON_UNESCAPED_UNICODE) . "\n";
+if (Instagram::on()) Ekip::tick(); // her sabah 09:00 sonrası bir kez: sabah toplantısı özeti
 echo "tamam\n";

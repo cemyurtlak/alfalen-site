@@ -37,6 +37,7 @@ function admin_ok(): bool {
 // Arka plan: ertesi gün takip mesajları, eski konuşmaların silinmesi (en çok 10 dakikada bir)
 Asistan::tick();
 Instagram::tick(); // Instagram yorum → DM taraması (en çok 2 dakikada bir, arka planda)
+if (Instagram::on()) Ekip::tick(); // Aşama 55: her sabah bir kez yapay zekâ ekibi özeti
 
 $route = "$method $path";
 // Yalnız Türkçe olan iç adresler (asistan bilgisi, yönetim, API, arama motoru dosyaları) dil önekiyle açılmaz
@@ -193,6 +194,21 @@ switch (true) {
     if ($bul && form_wa_on()) Asistan::team('📩 Siteden yeni mesaj (alfalen.com · spam değil olarak işaretlendi)', $bul['name'] . ($bul['company'] !== '' ? ' · ' . $bul['company'] : '') . ' · ' . $bul['phone'],
       'Konu: ' . $bul['topic'] . "\n" . $bul['message'] . "\n👉 wa.me/" . tel_intl($bul['phone']));
     redirect('/yonetim', 303); break;
+  /* ---------- Yapay zekâ ekibi (Aşama 55) ---------- */
+  case $route === 'GET /yonetim/ekip': admin_ok() ? html(admin_ekip(!empty($_GET['yenile']))) : redirect('/yonetim'); break;
+  case $route === 'POST /yonetim/ekip/trend':
+    // Haftalık trend taraması (Cem'in bilgisayarındaki zamanlanmış görev) panel oturumuyla JSON gönderir
+    if (!admin_ok()) { http_response_code(403); json_out(['ok' => false, 'hata' => 'oturum yok']); break; }
+    json_out(Ekip::trendKaydet(json_decode((string)file_get_contents('php://input'), true) ?: [])); break;
+  case $route === 'POST /api/ekip-trend':
+    if (!hash_equals(Ekip::anahtar(), (string)($_GET['k'] ?? ''))) { http_response_code(403); json_out(['ok' => false, 'hata' => 'yetki yok']); break; }
+    json_out(Ekip::trendKaydet(json_decode((string)file_get_contents('php://input'), true) ?: [])); break;
+  case $route === 'POST /yonetim/ekip/oneri':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    Ekip::oneriDurum((int)($_POST['i'] ?? -1), (string)($_POST['d'] ?? '')); redirect('/yonetim/ekip#trend', 303); break;
+  case $route === 'POST /yonetim/ekip/sabah':
+    if (!admin_ok()) { redirect('/yonetim'); break; }
+    $_SESSION['ekip_sonuc'] = Ekip::sabah(); redirect('/yonetim/ekip', 303); break;
   case $route === 'POST /yonetim/mesaj-sil':
     if (!admin_ok()) { redirect('/yonetim'); break; }
     $id = (string)($_POST['id'] ?? '');
