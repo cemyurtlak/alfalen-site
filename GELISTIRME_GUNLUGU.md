@@ -4,6 +4,12 @@
 
 ---
 
+## Aşama 59 – Proje danışmanlığı serisi: 3 kaydırmalı gönderi daha (29.12.2026)
+- **İstek:** Aşama 58'in devamı; Cem'in seçtiği kaydırmalılar.
+- **Yapılanlar:** `t02-2204b-5-fikir` (02.01.2027 13:00, 8 görsel): 5 ana alanda uydurma başlangıç fikri (kütüphane ödünç verisi, kapak toplama kutusu, karınca yuvası gözlemi, kaldırım erişilebilirliği, kantin kuyruğu), "fikri senin yap" uyarısı, 2204-B son gün 10 Şubat 2027. `t04-bilgisayarda-proje` (09.01.2027 13:00, 8 görsel): açık veri, simülasyon, makine öğrenmesi, eğitsel oyun, anket + üç kırmızı çizgi. `t03-juri-10-soru` (23.01.2027 13:00, 13 görsel): 10 soru + nasıl cevaplanır + stant ipuçları. Hepsi ortak @cemyurtlak, çağrı PROJE. Fikirler öğrencilerimizin projelerine benzemeyecek şekilde seçildi; tematik alan adları 2027 rehberindeki adlarla yazıldı.
+- **Değişen dosyalar:** `app/ig-plan.json`. Görseller panelden yüklenir; kopyalar `Claude outputs/instagram/plan/t0x-…/`.
+- **Test:** Görseller tek tek kontrol edildi; JSON geçerli.
+
 ## Aşama 58 – Proje danışmanlığı serisi: TÜBİTAK 2204-A "7 hata" gönderisi ve PROJE kuralı (29.12.2026)
 - **İstek:** Cem: @umutcancelikis'in "Gerçekçi yap yazma, kameraman gibi konuş" Reels'i gibi ama daha kaliteli içerik; hizmetlerdeki proje danışmanlığına bağlansın, projelerle ilgili bilgimizi paylaşalım, @cemyurtlak ortak çalışan olsun; video, eğitim görseli, kaydırmalı gönderi hepsi. Ek kural (Cem): "yapacağımız şeyler projelerimizin çalınmasına sebep olmasın".
 - **Araştırma (Instagram, 8 arama, ~160 gönderi):** En çok tutan biçim "aynı yapay zekâ, sadece komut değişti": basit 3B sahne her terimle gerçekçileşiyor + "yorumlara X yaz" (ör. 43 bin beğeni / 4 bin yorum, 7,7 bin, 5,5 bin, 3,4 bin). TÜBİTAK içerikleri düşük etkileşimli (5–120 beğeni), istisna yorumla fikir dağıtan kaydırmalılar. 2204-A son başvuru 4 Ocak 2027 17.30, 2204-B 10 Şubat 2027 17.30 (tubitak.gov.tr).
