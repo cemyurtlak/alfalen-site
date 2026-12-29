@@ -292,6 +292,19 @@
         "Mesajlara bak 📩"
       ],
       "genel": true
+    },
+    {
+      "ad": "PROJE",
+      "kelimeler": [
+        "PROJE"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nProjen için buradayız. Kısaca şunları yazar mısın?\n1) Hangi yarışma (2204-A, 2204-B, TEKNOFEST…)\n2) Hangi alan\n3) Proje şu an hangi aşamada (fikir, deney, rapor, sunum)\n\nFikrinin ayrıntısını buraya yazmana gerek yok; önce nasıl yardımcı olabileceğimizi konuşalım. 🙌\nProje danışmanlığımız: {site}/proje-danismanligi?utm_source=instagram&utm_medium=dm&utm_campaign=proje",
+      "yorum_cevaplari": [
+        "DM'den yazdım 📩",
+        "Mesajlara bak 📩"
+      ],
+      "bildir": true,
+      "bildirim_notu": "Proje danışmanlığı istiyor (TÜBİTAK/TEKNOFEST). Instagram gelen kutusunda cevabını bekle."
     }
   ]
 }

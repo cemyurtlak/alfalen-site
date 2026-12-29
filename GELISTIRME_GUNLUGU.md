@@ -4,6 +4,15 @@
 
 ---
 
+## Aşama 58 – Proje danışmanlığı serisi: TÜBİTAK 2204-A "7 hata" gönderisi ve PROJE kuralı (29.12.2026)
+- **İstek:** Cem: @umutcancelikis'in "Gerçekçi yap yazma, kameraman gibi konuş" Reels'i gibi ama daha kaliteli içerik; hizmetlerdeki proje danışmanlığına bağlansın, projelerle ilgili bilgimizi paylaşalım, @cemyurtlak ortak çalışan olsun; video, eğitim görseli, kaydırmalı gönderi hepsi. Ek kural (Cem): "yapacağımız şeyler projelerimizin çalınmasına sebep olmasın".
+- **Araştırma (Instagram, 8 arama, ~160 gönderi):** En çok tutan biçim "aynı yapay zekâ, sadece komut değişti": basit 3B sahne her terimle gerçekçileşiyor + "yorumlara X yaz" (ör. 43 bin beğeni / 4 bin yorum, 7,7 bin, 5,5 bin, 3,4 bin). TÜBİTAK içerikleri düşük etkileşimli (5–120 beğeni), istisna yorumla fikir dağıtan kaydırmalılar. 2204-A son başvuru 4 Ocak 2027 17.30, 2204-B 10 Şubat 2027 17.30 (tubitak.gov.tr).
+- **Cem'in seçtikleri:** Reels: 3B proje sahnesi (8 komut), fikirden TÜBİTAK projesine, yapay zekâ rapor danışmanı. Kaydırmalı: 2204-A 7 hata, 2204-B 5 alanda fikir, jürinin 10 sorusu, projeyi bilgisayarda yapmak.
+- **Gizlilik kuralı:** Öğrencilerimizin proje konusu/fikri/kodu/raporu/oyun sahnesi hiçbir içerikte kullanılmaz; örnekler sıfırdan uydurulur. Paylaşılan fikirler kendi öğrencilerimizin konularına benzememeli (TÜBİTAK internette yayımlanmış metinle yüksek benzerliği elenme sebebi sayar).
+- **Yapılanlar:** `t01-2204a-7-hata` kaydırmalı (10 görsel, 30.12.2026 13:00, ortak @cemyurtlak): proje bitmeden başvuru, şablon/2–20 sayfa, özet 150–250, ad ≤15 kelime, dosya adı ≤25 karakter/10 MB, başka yarışmaya girmiş proje, intihal (3 yıl men) + "son gün tuzağı" (ARBİS, onay, form) + PROJE çağrısı. Kurallar 2027 çağrı ve rehberinden (2204 proje asistanı kural dosyası). Yeni Instagram kuralı **PROJE** (`ig-kurallar.json`): DM'de yarışma/alan/aşama sorulur, fikrin ayrıntısı istenmez, `/proje-danismanligi` bağlantısı; Cem'e bildirim.
+- **Değişen dosyalar:** `app/ig-plan.json`, `app/ig-kurallar.json`, `CLAUDE.md`. Görseller panelden yüklenir; kopyalar `Claude outputs/instagram/plan/t01-2204a-7-hata/`.
+- **Test:** Görseller tek tek kontrol edildi; JSON geçerli; /proje-danismanligi 200.
+
 ## Aşama 57 – Mizah serisine 3 yeni görsel (27.12.2026)
 - **İstek:** Cem: "Ara sıra paylaşabilmek için mizah görseli de oluşturalım. İnternetteki bize uyabilecek tüm mizah görsellerini araştıralım."
 - **Araştırma:** 2026'da en çok paylaşılan yapay zekâ mizahı konuları: kullanım sınırı/yenilenme saati, "kısa yaz" dediğinde uzun cevap, hata yapıp özür dileyip aynı hatayı tekrarlayan yapay zekâ, "yapay zekâ işimi alacak mı" kaygısı, "çamaşırı bulaşığı yapsın, resmi yazıyı ben yazayım" beklentisi. Markalar için mizahın paylaşımı/erişimi artırdığı kaynaklarda tekrar ediliyor. Kopyalanmadı; aynı derdi kendi karakterimizle anlattık.
