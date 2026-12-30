@@ -4,6 +4,15 @@
 
 ---
 
+## Aşama 61 – BALON Reels'i baştan yapıldı (30.12.2026)
+- **İstek:** Cem ilk videoyu kalitesiz buldu (oyun gibi, bulanık, yazılar zayıf, son adımlarda fark az). Ayrıca video "daha güzel yap" ile başlamasın; önce yapay zekâya soru sorulsun, bir görsel gelsin; her terimden sonra gelen düzeltme anlaşılır olsun. Açılış metni için B seçeneğini onayladı.
+- **Yapılanlar:** Açılış sohbet ekranı: soru yazılıyor → yapay zekâ kötü sahne görseli veriyor → "daha güzel yap" → neredeyse aynısı ("NEREDEYSE AYNI" damgası) → görsel tam ekrana büyüyor. Yeni seslendirme (ElevenLabs Ercüment, üçüncü hesap, 34,2 sn).
+- Sahne yeniden kuruldu: Poly Haven CC0 HDRI (belfast_sunset_puresky) ve CC0 dokular (rock_boulder_dry, rock_face_03, aerial_sand; renk/normal/pürüzlülük/AO), şapkalı peri bacaları, dikişli kumaş, ipli hasır sepetli balonlar, gerçek gün doğumu gölgeleri, renk düzeltme/vinyet/gren (son adım).
+- Her adımda değişim soldan sağa perdeyle gösteriliyor (sol yeni, sağ eski), altında sarı "→ ne değişti" satırı, gerekli adımlarda değişen yere halka; sonda ÖNCE/SONRA bölünmüş ekran, ardından "Yorumlara BALON yaz".
+- 1080×1920, 30 fps, 34,5 sn, yüksek bit hızı (balon2.mp4 ~15 Mb/sn; yükleme için balon2_ig.mp4 ~8 Mb/sn). Yeni kapak: ÖNCE/SONRA.
+- **Değişen dosyalar:** Claude outputs/instagram/plan/y01-3b-balon/ (video, kapak, sahne.html).
+- **Test:** Anahtar kareler tek tek incelendi. Panele yükleme Cem'in onayından sonra.
+
 ## Aşama 60 – "Daha güzel yap" yerine 10 terim: Kapadokya 3B Reels, BALON rehberi (30.12.2026)
 - **İstek:** Cem, dablabs.ai'nin "daha güzel yap → 10 terim" Reels'ini (İstanbul yatı) gösterip Alfalen için benzerini istedi; rehbere ve paylaşım sırasına eklenecek. Konu ve metni onayladı ("tamam başla"). Onay bekleyen "3B sahne, 8 komut" (Mars) Reels'i bunun yerine geçti.
 - **Yapılanlar:** Three.js ile Kapadokya sahnesi (peri bacaları, 60 balon), 10 adımda gerçekten değişiyor: low-poly, PBR, normal/bump map, HDRI (Sky + ortam ışığı), yumuşak gölge, instancing, emissive alev, sis, parçacık + kuş sürüsü, bloom. Seslendirme ElevenLabs (Ercüment, üçüncü hesap, 29,7 sn; terimler Türkçe okunuşla yazıldı, altyazıda doğru yazım). Video 1080×1920, 30 fps, ~30,6 sn; kareler tarayıcıda çizilip ffmpeg ile birleştirildi (kaynak: Claude outputs/instagram/plan/y01-3b-balon/).
