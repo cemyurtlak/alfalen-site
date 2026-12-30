@@ -305,6 +305,17 @@
       ],
       "bildir": true,
       "bildirim_notu": "Proje danışmanlığı istiyor (TÜBİTAK/TEKNOFEST). Instagram gelen kutusunda cevabını bekle."
+    },
+    {
+      "ad": "BALON",
+      "kelimeler": [
+        "BALON"
+      ],
+      "dm": "Merhaba {kullanici} 👋\n10 terim ve kopyalayıp kullanabileceğin 10 hazır komut burada 👇\n{site}/rehber/3b-sahne-komutlari?utm_source=instagram&utm_medium=dm&utm_campaign=balon\n\nSırayla, her seferinde bir komut yaz; her adımda sahneye bir özellik eklenir. Takıldığın yer olursa buradan yaz. 🙌",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Mesajlara bak 📩"
+      ]
     }
   ]
 }

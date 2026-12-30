@@ -4,6 +4,14 @@
 
 ---
 
+## Aşama 60 – "Daha güzel yap" yerine 10 terim: Kapadokya 3B Reels, BALON rehberi (30.12.2026)
+- **İstek:** Cem, dablabs.ai'nin "daha güzel yap → 10 terim" Reels'ini (İstanbul yatı) gösterip Alfalen için benzerini istedi; rehbere ve paylaşım sırasına eklenecek. Konu ve metni onayladı ("tamam başla"). Onay bekleyen "3B sahne, 8 komut" (Mars) Reels'i bunun yerine geçti.
+- **Yapılanlar:** Three.js ile Kapadokya sahnesi (peri bacaları, 60 balon), 10 adımda gerçekten değişiyor: low-poly, PBR, normal/bump map, HDRI (Sky + ortam ışığı), yumuşak gölge, instancing, emissive alev, sis, parçacık + kuş sürüsü, bloom. Seslendirme ElevenLabs (Ercüment, üçüncü hesap, 29,7 sn; terimler Türkçe okunuşla yazıldı, altyazıda doğru yazım). Video 1080×1920, 30 fps, ~30,6 sn; kareler tarayıcıda çizilip ffmpeg ile birleştirildi (kaynak: Claude outputs/instagram/plan/y01-3b-balon/).
+- Rehber `/rehber/3b-sahne-komutlari` (rehber2.php): başlangıç komutu + 10 terim, her birinde açıklama ve "Kopyala" düğmeli hazır komut; 7 dil (41 metin × 6 dil), SITE_HARITASI. Rehber yönlendirmesi rakam içeren adreslere izin verecek şekilde güncellendi (`[a-z0-9-]+`).
+- `app/ig-kurallar.json`: BALON kuralı → rehber bağlantısı. `app/ig-plan.json`: `y01-3b-balon` Reels, 05.01.2027 13:00, ortak @cemyurtlak, yapay zekâ etiketi açık, Instagram müziği yok (seslendirme var).
+- **Değişen dosyalar:** `app/views/rehber.php`, `app/views/rehber2.php`, `app/views/pages.php`, `app/router.php`, `app/locales/{en,de,ru,es,fr,ar}.json`, `app/ig-kurallar.json`, `app/ig-plan.json`, `GELISTIRME_GUNLUGU.md`.
+- **Test:** Yerelde /rehber/3b-sahne-komutlari TR/EN/AR 200, 11 kopyala düğmesi, site haritasında 7 adres; çeviri denetimi 6 dilde 0 eksik; video kareleri tek tek kontrol edildi.
+
 ## Aşama 59 – Proje danışmanlığı serisi: 3 kaydırmalı gönderi daha (29.12.2026)
 - **İstek:** Aşama 58'in devamı; Cem'in seçtiği kaydırmalılar.
 - **Yapılanlar:** `t02-2204b-5-fikir` (02.01.2027 13:00, 8 görsel): 5 ana alanda uydurma başlangıç fikri (kütüphane ödünç verisi, kapak toplama kutusu, karınca yuvası gözlemi, kaldırım erişilebilirliği, kantin kuyruğu), "fikri senin yap" uyarısı, 2204-B son gün 10 Şubat 2027. `t04-bilgisayarda-proje` (09.01.2027 13:00, 8 görsel): açık veri, simülasyon, makine öğrenmesi, eğitsel oyun, anket + üç kırmızı çizgi. `t03-juri-10-soru` (23.01.2027 13:00, 13 görsel): 10 soru + nasıl cevaplanır + stant ipuçları. Hepsi ortak @cemyurtlak, çağrı PROJE. Fikirler öğrencilerimizin projelerine benzemeyecek şekilde seçildi; tematik alan adları 2027 rehberindeki adlarla yazıldı.

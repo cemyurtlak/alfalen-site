@@ -220,6 +220,21 @@
    "bildir": true
   },
   {
+   "id": "y01-3b-balon",
+   "zaman": "2027-01-05T13:00:00+03:00",
+   "tur": "reels",
+   "baslik": "Reels · “Daha güzel yap” yerine 10 terim (Kapadokya 3B sahne)",
+   "aciklama": "Bu Kapadokya sahnesini yapay zekâ kodla yaptı. İlk hâli birkaç beyaz koni ve bir küreydi 🎈\n\n“Daha güzel yap” yazınca yapay zekâ neyi düzelteceğini bilmiyor. Terimi yazınca biliyor:\n\n1. Low-poly model\n2. PBR malzeme\n3. Normal map\n4. HDRI gökyüzü\n5. Yumuşak gölge\n6. Instancing\n7. Emissive\n8. Volumetric fog\n9. Particle system\n10. Bloom\n\nSırayla, her seferinde bir tane yaz. Her adımda sahneye bir özellik ekleniyor. ChatGPT, Gemini ya da Claude’un ücretsiz sürümü ve bir tarayıcı yetiyor, kod bilmen gerekmiyor.\n\nYorumlara BALON yaz, 10 hazır komutu ve her terimin ne işe yaradığını DM’den göndereyim 📩\nBunu deneyecek bir arkadaşına gönder 📤\n\nSen olsan bu sahneye ne eklerdin?\n\n#yapayzeka #3d #threejs #kapadokya #claude #chatgpt #gemini #kodlama #alfalen",
+   "medya": [
+    "balon.mp4"
+   ],
+   "kapak": "kapak.jpg",
+   "bildir": true,
+   "ortak": [
+    "cemyurtlak"
+   ]
+  },
+  {
    "id": "a05-terimler",
    "zaman": "2027-01-05T20:30:00+03:00",
    "tur": "resim",

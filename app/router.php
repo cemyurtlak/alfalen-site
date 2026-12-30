@@ -59,7 +59,7 @@ switch (true) {
   case $route === 'GET /siteni-gor': header('X-Robots-Tag: noindex'); html(page_siteni_gor()); break;
   // Rehberler (7 dilli; Instagram DM'lerinde de gönderilir)
   case $route === 'GET /rehber': html(rehber_liste()); break;
-  case preg_match('#^GET /rehber/([a-z-]+)$#', $route, $rm) === 1: $h = rehber_sayfa($rm[1]); $h === null ? html(page_404(), 404) : html($h); break;
+  case preg_match('#^GET /rehber/([a-z0-9-]+)$#', $route, $rm) === 1: $h = rehber_sayfa($rm[1]); $h === null ? html(page_404(), 404) : html($h); break;
   case preg_match('#^GET /web-sitesi/([a-z-]+)$#', $route, $wm) === 1: $h = page_sektor($wm[1]); $h === null ? html(page_404(), 404) : html($h); break;
   // Demo siteler kendi tasarımında, Türkçe + İngilizce; Alfalen çeviri sözlüğünden geçmez
   case $route === 'GET /ornek/restoran':

@@ -350,3 +350,33 @@ function rehber_komut_arsivi(): string {
     . '<p><a href="/rehber/komut-olusturucu">Kendi komutunuzu oluşturun</a> · <a href="/rehber/yapay-zeka-secimi">Hangi yapay zekâ hangi iş için?</a></p>'
   );
 }
+
+/* ---------- Yapay zekâyla 3B sahne: 10 terim, 10 komut (Aşama 60, Instagram BALON) ---------- */
+function rehber_3b_sahne_komutlari(): string {
+  $bas = ['Başlangıç: basit sahne', 'İlk komut sahneyi kurar. Henüz güzel olması gerekmiyor; önemli olan dosyanın açılması ve sahnede dönebilmeniz.', 'Three.js ile tek bir HTML dosyasında bir Kapadokya sahnesi kur: vadi, birkaç peri bacası ve bir sıcak hava balonu. Şimdilik basit şekiller kullan. Dosyayı tarayıcıda açınca sahne görünsün ve fareyle etrafında dönebileyim.'];
+  $k = [
+    ['Low-poly model', 'Kutu ve küreleri tanınabilir şekillere çevirir. Az sayıda yüzeyle yapılan, köşeli görünen modellere low-poly denir; hem güzel durur hem bilgisayarı yormaz.', 'Basit şekilleri low-poly modellere çevir: peri bacaları LatheGeometry ile gövde ve şapka olsun, balon damla biçiminde zarf ve altında sepet olsun. Yüzeyler köşeli kalsın (flatShading). Araziyi gürültü (noise) ile tepeli yap.'],
+    ['PBR malzeme', 'PBR, ışığın gerçek dünyadaki gibi davrandığı malzeme sistemidir. Taşın mat, kumaşın hafif parlak görünmesini sağlar.', 'Bütün malzemeleri MeshStandardMaterial (PBR) yap. Tüf kayası açık bej ve pürüzlülüğü 0.95 olsun; balon zarfı renkli şeritli bir doku ve 0.5 pürüzlülük; sepet koyu kahverengi hasır.'],
+    ['Normal map', 'Yüzeye gerçekten girinti çıkıntı eklemeden ışığın öyleymiş gibi kırılmasını sağlar. Kayalarda çatlak ve aşınma izi görünür.', 'Kayalara ve araziye koddan üretilmiş bir normal map ya da bump map ekle: ince çatlaklar ve aşınma izleri görünsün. Dışarıdan dosya indirme, dokuyu canvas ile üret.'],
+    ['HDRI gökyüzü', 'Gökyüzünü hem arka plan hem de sahnenin ışık kaynağı yapar. Bütün nesneler gökyüzünün renginden ışık alır.', 'Sahneye gün doğumu gökyüzü ekle (Three.js Sky nesnesi) ve bu gökyüzünü scene.environment olarak ortam ışığı yap. Ton eşlemeyi ACESFilmic yap, güneş ufka yakın ve turuncu olsun.'],
+    ['Yumuşak gölge', 'Nesnelerin yere oturmasını sağlar. Gölgesi olmayan nesne havada asılı gibi durur.', 'Güneşe gölge aç: balonlar ve peri bacaları araziye yumuşak gölge düşürsün. Gölge haritası 2048 olsun, gölge kamerası bütün sahneyi kapsasın ve gölgelerde çizgilenme olmasın.'],
+    ['Instancing', 'Aynı modeli yüzlerce kez, bilgisayarı yormadan çoğaltma yöntemidir. Tek balon, kalabalık bir sabaha dönüşür.', 'Gökyüzüne farklı yükseklik ve renklerde 60 balon ekle. Performans için aynı geometriyi paylaş (instancing); balonlar yavaşça yükselsin ve hafifçe salınsın.'],
+    ['Emissive', 'Kendi ışığını yayan malzeme demektir. Alev, lamba ve ekran gibi parlayan şeyler bununla yapılır.', 'Her balonun sepetinin üstüne bir brülör alevi ekle: turuncu emissive malzeme kullan, alevin boyu hafifçe titreşsin.'],
+    ['Volumetric fog (hacimsel sis)', 'Havaya derinlik katar. Uzaktaki nesneler sisin içinde kaybolur ve sahne büyük görünür.', 'Vadiye sabah sisi ekle: sıcak tonlu FogExp2 ve yere yakın, yarı saydam sis katmanları kullan. Uzaktaki peri bacaları sisin içinde kaybolsun.'],
+    ['Particle system (parçacık sistemi)', 'Binlerce küçük noktayla toz, yağmur, kar ya da kıvılcım yapılır. Sahneye hareket ve hayat katar.', 'Havaya güneşte parlayan toz parçacıkları (Points) ve kanat çırpan küçük bir kuş sürüsü ekle.'],
+    ['Bloom', 'Çok parlak yerlerin etrafına hafif bir ışık hâlesi ekleyen son işlem efektidir. Az kullanılınca sahne sinema karesi gibi görünür.', 'Son işlem olarak hafif bir bloom ekle (UnrealBloomPass, eşik yüksek): yalnızca güneş ve alevler parlasın, sahnenin geri kalanı beyazlaşmasın.'],
+  ];
+  $li = '';
+  foreach ($k as [$b, $p, $komut]) $li .= '<li><h3>' . esc($b) . '</h3><p>' . esc($p) . '</p><p class="kmt">' . esc($komut) . '</p><button type="button" class="kmt-b">Kopyala</button></li>';
+  $css = '<style>.kmt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;background:#F6F4FC;border-radius:10px;padding:.7rem .8rem;white-space:pre-wrap}.kmt-b{font:inherit;font-size:.82rem;border:0;background:#1E1B4B;color:#fff;border-radius:8px;padding:.35rem .8rem;cursor:pointer}</style>';
+  $js = '<span id="kmt-k" hidden>Kopyala</span><span id="kmt-t" hidden>Kopyalandı ✓</span><script>(function(){var K=document.getElementById("kmt-k").textContent,T=document.getElementById("kmt-t").textContent;document.querySelectorAll(".kmt-b").forEach(function(b){b.textContent=K;b.onclick=function(){var m=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(function(){}).finally(function(){b.textContent=T;setTimeout(function(){b.textContent=K},2000)})}})})();</script>';
+  return rehber_blok(
+    '<p>Yapay zekâya “daha güzel yap” yazınca neyi değiştireceğini bilemez ve çoğu zaman sahne pek değişmez. Ne istediğinizi terimiyle yazınca tam olarak o özelliği ekler. Aşağıdaki 10 komutu sırayla, her seferinde bir tane yazın; her adımda sahneye bir özellik eklenir.</p>'
+    . '<p>Gereken her şey ücretsiz: ChatGPT, Gemini ya da Claude’un ücretsiz sürümü ve bir tarayıcı. Kod bilmeniz gerekmiyor; yapay zekânın verdiği dosyayı kaydedip tarayıcıda açmanız yeterli.</p>'
+    . $css . '<div class="rehber-not"><h3 style="margin:0 0 .3rem;font-size:1rem">' . esc($bas[0]) . '</h3><p style="margin:0">' . esc($bas[1]) . '</p><p class="kmt">' . esc($bas[2]) . '</p><button type="button" class="kmt-b">Kopyala</button></div>'
+    . '<ol class="rehber-adim">' . $li . '</ol>' . $js
+    . rehber_kutu('Bozulursa', 'Her komuttan sonra sayfayı yenileyip bakın. Bir şey bozulduysa “son değişikliği geri al” yazın ya da tarayıcının konsolundaki hata mesajını (F12) aynen yapıştırın.')
+    . rehber_kutu('Kendi sahneniz için', 'Kapadokya yerine kendi konunuzu yazabilirsiniz: bir müze salonu, bir kafe ya da bir oyun haritası. Terimler aynı işi yapar.')
+    . '<p><a href="/rehber/yapay-zeka-secimi">Hangi yapay zekâ hangi iş için?</a> · <a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a></p>'
+  );
+}
