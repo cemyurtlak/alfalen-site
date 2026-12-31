@@ -120,6 +120,22 @@
    "bildir": true
   },
   {
+   "id": "y00-yeniyil-2027",
+   "zaman": "2026-12-31T20:30:00+03:00",
+   "tur": "reels",
+   "baslik": "Reels · Yeni yıl 2027 (havai fişek)",
+   "aciklama": "2026 kapandı, 2027 yayında. 🎆\n\nBu yıl birlikte kurduğumuz siteler, asistanlar ve vitrinler için teşekkürler. Yeni yılda da sitenizi birlikte büyütelim.\n\nYeni yılınız kutlu olsun!\n\n#yeniyıl #2027 #webtasarım #antalyawebtasarım #alfalen",
+   "medya": [
+    "yeniyil.mp4"
+   ],
+   "kapak": "kapak.jpg",
+   "ortak": [
+    "cemyurtlak"
+   ],
+   "yapay_zeka": false,
+   "bildir": true
+  },
+  {
    "id": "p02-2027-kararlar",
    "zaman": "2027-01-01T20:30:00+03:00",
    "tur": "carousel",
