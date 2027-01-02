@@ -349,6 +349,17 @@
         "DM'den gönderdim 📩",
         "Mesajlara bak 📩"
       ]
+    },
+    {
+      "ad": "EKİP",
+      "kelimeler": [
+        "EKİP"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nDört kişilik yapay zekâ ekibinin hazır komutları burada. Her görev için ayrı bir sohbet aç, komutu yapıştır 👇\n{site}/rehber/yapay-zeka-ekibi?utm_source=instagram&utm_medium=dm&utm_campaign=ekip\n\nChatGPT, Gemini ya da Claude'un ücretsiz sürümü yeter. Takıldığın yeri buradan sorabilirsin.",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Mesajlara bak 📩"
+      ]
     }
   ]
 }
