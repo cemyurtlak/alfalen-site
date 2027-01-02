@@ -412,3 +412,26 @@ function rehber_yapay_zeka_video(): string {
     . '<p><a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a> · <a href="/rehber/ucretsiz-araclar">Ücretsiz araçlar</a></p>'
   );
 }
+
+function rehber_oyun_hissi(): string {
+  $ayar = [
+    ['1. Vuruşta kısa donma', 'Vuruş anında oyunu 3-4 kare (yaklaşık 0,06 saniye) durdurmak darbeye ağırlık verir. Fazlası oyunu takılıyormuş gibi gösterir.', 'Oyunumda karakter bir düşmana vurduğunda oyun 0,06 saniye dursun, sonra kaldığı yerden devam etsin. Durma süresini tek bir değişkende tut ki sonra değiştirebileyim. Güçlü vuruşlarda bu süre biraz daha uzun olsun.'],
+    ['2. Sönen ekran sarsıntısı', 'Sarsıntı ilk anda güçlü olup kısa sürede azalmalı. Hep aynı güçte sallanan ekran göz yorar ve ucuz görünür.', 'Patlama ya da sert çarpışmada kamerayı salla. Sarsıntı ilk anda en güçlü olsun, yarım saniye içinde yavaşça sönsün. Gücü olayın büyüklüğüne göre ayarla ve oyuncunun ayarlardan sarsıntıyı kapatabileceği bir seçenek ekle.'],
+    ['3. Zıplamadan önce çömelme', 'Karakter zıplamadan hemen önce hafifçe basılır, havadayken uzar, yere inince bir an yayvanlaşır. Göz hareketi önceden okur.', 'Karakterim zıplamadan hemen önce kısa bir an aşağı basılsın (boyu biraz kısalıp eni genişlesin), havada hafifçe uzasın, yere inince bir an yayvanlaşıp normale dönsün. Çarpışma kutusunun boyutunu değiştirme, yalnız görüntü değişsin.'],
+    ['4. Katmanlı patlama', 'Tek bir daire patlama gibi durmaz. Önce kısa parlama, sonra ateş topu, etrafa saçılan kıvılcımlar ve en son yükselen duman.', 'Patlama efektini katman katman yap: önce çok kısa beyaz bir parlama, sonra büyüyüp küçülen turuncu ateş topu, dışa doğru saçılan kıvılcımlar ve en son yavaşça yükselip kaybolan gri duman. Her katmanın süresi ayrı ayarlanabilsin.'],
+    ['5. Kenardan sonra zıplama payı', 'Oyuncu platformun kenarından düştükten sonraki 0,1 saniye içinde zıplarsa zıplama yine çalışsın. Oyuncu “bastım ama olmadı” demez.', 'Karakter platformun kenarından düştükten sonraki 0,1 saniye içinde zıplama tuşuna basılırsa zıplama yine çalışsın. Ayrıca yere inmeden hemen önce (0,1 saniye) basılan zıplamayı hatırla ve yere değince uygula. İki süreyi de ayrı değişkenlerde tut.'],
+  ];
+  $li = '';
+  foreach ($ayar as [$b, $p, $k]) $li .= '<li><h3>' . esc($b) . '</h3><p>' . esc($p) . '</p><p class="kmt">' . esc($k) . '</p><button type="button" class="kmt-b">Kopyala</button></li>';
+  $genel = 'Oyunumu daha canlı hissettirmek istiyorum. Kodumu incele ve şu beş şeyi ekle: vuruşta kısa donma, sönen ekran sarsıntısı, zıplamadan önce çömelme, katmanlı patlama ve kenardan düştükten sonra kısa zıplama payı. Her birinin süresini ve gücünü dosyanın başında ayrı değişkenlerde topla.';
+  $css = '<style>.kmt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;background:#F6F4FC;border-radius:10px;padding:.7rem .8rem;white-space:pre-wrap}.kmt-b{font:inherit;font-size:.82rem;border:0;background:#1E1B4B;color:#fff;border-radius:8px;padding:.35rem .8rem;cursor:pointer}</style>';
+  $js = '<span id="kmt-k" hidden>Kopyala</span><span id="kmt-t" hidden>Kopyalandı ✓</span><script>(function(){var K=document.getElementById("kmt-k").textContent,T=document.getElementById("kmt-t").textContent;document.querySelectorAll(".kmt-b").forEach(function(b){b.textContent=K;b.onclick=function(){var m=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(function(){}).finally(function(){b.textContent=T;setTimeout(function(){b.textContent=K},2000)})}})})();</script>';
+  return rehber_blok(
+    '<p>Yapay zekâyla yapılan oyunların çoğu çalışır ama cansız durur. Fark genelde grafikte değil, vuruşun, zıplamanın ve patlamanın nasıl hissettirdiğindedir. Aşağıdaki beş ayarın her biri için yapay zekâya yapıştırabileceğiniz hazır bir cümle var.</p>'
+    . $css . '<ol class="rehber-adim">' . $li . '</ol>'
+    . '<div class="rehber-not"><h3 style="margin:0 0 .3rem;font-size:1rem">Hepsi tek seferde</h3><p style="margin:0">Oyununuzun kodunu yapay zekâya verip bu cümleyi yazın.</p><p class="kmt">' . esc($genel) . '</p><button type="button" class="kmt-b">Kopyala</button></div>'
+    . $js
+    . rehber_kutu('Az ama yerinde', 'Bu ayarların hepsi küçük dozda iyi çalışır. Her değişiklikten sonra oyunu kendiniz oynayın; göze batıyorsa süreyi ya da gücü yarıya indirin.')
+    . '<p><a href="/rehber/3b-sahne-komutlari">3B sahne komutları</a> · <a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a></p>'
+  );
+}
