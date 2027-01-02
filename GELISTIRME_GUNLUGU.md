@@ -4,6 +4,17 @@
 
 ---
 
+## Aşama 64 — Yapay Zekâ Dersi 8: Oyun hissi, 5 ayar (02.01.2027)
+
+- İstek: Cem, Özgür Atilla'nın X'teki "yapay zekâyla stüdyo kalitesinde oyun" paylaşımından eğitim çıkarmayı önerdi ("olur yap"). Paylaşım kopyalanmadı; görsel kalite konusu BALON dersiyle (5 Ocak) örtüştüğü için yalnız "oyun hissi" konusu kendi anlatımımız ve kendi çizimlerimizle işlendi.
+- Video (46 sn, 1080×1920): her ayar için yan yana AYARSIZ / AYARLI canlandırma (vuruşta donma, sönen sarsıntı, zıplamadan önce çömelme, katmanlı patlama, kenardan sonra 0,1 sn zıplama payı), 5 bölümlü renkli çubuk, kelime vurgulu altyazı, baştan sona "Yorumlara OYUN yaz". Ses: ElevenLabs dördüncü hesap, Batu sesi (617 kredi).
+- Rehber: /rehber/oyun-hissi (rehber2.php `rehber_oyun_hissi()`, REHBERLER, SITE_HARITASI, 6 dil çevirisi; denetim 0 eksik). Her ayar için kopyalanabilir hazır cümle + hepsi bir arada cümle.
+- Instagram: kural OYUN (DM → rehber). Plan d08-oyun-hissi, 08.01.2027 13:00, ortak @cemyurtlak, yapay zekâ etiketi açık.
+- Değişen dosyalar: app/views/rehber2.php, app/views/rehber.php, app/views/pages.php, app/locales/*.json, app/ig-kurallar.json, app/ig-plan.json, GELISTIRME_GUNLUGU.md.
+- Test: php -l temiz; /rehber/oyun-hissi, /en, /ar 200; site haritasında 7 dil; 390 px'te TR ve AR taşma yok.
+
+---
+
 ## Aşama 63 — Yapay Zekâ Dersi 7: Google Flow'da ücretsiz video (02.01.2027)
 
 - İstek: @teknogretmenler'in ekran canlandırmalı eğitim Reels'i örnek alındı; konu Cem'in seçimiyle yapay zekâ ile video üretme.
