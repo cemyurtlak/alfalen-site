@@ -4,6 +4,17 @@
 
 ---
 
+## Aşama 66 — Yapay Zekâ Dersi 10: Dört çalışanım var, hiçbiri insan değil (02.01.2027)
+
+- İstek: Cem, @yucel.kelci'nin "Instagram Agent Skill" Reels'ini gösterdi (1 saatte 76 beğeni, 230 yorum; hesap 482 bin takipçili). O paket başkasının açık kaynak projesi (Jake Schincariol) olduğu için kopyalanmadı; kendi panelimizde çalışan dört ajan (Aşama 55) anlatıldı. Metni Cem onayladı.
+- Video (1080×1920): Three.js ile 3B ofis, dört robot masasında, kamera sırayla yaklaşıyor; altta Cem'in güneş gözlüklü karakteri. Ses: ElevenLabs, Batu. Takipçi/erişim rakamı ve hesap bilgisi gösterilmiyor.
+- Rehber: /rehber/yapay-zeka-ekibi (4 görev, 4 komut, haftalık sıra, 7 dil). Instagram kuralı EKİP. Plan d10-ekip, 28.01.2027 13:00, ortak @cemyurtlak.
+- Ekip raporundan alınan: hiç kaydetme yok → açıklamaya "kaydet" çağrısı eklendi.
+- Yayından önce kontrol: Trend Avcısı 02.01'de henüz rapor yazmamıştı (ilk tarama 03.01 11:23). 28 Ocak'a kadar çalıştığı doğrulanmalı, yoksa videodaki "haftada bir tarıyor" cümlesi doğru olmaz.
+- Ders (Aşama 65'ten): arka arkaya yüklemelerde GitHub zip'i eski kalabiliyor ya da bağlantı düşebiliyor; son Actions çıktısındaki commit ve "BİTTİ ✓" kontrol edilmeden "yayında" denmez.
+
+---
+
 ## Aşama 65 — Yapay Zekâ Dersi 9: Siteni yaz, paylaşımın çıksın (Google Pomelli) (02.01.2027)
 
 - İstek: Cem'in gösterdiği 3B ofis Reels'i gibi şaşırtan bir açılışla, ama küçük işletmeye gerçekten yarayan ücretsiz bir aracı anlatan ders. Taslak Cem'e gösterildi, onaylandı ("Evet, hazırla").
