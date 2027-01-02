@@ -338,6 +338,17 @@
         "DM'den gönderdim 📩",
         "Mesajlara bak 📩"
       ]
+    },
+    {
+      "ad": "MARKA",
+      "kelimeler": [
+        "MARKA"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nSitenden Türkçe paylaşım hazırlayan Google Pomelli için 5 adım ve kopyalayacağın kampanya isteği burada 👇\n{site}/rehber/pomelli?utm_source=instagram&utm_medium=dm&utm_campaign=marka\n\nPaylaşmadan önce sayfadaki kontrol listesine de bak. Sonucu buradan bana gösterebilirsin.",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Mesajlara bak 📩"
+      ]
     }
   ]
 }
