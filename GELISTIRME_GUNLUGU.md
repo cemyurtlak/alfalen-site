@@ -4,6 +4,24 @@
 
 ---
 
+## Aşama 63 — Yapay Zekâ Dersi 7: Google Flow'da ücretsiz video (02.01.2027)
+
+- İstek: @teknogretmenler'in ekran canlandırmalı eğitim Reels'i örnek alındı; konu Cem'in seçimiyle yapay zekâ ile video üretme.
+- Bilgi kontrolü (Google Flow yardım sayfası): aboneliği olmayana günde 50 kredi; Veo 3.1 Lite 4/6/8 sn 720p = 10 kredi (günde 5 video); ücretsiz hesapta 14–17 UTC (TR 17–20) video kapanabilir; uzatma yalnız abonelerde. Flow adresi artık flow.google.com; arayüz ajan panelli, model seçimi dişli > Varsayılan video ayarları.
+- Video (42 sn, 1080×1920): kodla çizilmiş tarayıcı/Flow arayüzü, imleç ve tıklama, 4 bölümlü renkli çubuk, kelime vurgulu altyazı, baştan sona "Yorumlara FLOW yaz". Balıkçı sahnesi Cem'in hesabında Flow'da Veo 3.1 Lite ile üretildi (10 kredi). Ses: ElevenLabs dördüncü hesap, Batu sesi (Ercüment yerine). Videoda hesap adı/e-posta yok ("Merhaba!" yazıldı).
+- Rehber: /rehber/yapay-zeka-video (rehber2.php, REHBERLER, SITE_HARITASI, 6 dil çevirisi; denetim 0 eksik). Instagram kuralı FLOW.
+- Plan: d07-flow-video, 03.01.2027 13:00, reels, ortak @cemyurtlak; medya panelden yüklendi.
+- Değişen dosyalar: app/views/rehber.php, app/views/rehber2.php, app/views/pages.php, app/locales/*.json, app/ig-kurallar.json, app/ig-plan.json; Claude outputs/instagram/plan/d07-flow-video/
+- Test: php -l temiz; yerelde 7 dilde 200, site haritasında 7 adres; mobil (390 px) TR ve AR görünüm kontrol edildi.
+
+## Aşama 62 — Yeni yıl 2027 Reels'i (31.12.2026)
+
+- İstek: @alfalen.web için yeni yıl paylaşımı. İlk video (kod editöründe 2027 + seslendirme) beğenilmedi; önce durağan görsel, sonra görselin havai fişekli hâli istendi. Canva'da üretilen sürümde 2027 yakınlaşınca kadraj dışına taşıdı; kodla yeniden yapıldı.
+- Yapılanlar: 1080×1350, 12 sn animasyon (Playwright + canvas, deterministik renderAt): roketler, 16 patlama, 2027 ışık hüzmeleriyle belirme, kod satırı yazılması, konfeti/sim, logo. Ses: ElevenLabs ses efekti (havai fişek), her patlamaya denk getirildi; konuşma ve müzik yok.
+- Paylaşım: ig-plan.json'a y00-yeniyil-2027 (31.12.2026 20:30, reels, ortak @cemyurtlak, yapay_zeka: false). GitHub'a web yüklemesiyle işlendi; medya (yeniyil.mp4, kapak.jpg) panelden zip ile yüklendi.
+- Değişen dosyalar: app/ig-plan.json; Claude outputs/instagram/plan/y00-yeniyil-2027/yeniyil.mp4
+- Test: plan panelde 'bekliyor' olarak görünüyor; /ig-medya/y00-yeniyil-2027/ altındaki video ve kapak 200 dönüyor.
+
 ## Aşama 61 – BALON Reels'i baştan yapıldı (30.12.2026)
 - **İstek:** Cem ilk videoyu kalitesiz buldu (oyun gibi, bulanık, yazılar zayıf, son adımlarda fark az). Ayrıca video "daha güzel yap" ile başlamasın; önce yapay zekâya soru sorulsun, bir görsel gelsin; her terimden sonra gelen düzeltme anlaşılır olsun. Açılış metni için B seçeneğini onayladı.
 - **Yapılanlar:** Açılış sohbet ekranı: soru yazılıyor → yapay zekâ kötü sahne görseli veriyor → "daha güzel yap" → neredeyse aynısı ("NEREDEYSE AYNI" damgası) → görsel tam ekrana büyüyor. Yeni seslendirme (ElevenLabs Ercüment, üçüncü hesap, 34,2 sn).
