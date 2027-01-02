@@ -22,6 +22,7 @@ const REHBERLER = [
   'yapay-zeka-secimi' => ['ChatGPT, Gemini, Claude: hangi iş için hangisi?', 'Üç yapay zekâ aracının ücretsiz sürümleri hangi işte öne çıkıyor: günlük işler, Google hesabıyla çalışmak, uzun ve doğal metin, fotoğraftan okumak.'],
   'ucretsiz-araclar' => ['Ücretli abonelik yerine ücretsiz 5 araç', 'Calendly, Intercom, Mailchimp, Typeform ve Zoom yerine ücretsiz planıyla hemen kullanılabilen 5 araç: Cal.com, tawk.to, Brevo, Tally ve Jitsi Meet; her biri için ilk adım.'],
   'direkt-rezervasyon' => ['Otelde komisyonsuz doğrudan rezervasyonu artırmanın 6 yolu', 'Sizi zaten bulan misafirin rezervasyonu platform yerine doğrudan sizden yapması için web sitesi, Google, dil ve gece gelen sorular üzerine 6 adım.'],
+  'yapay-zeka-video' => ['Yapay zekâyla ücretsiz video: Google Flow’da günde 5 video', 'Abonelik olmadan Google Flow’da Veo 3.1 Lite ile video üretmek: 5 adım, kopyalanabilir komut kalıbı ve kafe, otel, balıkçı için hazır örnekler.'],
   '3b-sahne-komutlari' => ['Yapay zekâyla 3B sahne: 10 terim, 10 komut', '“Daha güzel yap” yerine terimi yazın: low-poly, PBR, normal map, HDRI, gölge, instancing, emissive, sis, parçacık ve bloom için sırayla kullanılacak 10 hazır komut.'],
 ];
 

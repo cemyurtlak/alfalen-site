@@ -380,3 +380,35 @@ function rehber_3b_sahne_komutlari(): string {
     . '<p><a href="/rehber/yapay-zeka-secimi">Hangi yapay zekâ hangi iş için?</a> · <a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a></p>'
   );
 }
+
+/* ---------- Yapay zekâ ile ücretsiz video (Google Flow, Aşama 63) ---------- */
+function rehber_yapay_zeka_video(): string {
+  $adim = [
+    ['Flow’u açın', 'Bilgisayarda tarayıcıdan flow.google.com adresine gidin ve Google hesabınızla giriş yapın. Aboneliği olmayan hesaplara her gün 50 Flow kredisi verilir; kullanılmayan kredi ertesi güne devretmez.'],
+    ['Yeni proje açın', 'Ana sayfadaki Yeni proje düğmesine basın. Sağ tarafta Flow’un yapay zekâ asistanıyla konuştuğunuz bir panel açılır; videoyu buradan istersiniz.'],
+    ['Modeli seçin', 'Paneldeki dişli simgesinden Varsayılan video ayarları’nı açın. Model olarak Veo 3.1 - Lite’ı, Instagram için en-boy oranı olarak 9:16’yı, çıkış sayısı olarak x1’i seçin. Veo 3.1 Lite ile 4, 6 ya da 8 saniyelik video 10 kredidir; yani ücretsiz hesapla günde 5 video.'],
+    ['Komutu yazın', 'Aşağıdaki kalıbı doldurup panele yapıştırın. Flow üretmeden önce kaç kredi harcayacağını sorar; onaylayınca video bir iki dakikada hazır olur.'],
+    ['İndirin', 'Videoya tıklayın, sağ üstteki indirme simgesinden orijinal boyutu (720p) seçin. Dosya bilgisayarınıza MP4 olarak iner.'],
+  ];
+  $li = '';
+  foreach ($adim as [$b, $p]) $li .= '<li><h3>' . esc($b) . '</h3><p>' . esc($p) . '</p></li>';
+  $kalip = ['Komut kalıbı', 'Köşeli parantezleri kendi sahnenizle değiştirin. Kim, ne yapıyor, nerede ve kamera nasıl: bu dört parça yazılınca video çok daha az “yapay” görünür.', '[Kim] [ne yapıyor], [nerede]. Kamera [nasıl hareket ediyor]. Işık: [sabah güneşi / akşam / loş]. Ses: [ortam sesleri]. Gerçekçi ve sinematik olsun, yazı ya da logo olmasın.'];
+  $ornek = [
+    ['Örnek: balıkçı', 'Yaşlı bir balıkçı sabah sisinde ağını topluyor, küçük bir taş limanda, ahşap teknesinin yanında. Kamera yavaşça ona doğru yaklaşıyor. Işık: yumuşak sabah güneşi. Ses: martılar ve dalgalar. Gerçekçi ve sinematik olsun, yazı ya da logo olmasın.'],
+    ['Örnek: kafe', 'Bir barista süt köpüğüyle kahvenin üstüne yaprak deseni çiziyor, ahşap tezgâhlı küçük bir kafede. Kamera fincana yukarıdan yavaşça iniyor. Işık: pencereden gelen sabah ışığı. Ses: kahve makinesi ve hafif sohbet. Gerçekçi olsun, yazı ya da logo olmasın.'],
+    ['Örnek: otel', 'Bir misafir balkon kapısını açıp denize bakıyor, beyaz çarşaflı sade bir otel odasında. Kamera odanın içinden balkona doğru ilerliyor. Işık: gün batımı. Ses: dalgalar ve uzaktan martılar. Gerçekçi ve sinematik olsun, yazı ya da logo olmasın.'],
+  ];
+  $ok = '';
+  foreach ($ornek as [$b, $k]) $ok .= '<li><h3>' . esc($b) . '</h3><p class="kmt">' . esc($k) . '</p><button type="button" class="kmt-b">Kopyala</button></li>';
+  $css = '<style>.kmt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;background:#F6F4FC;border-radius:10px;padding:.7rem .8rem;white-space:pre-wrap}.kmt-b{font:inherit;font-size:.82rem;border:0;background:#1E1B4B;color:#fff;border-radius:8px;padding:.35rem .8rem;cursor:pointer}</style>';
+  $js = '<span id="kmt-k" hidden>Kopyala</span><span id="kmt-t" hidden>Kopyalandı ✓</span><script>(function(){var K=document.getElementById("kmt-k").textContent,T=document.getElementById("kmt-t").textContent;document.querySelectorAll(".kmt-b").forEach(function(b){b.textContent=K;b.onclick=function(){var m=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(function(){}).finally(function(){b.textContent=T;setTimeout(function(){b.textContent=K},2000)})}})})();</script>';
+  return rehber_blok(
+    '<p>Yapay zekâyla video üretmek için abonelik şart değil. Google’ın Flow aracı, aboneliği olmayan hesaplara her gün ücretsiz kredi veriyor ve bu krediyle Veo 3.1 Lite modeliyle sesli, 8 saniyelik videolar üretilebiliyor.</p>'
+    . $css . '<ol class="rehber-adim">' . $li . '</ol>'
+    . '<div class="rehber-not"><h3 style="margin:0 0 .3rem;font-size:1rem">' . esc($kalip[0]) . '</h3><p style="margin:0">' . esc($kalip[1]) . '</p><p class="kmt">' . esc($kalip[2]) . '</p><button type="button" class="kmt-b">Kopyala</button></div>'
+    . '<h2>Hazır örnekler</h2><ol class="rehber-adim">' . $ok . '</ol>' . $js
+    . rehber_kutu('Saat önemli', 'Ücretsiz hesapta Türkiye saatiyle yaklaşık 17.00 ile 20.00 arasında video üretimi kapanabiliyor. Sabah ya da gece deneyin; krediniz ertesi gün yenilenir.')
+    . rehber_kutu('Bilmeniz gerekenler', 'Flow 18 yaş üstü içindir. Videoyu uzatma özelliği yalnızca abonelerde var; ücretsiz hesapta her klip ayrı üretilir. Flow’da üretilen her videoya gözle görünmeyen bir SynthID damgası eklenir.')
+    . '<p><a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a> · <a href="/rehber/ucretsiz-araclar">Ücretsiz araçlar</a></p>'
+  );
+}
