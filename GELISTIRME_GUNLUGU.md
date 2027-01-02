@@ -4,6 +4,17 @@
 
 ---
 
+## Aşama 65 — Yapay Zekâ Dersi 9: Siteni yaz, paylaşımın çıksın (Google Pomelli) (02.01.2027)
+
+- İstek: Cem'in gösterdiği 3B ofis Reels'i gibi şaşırtan bir açılışla, ama küçük işletmeye gerçekten yarayan ücretsiz bir aracı anlatan ders. Taslak Cem'e gösterildi, onaylandı ("Evet, hazırla").
+- Araç denendi: Cem'in Google hesabında, onayıyla şartlar kabul edilip alfalen.com ile çalıştırıldı (e-posta/araştırma izinleri kapatıldı, işletme profili eşitlenmedi). Profil <1 dk; renkler, Poppins ve slogan doğru. "Bütün yazılar Türkçe olsun" eklenince metin Türkçe ve harf hatasız; hazır öneriler İngilizce; görselin içindeki küçük yazılar bozuk. Taslaktaki "İngilizce yazıyor" cümlesi bu yüzden değiştirildi.
+- Video (30 sn, 1080×1920): koyu yeşil yeni tarz; site CSS 3B ile parçalanıp üç paylaşıma dönüşüyor (temsili, ekranda yazıyor), ardından gerçek Pomelli sonucu. Ses: ElevenLabs dördüncü hesap, Batu (480 kredi).
+- Rehber: /rehber/pomelli (rehber2.php `rehber_pomelli()`, REHBERLER, SITE_HARITASI, 6 dil). Instagram kuralı MARKA. Plan d09-pomelli, 21.01.2027 13:00, ortak @cemyurtlak.
+- Değişen dosyalar: app/views/rehber2.php, rehber.php, pages.php, app/locales/*.json, app/ig-kurallar.json, app/ig-plan.json, CLAUDE.md, GELISTIRME_GUNLUGU.md.
+- Test: php -l, çeviri denetimi, 7 dil adresi ve 390 px görünüm kontrol edildi.
+
+---
+
 ## Aşama 64 — Yapay Zekâ Dersi 8: Oyun hissi, 5 ayar (02.01.2027)
 
 - İstek: Cem, Özgür Atilla'nın X'teki "yapay zekâyla stüdyo kalitesinde oyun" paylaşımından eğitim çıkarmayı önerdi ("olur yap"). Paylaşım kopyalanmadı; görsel kalite konusu BALON dersiyle (5 Ocak) örtüştüğü için yalnız "oyun hissi" konusu kendi anlatımımız ve kendi çizimlerimizle işlendi.
