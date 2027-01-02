@@ -458,3 +458,23 @@ function rehber_pomelli(): string {
     . '<p><a href="/rehber/yapay-zeka-video">Yapay zekâyla ücretsiz video: Google Flow’da günde 5 video</a></p>'
   );
 }
+
+function rehber_yapay_zeka_ekibi(): string {
+  $gorev = [
+    ['1. Analist: rakamları okur', 'Instagram’da İstatistikler ekranından son 10 gönderinin erişim, beğeni, yorum, kaydetme ve paylaşım sayılarını alıp komutun altına yazın. Ekran görüntüsü de yükleyebilirsiniz.', 'Sen Instagram hesabımın analistisin. Aşağıda son 10 gönderimin rakamları var. Yalnızca bu rakamlara bak, rakam uydurma. Bana şunları yaz: en çok erişen 3 gönderinin ortak yanı, en zayıf 3 gönderinin ortak yanı, bu hafta deneyeceğim tek değişiklik. Veri bir sonuca yetmiyorsa bunu açıkça söyle.'],
+    ['2. Dağıtıcı: takvimi tutar', 'Çıkan takvimi Meta Business Suite’te zamanlayabilirsiniz; Facebook ve Instagram gönderilerini ücretsiz planlar.', 'Sen içerik takvimimi hazırlayan kişisin. İşletmem: [ne iş yapıyorum, nerede]. Haftada [3] gönderi paylaşabiliyorum. Önümüzdeki 7 gün için tablo hazırla: gün, saat, tür (Reels, fotoğraf, hikâye), konu, ilk cümle. Aynı türü üst üste koyma, satış gönderisi haftada en fazla 1 olsun.'],
+    ['3. Yorumcu: cevap taslağı yazar', 'Yorumu ve mesajı yapıştırırken kişinin adını, telefonunu ve özel bilgisini silin.', 'Sen işletmemin yorum ve mesajlarına cevap taslağı yazan kişisin. Bilgilerim: [çalışma saati, adres, fiyat aralığı, randevu yolu]. Sana yorum yapıştıracağım. Her biri için en fazla 2 cümlelik, samimi bir cevap yaz. Yukarıda olmayan bir bilgi sorulursa uydurma, “bunu sorup döneyim” de. Şikâyet gelirse cevap yazma, bana haber ver.'],
+    ['4. Trend Avcısı: nelerin tuttuğunu tarar', 'Haftada bir kez yeter. Yapay zekâ Instagram’ı göremeyebilir; gördüğünüz iyi örneklerin ilk cümlesini ve sayılarını siz yazarsanız sonuç daha sağlam olur.', 'Sen sektörümdeki içerikleri inceleyen kişisin. Sektörüm: [ör. kuaför, Antalya]. Aşağıya bu hafta gördüğüm 5 gönderinin ilk cümlesini, beğeni ve yorum sayısını yazıyorum. Hangileri kendi hesabının ortalamasından iyi görünüyor, nedenini söyle. Sonra bu fikirleri kopyalamadan, kendi işletmeme uyan 3 konu öner. Emin olmadığın yeri belirt.'],
+  ];
+  $li = '';
+  foreach ($gorev as [$b, $p, $k]) $li .= '<li><h3>' . esc($b) . '</h3><p>' . esc($p) . '</p><p class="kmt">' . esc($k) . '</p><button type="button" class="kmt-b">Kopyala</button></li>';
+  $css = '<style>.kmt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;background:#F6F4FC;border-radius:10px;padding:.7rem .8rem;white-space:pre-wrap}.kmt-b{font:inherit;font-size:.82rem;border:0;background:#1E1B4B;color:#fff;border-radius:8px;padding:.35rem .8rem;cursor:pointer}</style>';
+  $js = '<span id="kmt-k" hidden>Kopyala</span><span id="kmt-t" hidden>Kopyalandı ✓</span><script>(function(){var K=document.getElementById("kmt-k").textContent,T=document.getElementById("kmt-t").textContent;document.querySelectorAll(".kmt-b").forEach(function(b){b.textContent=K;b.onclick=function(){var m=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(function(){}).finally(function(){b.textContent=T;setTimeout(function(){b.textContent=K},2000)})}})})();</script>';
+  return rehber_blok(
+    '<p>Alfalen’in Instagram hesabında bu dört görevi panelimizdeki dört yapay zekâ ajanı yapıyor. Aynı işi bölümü elle de kurabilirsiniz: her görev için ayrı bir sohbet açın ve aşağıdaki komutu ilk mesaj olarak yapıştırın.</p>'
+    . $css . '<ol class="rehber-adim">' . $li . '</ol>' . $js
+    . rehber_kutu('Haftalık sıra', 'Pazartesi Analist’e rakamları verin. Çıkan tek değişikliği Dağıtıcı’ya söyleyip haftanın takvimini yaptırın. Yorumcu’yu her gün 10 dakika kullanın. Pazar günü Trend Avcısı’ndan üç konu alın ve hangisinin çekileceğine siz karar verin.')
+    . rehber_kutu('Kendiliğinden çalışması için', 'Bu komutlar taslak hazırlar; paylaşımı ve cevabı siz gönderirsiniz. Yoruma otomatik mesaj, zamanında paylaşım ve sabah raporu ayrı bir kurulum ister. Alfalen’de bunu Instagram asistanı olarak kuruyoruz.')
+    . '<p><a href="/instagram-asistani">Instagram asistanı nasıl çalışır?</a></p>'
+  );
+}
