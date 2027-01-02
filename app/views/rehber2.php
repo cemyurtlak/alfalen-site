@@ -435,3 +435,26 @@ function rehber_oyun_hissi(): string {
     . '<p><a href="/rehber/3b-sahne-komutlari">3B sahne komutları</a> · <a href="/rehber/komut-olusturucu">Yapay zekâ komut oluşturucu</a></p>'
   );
 }
+
+function rehber_pomelli(): string {
+  $adim = [
+    ['Pomelli’yi açın', 'labs.google.com/pomelli adresine gidip Google hesabınızla girin. İlk açılışta çıkan e-posta ve araştırma kutuları işaretli gelir; istemiyorsanız işaretleri kaldırın. Sonra Let’s go düğmesine basın.'],
+    ['Sitenizin adresini yazın', 'Adresi yazıp Continue’ya basın. Google İşletme Profiliniz varsa listede seçili gelebilir; başka bir işletmeninkiyse Do not sync’i seçin. Bizim sitemizde profil bir dakikadan kısa sürede çıktı.'],
+    ['Marka profilini kontrol edin', 'Renkler, yazı tipi, slogan ve işletme tanımı ekrana gelir. Yanlış olanı kalem simgesiyle düzeltin; sonraki bütün paylaşımlar bu bilgilere göre hazırlanır.'],
+    ['Kampanyayı Türkçe isteyin', 'Soldan Campaigns’i açın, ne tanıtacağınızı yazın ve sonuna “Bütün yazılar Türkçe olsun” ekleyin. Google resmî dil olarak yalnızca İngilizceyi sayıyor, ama bizim denememizde Türkçe metin harf hatasız geldi. Hazır öneriler ise İngilizceydi.'],
+    ['Onaylayın, düzenleyin, indirin', 'Gelen özeti okuyup Confirm’e basın. Görsel gelmezse Add Creative ve Generate Creative ile üretin; bizde bir görsel yaklaşık bir buçuk dakika sürdü. Görsele tıklayınca başlık ve açıklamayı değiştirebilir, indirme simgesiyle kaydedebilirsiniz.'],
+  ];
+  $li = '';
+  foreach ($adim as [$b, $p]) $li .= '<li><h3>' . esc($b) . '</h3><p>' . esc($p) . '</p></li>';
+  $css = '<style>.kmt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;background:#F6F4FC;border-radius:10px;padding:.7rem .8rem;white-space:pre-wrap}.kmt-b{font:inherit;font-size:.82rem;border:0;background:#1E1B4B;color:#fff;border-radius:8px;padding:.35rem .8rem;cursor:pointer}</style>';
+  $js = '<span id="kmt-k" hidden>Kopyala</span><span id="kmt-t" hidden>Kopyalandı ✓</span><script>(function(){var K=document.getElementById("kmt-k").textContent,T=document.getElementById("kmt-t").textContent;document.querySelectorAll(".kmt-b").forEach(function(b){b.textContent=K;b.onclick=function(){var m=b.previousElementSibling.textContent;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).catch(function(){}).finally(function(){b.textContent=T;setTimeout(function(){b.textContent=K},2000)})}})})();</script>';
+  return rehber_blok(
+    '<p>Pomelli, Google Labs’ın küçük işletmeler için yaptığı bir deneme aracı. Sitenizi okuyup marka profilinizi çıkarıyor, sonra bu profile uygun paylaşım hazırlıyor. Aşağıdaki adımları 2 Ocak 2027’de alfalen.com ile denedik.</p>'
+    . $css . '<ol class="rehber-adim">' . $li . '</ol>'
+    . '<div class="rehber-not"><h3 style="margin:0 0 .3rem;font-size:1rem">Kopyalanacak kampanya isteği</h3><p style="margin:0">Köşeli parantezleri kendi işletmenize göre doldurun.</p><p class="kmt">' . esc('[Ürün ya da hizmet] tanıtımı. Hedef kişi: [kim]. Öne çıkan bilgi: [tek cümle]. Başlık en fazla 5 kelime olsun. Abartılı vaat ve fiyat yazma. Bütün yazılar Türkçe olsun.') . '</p><button type="button" class="kmt-b">Kopyala</button></div>' . $js
+    . rehber_kutu('Siteniz yoksa', 'Adres ekranında No website yet? düğmesine basın. Yardımcıyla yazışarak ya da menü, logo, ürün fotoğrafı gibi dosyaları yükleyerek profil oluşturabilirsiniz. Bu yolu biz denemedik; bilgi Pomelli’yi inceleyen kaynaklardan.')
+    . rehber_kutu('Paylaşmadan önce bakın', 'Görselin içindeki küçük yazıları büyütüp okuyun; bizim denememizde bilgisayar ekranındaki yazılar bozuktu. Ürününüzün rengi ve ayrıntıları gerçeğiyle aynı mı, metinde vermediğiniz bir söz var mı, kontrol edin.')
+    . rehber_kutu('Ücret ve veriler', 'Pomelli şu an ücretsiz ve 18 yaş üstü içindir; Google üretim sınırının birkaç yüz olduğunu ve değişebileceğini söylüyor. Yüklediğiniz ve ürettiğiniz içerik Google’ın yapay zekâsını geliştirmek için kullanılabilir, bu yüzden müşteri bilgisi yüklemeyin.')
+    . '<p><a href="/rehber/yapay-zeka-video">Yapay zekâyla ücretsiz video: Google Flow’da günde 5 video</a></p>'
+  );
+}
