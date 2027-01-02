@@ -327,6 +327,17 @@
         "DM'den gönderdim 📩",
         "Mesajlara bak 📩"
       ]
+    },
+    {
+      "ad": "OYUN",
+      "kelimeler": [
+        "OYUN"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nYapay zekâyla yaptığın oyuna his katmak için 5 ayarın hazır cümleleri burada. Kopyala, yapay zekâya yapıştır 👇\n{site}/rehber/oyun-hissi?utm_source=instagram&utm_medium=dm&utm_campaign=oyun\n\nOyununu bitirince bana da göster, merak ediyorum. 🎮",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Mesajlara bak 📩"
+      ]
     }
   ]
 }

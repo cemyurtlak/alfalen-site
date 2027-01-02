@@ -330,6 +330,22 @@
    "bildir": true
   },
   {
+   "id": "d08-oyun-hissi",
+   "zaman": "2027-01-08T13:00:00+03:00",
+   "tur": "reels",
+   "baslik": "Reels · Yapay Zekâ Dersi 8: Oyun hissi, 5 ayar",
+   "aciklama": "Yapay zekâyla yaptığın oyun çalışıyor ama cansız mı duruyor? 🎮\n\nSorun çoğu zaman grafikte değil, hissinde. Beş küçük ayar:\n\n1️⃣ Vuruş anında oyunu 4 kare dondur\n2️⃣ Sarsıntı sert başlasın, hızla sönsün\n3️⃣ Zıplamadan önce karakter hafifçe çömelsin\n4️⃣ Patlamayı katman katman yap: parlama, ateş, kıvılcım, duman\n5️⃣ Kenardan düştükten sonra 0,1 sn zıplama payı ver\n\nHer biri için yapay zekâya yapıştıracağın hazır cümleleri istiyorsan takip et ve yorumlara OYUN yaz, DM'den göndereyim 📩\nOyun yapan bir arkadaşına gönder 📤\n\n#yapayzeka #oyuntasarımı #oyungeliştirme #gamedev #indiegame #yapayzekaipuçları #kodlama #antalya #alfalen",
+   "medya": [
+    "oyun-ders.mp4"
+   ],
+   "kapak": "kapak.jpg",
+   "ortak": [
+    "cemyurtlak"
+   ],
+   "yapay_zeka": true,
+   "bildir": true
+  },
+  {
    "id": "c04-hedef",
    "zaman": "2027-01-08T20:30:00+03:00",
    "tur": "carousel",
