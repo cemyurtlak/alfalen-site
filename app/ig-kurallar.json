@@ -316,6 +316,17 @@
         "DM'den gönderdim 📩",
         "Mesajlara bak 📩"
       ]
+    },
+    {
+      "ad": "FLOW",
+      "kelimeler": [
+        "FLOW"
+      ],
+      "dm": "Merhaba {kullanici} 👋\nGoogle Flow'da ücretsiz video için 5 adım, komut kalıbı ve kopyalayıp kullanabileceğin 3 hazır örnek burada 👇\n{site}/rehber/yapay-zeka-video?utm_source=instagram&utm_medium=dm&utm_campaign=flow\n\nİlk videonu yapınca buradan bana da göster, merak ediyorum. 🎬",
+      "yorum_cevaplari": [
+        "DM'den gönderdim 📩",
+        "Mesajlara bak 📩"
+      ]
     }
   ]
 }

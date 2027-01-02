@@ -189,6 +189,21 @@
    ]
   },
   {
+   "id": "d07-flow-video",
+   "zaman": "2027-01-03T13:00:00+03:00",
+   "tur": "reels",
+   "baslik": "Reels · Yapay Zekâ Dersi 7: Google Flow'da ücretsiz video",
+   "aciklama": "Yapay zekâyla video yapmak için abonelik şart değil 🎬\n\nGoogle Flow, aboneliği olmayan hesaplara her gün 50 kredi veriyor. Veo 3.1 Lite ile 8 saniyelik bir video 10 kredi, yani günde 5 video.\n\n1️⃣ flow.google.com'u aç, Google hesabınla gir\n2️⃣ Ayarlardan modeli Veo 3.1 - Lite yap\n3️⃣ Komuta dört şey yaz: kim, ne yapıyor, nerede, kamera nasıl\n4️⃣ Ücretsiz hesapta 17.00–20.00 arası video üretimi kapanabiliyor, sabah dene\n\nVideodaki balıkçı sahnesi bu komutla Flow'da üretildi.\n\nHazır komut kalıbını ve 3 örneği istiyorsan takip et ve yorumlara FLOW yaz, DM'den göndereyim 📩\nBu bilgiye ihtiyacı olan bir arkadaşına gönder 📤\n\n#yapayzeka #googleflow #veo #yapayzekavideo #yapayzekaipuçları #içerikuretici #antalya #işletme #alfalen",
+   "medya": [
+    "flow-video.mp4"
+   ],
+   "kapak": "kapak.jpg",
+   "ortak": [
+    "cemyurtlak"
+   ],
+   "bildir": true
+  },
+  {
    "id": "c03-balkar",
    "zaman": "2027-01-03T20:30:00+03:00",
    "tur": "carousel",
